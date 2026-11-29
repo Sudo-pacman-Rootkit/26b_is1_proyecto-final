@@ -11,7 +11,7 @@
 El **Módulo de Alumnos** constituye el catálogo maestro estudiantil del **Sistema Integral de Control Escolar**. Su propósito es administrar el expediente institucional de cada estudiante desde su ingreso hasta su egreso, además de ofrecer un portal de autogestión académica.
 
 > [!NOTE]
-> Este módulo separa las responsabilidades administrativas de **Control Escolar** (altas, generación de matrícula, cambios académicos y bajas lógicas) de las operaciones de autogestión del **Alumno** (consulta de perfil, edición de contacto, revisión de Kárdex y descarga de constancias en PDF).
+> Este módulo separa estrictamente las responsabilidades administrativas de **Control Escolar** (altas, generación de matrícula, cambios académicos y bajas lógicas) de las operaciones de autogestión del **Alumno** (consulta de perfil, edición de contacto, revisión de Kárdex y descarga de constancias en PDF).
 
 ---
 
@@ -19,7 +19,7 @@ El **Módulo de Alumnos** constituye el catálogo maestro estudiantil del **Sist
 
 ### Objetivo general
 
-Centralizar y mantener íntegro el registro estudiantil y los expedientes académicos de la institución, proporcionando al personal administrativo herramientas de control escolar y a los alumnos un acceso unico para consultar su trayectoria y emitir documentos oficiales.
+Centralizar y mantener íntegro el padrón estudiantil y los expedientes académicos de la institución, proporcionando al personal administrativo herramientas de control escolar y a los alumnos un acceso unificado para consultar su trayectoria y emitir documentos oficiales.
 
 ### Objetivos específicos
 
@@ -260,7 +260,7 @@ Representa los estados por los que atraviesa una solicitud de constancia oficial
 ## Diagrama de Clases
 
 > [!IMPORTANT]
-> El diagrama de clases completo del sistema se integra de manera unica a nivel proyecto; a continuación se detallan las entidades propias del **Módulo de Alumnos** (`Alumno`, `EstatusAlumno`, `ConstanciaEstudios`, `BitacoraEstatus`) y sus asociaciones con las entidades externas de otros módulos.
+> El diagrama de clases completo del sistema se integra de manera unificada a nivel proyecto; a continuación se detallan las entidades propias del **Módulo de Alumnos** (`Alumno`, `EstatusAlumno`, `ConstanciaEstudios`, `BitacoraEstatus`) y sus asociaciones con las entidades externas de otros módulos.
 
 - **Código fuente UML:** [n1-m1-alumnos-dcl.wsd](../architecture/diagrams/nivel-1-modulos/n1-m1-alumnos-dcl.wsd)
 
