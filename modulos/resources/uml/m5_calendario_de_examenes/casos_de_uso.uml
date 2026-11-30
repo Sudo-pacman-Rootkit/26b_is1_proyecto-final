@@ -1,0 +1,31 @@
+@startuml m5_calendario_examenes_casos_uso
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Alumno" as alumno
+actor "Profesor /\nAplicador" as profesor
+actor "Administrador /\nCoordinador" as admin
+
+rectangle "MÓDULO DE CALENDARIO DE EXÁMENES" {
+  usecase "Definir periodos de exámenes\n(parcial, ordinario,\nextraordinario y título)" as UC1
+  usecase "Asignar fecha, horario y aula\na cada examen" as UC2
+  usecase "Validar conflictos\n(sin traslapes de alumnos\nni profesores)" as UC3
+  usecase "Modificar o cancelar\nprogramación de examen" as UC4
+  usecase "Publicar calendario\nde exámenes" as UC5
+  usecase "Consultar calendario\npersonal de exámenes" as UC6
+  usecase "Consultar calendario de\naplicación de exámenes" as UC7
+  usecase "Consultar lista\nde asistencia" as UC8
+
+  UC2 ..> UC3 : <<include>>
+  UC4 ..> UC3 : <<include>>
+}
+
+admin --> UC1
+admin --> UC2
+admin --> UC4
+admin --> UC5
+alumno --> UC6
+profesor --> UC7
+profesor --> UC8
+@enduml
