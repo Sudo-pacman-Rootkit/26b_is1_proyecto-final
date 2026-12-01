@@ -32,26 +32,21 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ## Diagrama de casos de uso
 
+El diagrama presenta nueve casos de uso del Calendario de Exámenes. El Administrador / Coordinador configura ventanas de evaluación, programa, modifica, cancela y publica. El alumno consulta su calendario personal, mientras que el profesor o aplicador consulta su calendario de exámenes y las listas de asistencia.
 
 ![Diagrama de casos de uso del Módulo 5. Calendario de Exámenes](resources/imgs/m5_calendario_de_examenes/m5_calendarioExs_casos_uso.png)
 **Código fuente UML:** [casos_uso.uml](./resources/uml/m5_calendario_de_examenes/casos_de_uso.uml)
 
 ## Descripción
-* **UC1: Definir periodos de exámenes:** Permite al Administrador/Coordinador establecer las ventanas de fechas hábiles para las distintas evaluaciones académicas (parciales, ordinarios, extraordinarios y título de suficiencia).
-  
-* **UC2: Asignar fecha, horario y aula a cada examen:** Permite fijar los parámetros espacio-temporales para la aplicación de cada evaluación dentro del calendario lectivo.
-  
-* **UC3: Validar conflictos (sin traslapes) `<<include>>`:** Proceso automatizado ejecutado durante la asignación o modificación para garantizar que ningún alumno o docente tenga evaluaciones empalmadas en el mismo bloque de tiempo.
-  
-* **UC4: Modificar o cancelar programación de examen:** Permite ajustar parámetros o suspender evaluaciones previamente registradas actualizando el estado de la agenda.
-  
-* **UC5: Publicar calendario de exámenes:** Hace oficial la programación para que quede disponible para consulta pública dentro del sistema.
-  
-* **UC6: Consultar calendario personal de exámenes:** Permite al Alumno visualizar las fechas, horarios y aulas asignadas únicamente para las asignaturas en las que se encuentra inscrito.
-  
-* **UC7: Consultar calendario de aplicación de exámenes:** Muestra al Profesor/Aplicador el cronograma de los exámenes donde participará como responsable o aplicador.
-  
-* **UC8: Consultar lista de asistencia:** Permite al Profesor/Aplicador obtener la relación oficial de alumnos habilitados para presentar la evaluación en el aula correspondiente.
+- **UC1. Definir ventanas de evaluación:** Permite al Administrador / Coordinador establecer y gestionar las fechas habilitadas para cada tipo de examen dentro del periodo escolar vigente; no administra la creación del periodo escolar.
+- **UC2. Asignar fecha, horario y aula:** Permite al Administrador / Coordinador programar un examen seleccionando asignatura, grupo, tipo de evaluación, profesor o aplicador, fecha, hora y aula. Incluye la validación de conflictos (UC3).
+- **UC3. Validar conflictos de programación (`<<include>>`):** Comprueba traslapes de alumnos y profesores, además de la disponibilidad y el aforo del aula. Se ejecuta desde UC2 y UC4; no requiere un actor humano propio.
+- **UC4. Modificar programación de examen:** Permite actualizar una programación existente previa comprobación de permisos, estado y conflictos (UC3), coordinando los cambios de reserva con Aulas y Grupos.
+- **UC5. Cancelar programación de examen:** Permite cancelar un examen vigente, conservar su historial y liberar la reserva de espacio asociada. No incluye la validación de traslapes de UC3.
+- **UC6. Publicar calendario de exámenes:** Permite al Administrador / Coordinador hacer visibles las programaciones válidas y autorizadas para los usuarios que correspondan.
+- **UC7. Consultar calendario personal de exámenes:** Permite al alumno visualizar las evaluaciones publicadas de las asignaturas y grupos en los que está inscrito.
+- **UC8. Consultar calendario de aplicación de exámenes:** Permite al profesor o aplicador visualizar los exámenes publicados en los que participa como responsable.
+- **UC9. Consultar lista de asistencia:** Permite al profesor o aplicador consultar los alumnos asociados a uno de sus exámenes y su habilitación, cuando la información necesaria esté disponible.
 
 
 ##  Diagramas de Contexto (Nivel 0 y Nivel 1)
@@ -280,7 +275,7 @@ Distingue **Borrador** de **Configurada**. Guardar fechas no equivale a habilita
 ## Diagrama de clases
 
 ## Descripción
-Relaciona las entidades del calendario con sus servicios y referencias externas, sin duplicar los registros de asignaturas, grupos, profesores o reservas.
+El diagrama de clases representa las entidades `ExamenProgramado` y `VentanaEvaluacion`, sus estados y sus dependencias. Se considera `SinProgramar` como un estado persistente de una evaluación prevista sin programación definitiva; por ello, algunos campos relacionados con la fecha, el horario, el aplicador y el aula son opcionales hasta completar la asignación. El ciclo de una ventana también incluye `Borrador`, que permite conservar una configuración aún no habilitada. Ambos ciclos de vida coinciden con sus respectivos diagramas de estados.
 
 ![Clases del módulo calendario](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dcl.png)
 
@@ -306,11 +301,14 @@ Relaciona las entidades del calendario con sus servicios y referencias externas,
 | Programación | Asignación de fecha, hora, grupo, aula y aplicador. |
 | UML | Lenguaje Unificado de Modelado. |
 
-## Requerimientos no funcionales
-- **RNF-01 — Seguridad:** permitir administración únicamente a usuarios autorizados.
-- **RNF-02 — Integridad:** evitar registros contradictorios y validar conflictos antes de confirmar cambios.
-- **RNF-03 — Trazabilidad:** conservar historial de modificaciones, cancelaciones y responsables.
-- **RNF-04 — Concurrencia:** admitir consultas simultáneas al publicarse calendarios.
-- **RNF-05 — Consistencia:** mantener sincronizadas las reservas de aulas y las evaluaciones.
-- **RNF-06 — Usabilidad:** mostrar claramente fechas, aula, tipo de examen y mensajes de error.
+## Requerimientos funcionales
+
+1. **RF-01. Configuración de ventanas de evaluación:** El sistema deberá permitir al Administrador / Coordinador definir las ventanas de fechas para exámenes parciales, ordinarios, extraordinarios y a título de suficiencia dentro de un periodo escolar vigente, utilizando los tipos registrados en el Catálogo de Exámenes. Deberá permitir guardar una configuración como borrador y habilitarla cuando cumpla las condiciones correspondientes.
+2. **RF-02. Asignación de fechas, horarios y aulas:** El sistema deberá permitir al Administrador / Coordinador programar un examen mediante la selección de asignatura, grupo, tipo de examen, fecha, hora de inicio, hora de finalización, aula y profesor o aplicador responsable.
+3. **RF-03. Validación de conflictos de programación:** Antes de registrar o modificar un examen, el sistema deberá comprobar que no existan traslapes de horarios para los alumnos o profesores involucrados y consultar al Módulo de Aulas y Grupos para verificar disponibilidad y aforo. Si existe un conflicto, deberá impedir la programación e informar su causa.
+4. **RF-04. Consulta personalizada del alumno:** El sistema deberá permitir al alumno autenticado consultar únicamente los exámenes publicados correspondientes a las asignaturas y grupos en los que se encuentre inscrito, mostrando fecha, horario y aula.
+5. **RF-05. Consulta del profesor o aplicador:** El sistema deberá permitir al profesor o aplicador autenticado consultar los exámenes publicados que tenga asignados, incluyendo asignatura, grupo, fecha, horario y aula.
+6. **RF-06. Modificación y cancelación de exámenes:** El sistema deberá permitir al Administrador / Coordinador modificar o cancelar programaciones existentes según su estado y permisos. Toda modificación deberá volver a ejecutar la validación de conflictos y actualizar la reserva de aula cuando corresponda. La cancelación deberá conservar el historial y solicitar la liberación del espacio asignado.
+7. **RF-07. Publicación del calendario de exámenes:** El sistema deberá permitir al Administrador / Coordinador publicar programaciones previamente registradas y validadas, para que puedan ser consultadas por los alumnos y profesores autorizados.
+8. **RF-08. Consulta de listas de asistencia:** El sistema deberá permitir al profesor o aplicador consultar la lista de alumnos inscritos y, cuando se disponga de los datos necesarios, habilitados para presentar un examen asignado, identificando grupo, asignatura y tipo de evaluación. La consulta no implica registrar asistencias ni calificaciones.
 
