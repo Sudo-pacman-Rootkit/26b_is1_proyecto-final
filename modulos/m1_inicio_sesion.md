@@ -63,7 +63,7 @@ Representa las operaciones principales de autenticación y gestión de credencia
 
 **Código fuente UML:**
 
-[Código fuente UML - Casos de uso Inicio de Sesión](uml/m1_inicio_sesion/e1_m1_iniciodesion_casos_uso.uml)
+[Código fuente UML - Casos de uso Inicio de Sesión](resources/imgs/m1_inicio_sesion.png)
 
 ```plantuml
 @startuml
