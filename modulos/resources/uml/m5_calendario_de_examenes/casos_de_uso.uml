@@ -1,31 +1,45 @@
 @startuml m5_calendario_examenes_casos_uso
-left to right direction
-skinparam actorStyle awesome
-skinparam packageStyle rectangle
 
-actor "Alumno" as alumno
-actor "Profesor /\nAplicador" as profesor
-actor "Administrador /\nCoordinador" as admin
+title Módulo 5 - Calendario de Exámenes - Casos de uso
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBackgroundColor #F7FBFF
+skinparam rectangleBorderColor #326DAB
+skinparam usecaseBackgroundColor #E8F2FF
+skinparam usecaseBorderColor #326DAB
+skinparam actorBorderColor #326DAB
+skinparam ArrowColor #326DAB
+skinparam defaultFontColor #183B5D
+
+actor "Administrador /\nCoordinador" as Admin
+actor "Alumno" as Alumno
+actor "Profesor /\nAplicador" as Profesor
 
 rectangle "MÓDULO DE CALENDARIO DE EXÁMENES" {
-  usecase "Definir periodos de exámenes\n(parcial, ordinario,\nextraordinario y título)" as UC1
-  usecase "Asignar fecha, horario y aula\na cada examen" as UC2
-  usecase "Validar conflictos\n(sin traslapes de alumnos\nni profesores)" as UC3
-  usecase "Modificar o cancelar\nprogramación de examen" as UC4
-  usecase "Publicar calendario\nde exámenes" as UC5
-  usecase "Consultar calendario\npersonal de exámenes" as UC6
-  usecase "Consultar calendario de\naplicación de exámenes" as UC7
-  usecase "Consultar lista\nde asistencia" as UC8
+  usecase "UC1. Definir ventanas\nde evaluación" as UC01
+  usecase "UC2. Asignar fecha,\nhorario y aula" as UC02
+  usecase "UC3. Validar conflictos\nde programación" as UC03
+  usecase "UC4. Modificar\nprogramación de examen" as UC04
+  usecase "UC5. Cancelar\nprogramación de examen" as UC05
+  usecase "UC6. Publicar calendario\nde exámenes" as UC06
+  usecase "UC7. Consultar calendario\npersonal de exámenes" as UC07
+  usecase "UC8. Consultar calendario\nde aplicación de exámenes" as UC08
+  usecase "UC9. Consultar lista\nde asistencia" as UC09
 
-  UC2 ..> UC3 : <<include>>
-  UC4 ..> UC3 : <<include>>
+  UC02 ..> UC03 : <<include>>
+  UC04 ..> UC03 : <<include>>
 }
 
-admin --> UC1
-admin --> UC2
-admin --> UC4
-admin --> UC5
-alumno --> UC6
-profesor --> UC7
-profesor --> UC8
+Admin --> UC01
+Admin --> UC02
+Admin --> UC04
+Admin --> UC05
+Admin --> UC06
+Alumno --> UC07
+Profesor --> UC08
+Profesor --> UC09
+
 @enduml
