@@ -494,22 +494,6 @@ Calendario de Exámenes coordina la **programación de evaluaciones**, pero no r
 | Registro de Calificaciones (Equipo 6) | Referencia a evaluación aplicada/programada | Permitir que el módulo dueño consulte el examen; las calificaciones quedan fuera de Calendario | UC06, UC08, UC09 |
 | Alumnos (Equipo 1) | Identificador de alumno vía Inscripciones | Vincular las consultas a la identidad del estudiante sin duplicar su expediente | UC07, UC09 |
 
-### Diagrama de integración entre módulos
-
-**Descripción:** Se muestran las principales dependencias de información de Calendario de Exámenes con los demás módulos, manteniendo la propiedad de sus datos. Esta vista complementaria **no reemplaza ni modifica los diagramas de contexto nivel 0 y nivel 1 existentes**.
-
-![Relaciones del Módulo 5 Calendario con otros módulos](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-integracion.png)
-
-**Código fuente UML:** [Ver n1-m5-calendario-integracion.uml](resources/uml/m5_calendario_de_examenes/n1-m5-calendario-integracion.uml)
-
-### Consideraciones de integración
-
-- **Sin duplicar catálogos:** las referencias a periodo, materia, tipo de examen, profesor, grupo y reserva son identificadores externos.
-- **Sin duplicar responsabilidades:** Inscripciones conoce quién cursa un grupo; Aulas confirma reservas; Catálogo define tipos y requisitos; Calificaciones registra resultados.
-- **Consistencia:** los cambios y cancelaciones deben sincronizar el estado del examen con la reserva de aula o activar el procedimiento de conciliación correspondiente.
-- **Privacidad:** las consultas filtran resultados por identidad y roles autorizados.
-- **Pendiente de acuerdo entre equipos:** nombres de identificadores, disponibilidad de los datos, reglas reglamentarias y mecanismo concreto de integración.
-
 
 ## Glosario y abreviaturas
 | Término | Descripción |
