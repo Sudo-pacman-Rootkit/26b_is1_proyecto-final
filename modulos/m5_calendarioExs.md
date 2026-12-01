@@ -1,10 +1,4 @@
-# Módulo Calendario de Exámenes
-
->
-> Equipo 5
-> (Jorge Uriel Vidal Morales, Melany Joana Toledo Escamilla, Alan Daniel Salas Gutierrez, Samuel Riveroll Vargas)
->
-# Módulo Calendario de Exámenes
+# MÓDULO CALENDARIO DE EXÁMENES
 
 >
 > Equipo 5
@@ -213,7 +207,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ![Secuencia UC04: Modificar programación de examen](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu04.png)
 
-**Código fuente UML:** [n1-m5-calendario-dse-cu04.wsd](resources/uml/m5_calendario_de_examenes/n1-m5-calendario-dse-cu04.uml)
+**Código fuente UML:** [n1-m5-calendario-dse-cu04.uml](resources/uml/m5_calendario_de_examenes/n1-m5-calendario-dse-cu04.uml)
 
 
 ### UC05. Cancelar programación de examen
