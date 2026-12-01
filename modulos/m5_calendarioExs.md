@@ -176,7 +176,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC01. Definir ventanas de evaluación
 
-**Descripción.** Ilustra el orden de mensajes del caso UC01, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC01, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC01: Definir ventanas de evaluación](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu01.png)
 
@@ -185,7 +185,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC02. Asignar fecha, horario y aula
 
-**Descripción.** Ilustra el orden de mensajes del caso UC02, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC02, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC02: Asignar fecha, horario y aula](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu02.png)
 
@@ -194,7 +194,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC03. Validar conflictos de programación
 
-**Descripción.** Ilustra el orden de mensajes del caso UC03, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC03, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC03: Validar conflictos de programación](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu03.png)
 
@@ -203,7 +203,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC04. Modificar programación de examen
 
-**Descripción.** Ilustra el orden de mensajes del caso UC04, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC04, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC04: Modificar programación de examen](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu04.png)
 
@@ -212,7 +212,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC05. Cancelar programación de examen
 
-**Descripción.** Ilustra el orden de mensajes del caso UC05, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC05, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC05: Cancelar programación de examen](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu05.png)
 
@@ -221,7 +221,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC06. Publicar calendario de exámenes
 
-**Descripción.** Ilustra el orden de mensajes del caso UC06, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC06, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC06: Publicar calendario de exámenes](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu06.png)
 
@@ -230,7 +230,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC07. Consultar calendario personal
 
-**Descripción.** Ilustra el orden de mensajes del caso UC07, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC07, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC07: Consultar calendario personal](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu07.png)
 
@@ -239,7 +239,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC08. Consultar calendario del aplicador
 
-**Descripción.** Ilustra el orden de mensajes del caso UC08, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC08, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC08: Consultar calendario del aplicador](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu08.png)
 
@@ -248,7 +248,7 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### UC09. Consultar lista de asistencia
 
-**Descripción.** Ilustra el orden de mensajes del caso UC09, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
+**Descripción:** Ilustra el orden de mensajes del caso UC09, incluidos los módulos participantes, confirmaciones y respuestas alternativas cuando la operación no procede.
 
 ![Secuencia UC09: Consultar lista de asistencia](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dse-cu09.png)
 
@@ -259,7 +259,8 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### Estado de ExamenProgramado
 
-**Descripción.** Incluye **Sin programar**, solicitado por la observación del profesor, para una evaluación prevista aún sin fecha ni aula. Las transiciones posteriores contemplan programación, publicación, aplicación y cancelación.
+## Descripción
+Incluye **Sin programar**, para una evaluación prevista aún sin fecha ni aula. Las transiciones posteriores contemplan programación, publicación, aplicación y cancelación.
 
 ![Estados de examen](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-des-examen.png)
 
@@ -268,7 +269,8 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ### Estado de VentanaEvaluacion
 
-**Descripción.** Distingue **Borrador** de **Configurada**. Guardar fechas no equivale a habilitar una ventana; se requiere autorización y que llegue la fecha de inicio.
+## Descripción 
+Distingue **Borrador** de **Configurada**. Guardar fechas no equivale a habilitar una ventana; se requiere autorización y que llegue la fecha de inicio.
 
 ![Estados de ventana de evaluación](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-des-ventana.png)
 
@@ -277,7 +279,8 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 ## Diagrama de clases
 
-**Descripción.** Relaciona las entidades del calendario con sus servicios y referencias externas, sin duplicar los registros de asignaturas, grupos, profesores o reservas.
+## Descripción
+Relaciona las entidades del calendario con sus servicios y referencias externas, sin duplicar los registros de asignaturas, grupos, profesores o reservas.
 
 ![Clases del módulo calendario](resources/imgs/m5_calendario_de_examenes/n1-m5-calendario-dcl.png)
 
