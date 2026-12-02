@@ -1,0 +1,41 @@
+@startuml
+title Diagrama de Secuencia - UC01: Registrar Nuevo PeriodoEscolar
+skinparam shadowing false
+
+actor "Control Escolar" as CE
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+entity "PeriodoEscolar" as Entidad
+database "Base de Datos" as DB
+
+CE -> UI : 1. Seleccionar "Nuevo PeriodoEscolar"
+activate UI
+UI --> CE : 2. Mostrar formulario (clave, nombre, fechas inicio/fin)
+
+CE -> UI : 3. Enviar datos del PeriodoEscolar
+UI -> API : 4. POST /periodos-escolares (JSON)
+activate API
+
+API -> Entidad : 5. validarFechasYClave(datos)
+activate Entidad
+Entidad --> API : 6. Datos válidos (estatus = PLANIFICADO)
+deactivate Entidad
+
+API -> DB : 7. SELECT COUNT(*) WHERE clave = :clave
+activate DB
+DB --> API : 8. 0 (No duplicado)
+
+alt Clave disponible y fechas válidas
+API -> DB : 9. INSERT INTO PeriodoEscolar
+DB --> API : 10. Registro confirmado (idPeriodo)
+deactivate DB
+API --> UI : 11. HTTP 201 Created
+UI --> CE : 12. Mostrar confirmación de registro
+else Clave duplicada o fechas traslapadas
+API --> UI : 11. HTTP 400 Bad Request
+UI --> CE : 12. Mostrar mensaje de error
+end
+
+deactivate API
+deactivate UI
+@enduml

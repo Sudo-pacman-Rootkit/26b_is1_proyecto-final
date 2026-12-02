@@ -1,0 +1,41 @@
+@startuml
+title Diagrama de Secuencia - UC06: Gestionar VentanaInscripcion
+skinparam shadowing false
+
+actor "Control Escolar" as CE
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+entity "VentanaInscripcion" as VI
+database "Base de Datos" as DB
+
+CE -> UI : 1. Seleccionar configuración de VentanaInscripcion
+activate UI
+UI --> CE : 2. Mostrar formulario (tipo inscripción, fecha/hora inicio y fin)
+
+CE -> UI : 3. Registrar fechas de VentanaInscripcion
+UI -> API : 4. POST/PUT /periodos-escolares/{id}/ventanas-inscripcion
+activate API
+
+API -> DB : 5. SELECT fechaInicio, fechaFin FROM PeriodoEscolar WHERE id = :id
+activate DB
+DB --> API : 6. Rango del PeriodoEscolar
+
+API -> VI : 7. validarRangoYNoTraslape(inicio, fin)
+activate VI
+VI --> API : 8. Validación exitosa
+deactivate VI
+
+alt Fechas válidas
+    API -> DB : 9. INSERT/UPDATE VentanaInscripcion
+    DB --> API : 10. VentanaInscripcion guardada
+    deactivate DB
+    API --> UI : 11. HTTP 200 OK
+    UI --> CE : 12. Confirmar calendario de inscripciones
+else Fechas inválidas o traslapadas
+    API --> UI : 11. HTTP 422 Unprocessable Entity
+    UI --> CE : 12. Mostrar error de validación
+end
+
+deactivate API
+deactivate UI
+@enduml

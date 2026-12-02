@@ -1,0 +1,41 @@
+@startuml
+title Diagrama de Secuencia - UC05: Gestionar VentanaCaptura
+skinparam shadowing false
+
+actor "Control Escolar" as CE
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+entity "VentanaCaptura" as VC
+database "Base de Datos" as DB
+
+CE -> UI : 1. Abrir configuración de VentanaCaptura del PeriodoEscolar
+activate UI
+UI --> CE : 2. Mostrar formulario (tipo evaluación, fecha apertura/cierre)
+
+CE -> UI : 3. Guardar fechas de VentanaCaptura
+UI -> API : 4. POST/PUT /periodos-escolares/{id}/ventanas-captura
+activate API
+
+API -> DB : 5. SELECT fechaInicio, fechaFin FROM PeriodoEscolar WHERE id = :id
+activate DB
+DB --> API : 6. Rango del PeriodoEscolar
+
+API -> VC : 7. validarRangoDentroDePeriodo(inicio, fin)
+activate VC
+VC --> API : 8. Validación exitosa
+deactivate VC
+
+alt Fechas válidas dentro del PeriodoEscolar
+    API -> DB : 9. INSERT/UPDATE VentanaCaptura
+    DB --> API : 10. Registro guardado
+    deactivate DB
+    API --> UI : 11. HTTP 200 OK
+    UI --> CE : 12. Mostrar VentanaCaptura actualizada
+else Fechas fuera del PeriodoEscolar
+    API --> UI : 11. HTTP 422 Unprocessable Entity
+    UI --> CE : 12. Indicar error en el rango de fechas
+end
+
+deactivate API
+deactivate UI
+@enduml

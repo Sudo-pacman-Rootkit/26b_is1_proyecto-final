@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+title Estados de la Ventana de Inscripción
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundCorner 12
+skinparam ArrowColor #444444
+skinparam stateBackgroundColor #EAF2FB
+skinparam stateBorderColor #2F5D8A
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B7791F
+
+state "Programada" as Programada
+state "Abierta" as Abierta
+state "Cerrada" as Cerrada
+
+[*] --> Programada : el Administrador configura\nlas fechas de inscripción
+
+Programada --> Abierta : inicia la ventana\n[fecha actual >= inicio]
+
+Abierta --> Cerrada : termina la ventana\n[fecha actual >= fin]
+
+Cerrada --> [*]
+
+note right of Programada
+  Las fechas están definidas,
+  pero todavía no se permiten
+  inscripciones.
+end note
+
+note right of Abierta
+  El módulo Inscripciones
+  puede aceptar solicitudes
+  de alumnos autorizados.
+end note
+
+note right of Cerrada
+  No se permiten nuevas
+  inscripciones ordinarias
+  dentro de esta ventana.
+end note
+@enduml

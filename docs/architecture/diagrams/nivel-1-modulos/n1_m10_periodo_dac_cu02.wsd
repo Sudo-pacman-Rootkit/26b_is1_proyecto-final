@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de Actividad - UC02: Activar PeriodoEscolar
+skinparam shadowing false
+
+|Control Escolar|
+start
+:Seleccionar PeriodoEscolar en estatus PLANIFICADO;
+:Solicitar activación del PeriodoEscolar;
+
+|Sistema (Módulo PeriodoEscolar)|
+:Consultar si existe otro PeriodoEscolar en estatus ACTIVO;
+if (¿Ya existe un PeriodoEscolar activo?) then (Sí)
+  |Control Escolar|
+  :Mostrar advertencia (debe finalizarse el periodo vigente);
+  stop
+else (No)
+  :Verificar configuración mínima del PeriodoEscolar;
+  if (¿Configuración completa?) then (Sí)
+    :Cambiar estatus del PeriodoEscolar a ACTIVO;
+    |Control Escolar|
+    :Confirmar que el PeriodoEscolar está vigente;
+    stop
+  else (No)
+    |Control Escolar|
+    :Solicitar completar datos o calendarios;
+    stop
+  endif
+endif
+@enduml
