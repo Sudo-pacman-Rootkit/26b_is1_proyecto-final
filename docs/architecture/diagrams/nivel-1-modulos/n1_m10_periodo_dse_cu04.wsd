@@ -1,0 +1,42 @@
+@startuml
+title Diagrama de Secuencia - UC04: Finalizar PeriodoEscolar
+skinparam shadowing false
+
+actor "Control Escolar" as CE
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+entity "PeriodoEscolar" as Entidad
+database "Base de Datos" as DB
+
+CE -> UI : 1. Seleccionar "Finalizar PeriodoEscolar"
+activate UI
+UI --> CE : 2. Solicitar confirmación de cierre definitivo
+
+CE -> UI : 3. Confirmar cierre
+UI -> API : 4. PATCH /periodos-escolares/{id}/finalizar
+activate API
+
+API -> DB : 5. Verificar cierre de VentanaCaptura y VentanaInscripcion
+activate DB
+DB --> API : 6. Estado de ventanas
+
+alt Ventanas cerradas y condiciones cumplidas
+    API -> Entidad : 7. cambiarEstatus(FINALIZADO)
+    activate Entidad
+    Entidad --> API : 8. Estado actualizado a histórico
+    deactivate Entidad
+
+    API -> DB : 9. UPDATE PeriodoEscolar SET estatus = 'FINALIZADO'
+    DB --> API : 10. Confirmación de cierre
+    deactivate DB
+
+    API --> UI : 11. HTTP 200 OK
+    UI --> CE : 12. PeriodoEscolar cerrado y movido a histórico
+else Existen ventanas o procesos abiertos
+    API --> UI : 11. HTTP 409 Conflict
+    UI --> CE : 12. Mostrar error: aún hay ventanas vigentes
+end
+
+deactivate API
+deactivate UI
+@enduml
