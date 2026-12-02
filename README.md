@@ -87,7 +87,7 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 
 # Índice de Módulos
 
-- [Módulo 1: Alumnos](./modulos/m1_alumnos.md)
+- [Módulo 1: Alumnos](./docs/modulos/m1_alumnos.md) 
 - 
 - [Módulo 2: Inscripciones](./modulos/modulo-inscripciones.md)
 - 
