@@ -81,21 +81,21 @@ El desarrollo se enfocará en las funcionalidades definidas en los requerimiento
 ## 3.2 Exclusiones
 Con el propósito de mantener un alcance definido y enfocar los esfuerzos de desarrollo en los objetivos principales del sistema de control escolar, se establecen las siguientes exclusiones:
 
-## + Gestión financiera:
+## - Gestión financiera:
 El sistema no contemplará el procesamiento de pagos, cobro de colegiaturas, facturación, administración de becas ni movimientos contables.
 Educación a distancia: no se incluirán herramientas para impartir clases virtuales, realizar videoconferencias, transmitir sesiones o administrar cursos en línea.
 
-## + Integraciones externas: 
+## - Integraciones externas: 
 No se desarrollarán conexiones con plataformas gubernamentales, sistemas educativos externos o servicios institucionales de terceros.
 Aplicaciones móviles nativas: no se contempla el desarrollo de aplicaciones independientes para Android o iOS.
 
-## + Infraestructura institucional: 
+## - Infraestructura institucional: 
 El equipo no será responsable de la adquisición, instalación ni mantenimiento de servidores físicos, equipos de red u otros recursos tecnológicos de la institución.
 
-## + Migración de sistemas existentes: 
+## - Migración de sistemas existentes: 
 No se contempla la transferencia automatizada de información desde plataformas escolares anteriores ni la recuperación de bases de datos externas.
 
-## + Automatización de procesos oficiales: 
+## - Automatización de procesos oficiales: 
 El sistema no realizará trámites administrativos ante organismos educativos ni emitirá documentos con validez oficial por cuenta propia.
 Soporte y mantenimiento posterior: no se incluye un servicio permanente de soporte técnico, operación institucional o mantenimiento evolutivo una vez concluida la etapa de desarrollo académico del proyecto.
 
