@@ -1,111 +1,141 @@
-# Proyecto Final
+# Sistema de Control Escolar
 
-# Tabla de contenido
+## Tabla de contenido
 
-# I. Introducción
+[Introducción](#introducción) · [Contexto](#contexto) · [Alcance](#alcance) · [Requerimientos](#requerimientos) · [Modelo del sistema](#modelo-del-sistema) · [Índice de módulos](#índice-de-módulos) · [Roles](#roles-y-permisos) · [Glosario](#glosario-y-nomenclatura)
 
-# II. Contexto del proyecto
+## Introducción
 
-{TODO diagrama de contexto del proyecto png}
+El sistema conecta la organización del Periodo escolar con las inscripciones, la programación de exámenes y el registro de resultados. Un Alumno puede seguir su trayectoria desde la selección de un grupo hasta la consulta de una calificación oficial.
 
-{TODO diagrama de contexto codigo fuente uml - una referencia}
+## Contexto
 
-## 2.1. Problemas que se pretenden resolver
+### Problemas que se pretenden resolver
+
 El presente sistema de control escolar es una herramienta fundamental para la administración de las actividades académicas de una institución educativa.
-En el desarrollo de este proyecto buscamos optimizar la organización de la información, la accesibilidad de sus funciones y la interacción con los usuarios, lo que puede complicar la realización de trámites y consultas académicas.
+En el desarrollo de este proyecto buscamos optimizar la organización de la información, la accesibilidad de sus funciones y la interacción con los usuarios para facilitar los trámites y las consultas académicas.
 
 A partir del análisis de desarrollo de un sistema de control escolar, identificamos la oportunidad de desarrollar una alternativa que integre los principales procesos académicos y administrativos de la institución.
 
 Entre los principales problemas que se pretenden atender se encuentran:
 
 **Gestión dispersa de la información**
-La administración de datos de alumnos, profesores, asignaturas y periodos académicos requiere una organización centralizada que facilite su consulta y actualización.
+La administración de datos de alumnos, profesores, materias y periodos académicos requiere una organización centralizada que facilite su consulta y actualización.
 
 **Complejidad en los procesos de inscripción**
-La falta de una gestión simplificada de las inscripciones puede dificultar el registro y seguimiento durante los periodo académicos.
+La falta de una gestión simplificada de las inscripciones puede dificultar el registro y seguimiento durante los periodos académicos.
 
 **Dificultades en la organización académica**
-La administración de calendarios, aulas y asignaturas requiere una coordinación adecuada para evitar inconsistencias y facilitar la planificación de las actividades escolares.
+La administración de calendarios, aulas y materias requiere una coordinación adecuada para evitar inconsistencias y facilitar la planificación de las actividades escolares.
 
 **Seguimiento de evaluaciones y calificaciones**
 Es necesario contar con herramientas que permitan administrar los exámenes y consultar los resultados académicos de manera organizada.
 
-**Experienncia de Usuario poco intuitiva**
+**Experiencia de usuario poco intuitiva**
 Una interfaz compleja o poco organizada puede dificultar el acceso a las funciones del sistema, especialmente para usuarios que no tienen experiencia con este tipo de plataformas.
 
 **Falta de Integración entre procesos**
 La ausencia de una conexión adecuada entre los diferentes procesos escolares puede generar duplicidad de información y dificultar la administración general de la institución.
 
-Por lo anterior, se propone desarrollar un sistema de control escolar que integre los módulo de Periodos, Alumnos, Profesores, Asignaturas, Calendario, Aulas, Calificaciones, Catálogo de Exámenes e Inscripciones. La finalidad es proporcionar una solución centralizada, organizada y fácil de utilizar, que permita optimizar las gestión académica y administrativa, así como mejorar la experiencia de los usuarios involucrados.
+Por lo anterior, se propone desarrollar un sistema de control escolar que integre los módulos de Periodo escolar, Alumnos, Profesores, Materias, Calendario de exámenes, Aulas, Registro de calificaciones, Catálogo de exámenes e Inscripciones. La finalidad es proporcionar una solución centralizada, organizada y fácil de utilizar, que permita optimizar la gestión académica y administrativa, así como mejorar la experiencia de los usuarios involucrados.
 
-## 2.2. Oportunidades que buscan aprovechar
-El desarrollo de este sistema representa una oportunidad para optimizar y modernizar los procesos de gestión escolar mediante la implementación de una plataforma digital centralizada. Buscamos aprovechar las posibilidades que ofrecen las tecnologías de la información para reducir las actividades manuales, evitar la duplicidad de información y facilitar el acceso a los datos académicos y administrativos.
+![Contexto general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-contexto.png)
 
-Asimismo, pretendemos mejorar la comunicación y organización entre los distintos actores de la institución, como alumnos, profesores y personal administrativo, mediante herramientas que permitan gestionar de manera más eficiente los periodos escolares, asignaturas, inscripciones, aulas, calendarios y calificacciones.
+[Fuente editable · Contexto general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-contexto.wsd)
 
-Finalmente, buscamos establecer una solución modular, organizada y escalable que pueda adaptarse a futuras necesidades, facilitando la incorporación de nuevas funcionalidades y contribuyendo a una administración escolar más eficiente, accesible y confiable.
-# III. Alcance del proyecto
+**Oportunidades.** Una sola lista de inscritos permite contrastar actas y asistencia. Un catálogo compartido permite aplicar el mismo tipo de examen en la programación y en el registro de calificaciones.
 
-## 3.1 Limites del proyecto
+## Alcance
 
-## 3.2 Exclusiones
+El sistema abarca usuarios y acceso, alumnos, profesores, materias, grupos, inscripciones, periodos escolares, aulas, calendario, catálogo y calificaciones. La institución define sus políticas académicas. El proyecto documenta su aplicación en el sistema. La adquisición de infraestructura física y la prestación de cursos virtuales quedan fuera del alcance descrito.
 
-# IV. Requerimientos
+## Requerimientos
 
-## 4.1 Requerimientos funcionales (RF)
+| Tipo | Requerimiento general | Evidencia esperada |
+|---|---|---|
+| RF | Organizar materias, profesores, periodos y grupos. | La oferta identifica materia, grupo y periodo. |
+| RF | Gestionar inscripciones y consultar la trayectoria del Alumno. | El grupo proporciona la lista de inscritos. |
+| RF | Programar exámenes con tipo, fecha y espacio o Modalidad virtual. | El Calendario consulta tipo y disponibilidad. |
+| RF | Registrar asistencia y resultados, oficializar actas y atender solicitudes. | El Alumno consulta su resultado vigente y el historial permite explicar una rectificación. |
+| RNF | Restringir cada operación según el rol y los registros a cargo del usuario. | Un Alumno solo consulta sus resultados. |
+| RNF | Conservar integridad y trazabilidad al modificar datos oficiales. | El historial identifica responsable, motivo, valores y resolución. |
+| RNF | Presentar resultados comprensibles y consistentes entre módulos. | La misma evaluación se identifica por grupo, periodo y tipo en calendario y acta. |
 
-## 4.2 Requerimientos No Funcionales (RNF) 
+## Modelo del sistema
 
-# V. Modelado del sistema
+La herencia distingue los roles institucionales y la función de aplicación que puede desempeñar un Profesor.
 
-## 5.1 Diagramas UML (casos de uso, clases, secuencia, etc.)
+![Modelo general · herencia de actores](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.png)
 
-{TODO - vista general de los modulos - diagrama de herencia de usuarios/roles/actores}
+[Fuente editable · Modelo general · herencia de actores](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.wsd)
 
-{TODO - vista general de los modulos - diagrama de casos de uso}
+Los casos generales muestran qué resultado obtiene cada actor al usar el sistema.
 
-{TODO - vista general de los modulos - diagrama de componentes}
+![Modelo general · casos de uso](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcu.png)
 
-### Diagrama de clases — Equipo 6 (Registro de Calificaciones y Catálogo de Exámenes)
+[Fuente editable · Modelo general · casos de uso](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcu.wsd)
 
-El proyecto lleva un solo diagrama de clases. Esta es la parte del Equipo 6: muestra las clases de Registro de
-Calificaciones (Acta, Calificacion, Asistencia y SolicitudRevision) y de Catálogo de Exámenes (TipoExamen), con sus
-atributos (`-`, privados) y operaciones (`+`, públicas). El rombo negro (composición) indica que las calificaciones no
-existen sin su acta. En gris aparecen las clases de otros módulos con las que se conectan (Alumno, Grupo y
-ExamenProgramado), para unirlo al diagrama general.
+Las flechas indican qué componente consulta o comunica información a otro.
 
-Código fuente: [e6_clases_calificaciones_catalogo.uml](./docs/architecture/diagrams/e6_clases_calificaciones_catalogo.uml)
+![Modelo general · componentes](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dco.png)
 
-![Diagrama de clases del Equipo 6](./docs/architecture/diagrams/e6_clases_calificaciones_catalogo.png)
+[Fuente editable · Modelo general · componentes](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dco.wsd)
 
-### Modelo entidad-relación — Equipo 6
+El modelo de clases reúne las entidades que conectan los módulos. Un tipo tiene versiones de requisitos. El acta conserva la versión aplicable y agrupa los resultados de los inscritos.
 
-Muestra las tablas que guardan los datos de Registro de Calificaciones y Catálogo de Exámenes y cómo se relacionan.
-Las tablas en gris (alumno y grupo) pertenecen a otros módulos.
+![Modelo general · clases](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.png)
 
-Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams/e6_er_calificaciones_catalogo.uml)
+[Fuente editable · Modelo general · clases](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.wsd)
 
-![Modelo entidad-relación del Equipo 6](./docs/architecture/diagrams/e6_er_calificaciones_catalogo.png)
+### Interfaz de usuario
 
-## 5.2 Interfaz de usuario (mockups, wireframes)
+El acceso inicia con la cuenta institucional. La navegación se organiza por rol. El Alumno pasa de su carga académica al calendario y sus resultados. El Profesor selecciona un grupo para consultar inscritos, registrar asistencia o capturar resultados. El área de control escolar consulta actas y solicitudes pendientes.
 
-# Índice de Módulos
+## Índice de módulos
 
-- [Módulo 1: Alumnos](./modulos/m1_alumnos.md)
-- 
-- [Módulo 2: Inscripciones](./modulos/modulo-inscripciones.md)
-- 
-- [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
-- [Módulo 5: Calendario de Exámenes](./modulos/m5_calendarioExs.md)
--
--
-- [Módulo 8: Aulas](./modulos/m8_Aulas.md)
-## Autenticación y autorización
+| Documento | Responsabilidad |
+|---|---|
+| [Alumnos](modulos/m1_alumnos.md) | Trayectoria y consultas personales |
+| [Inscripciones](modulos/modulo-inscripciones.md) | Selección e inscripción en grupos |
+| [Periodo escolar](modulos/m02_periodo.md) | Vigencia y Ventana de captura |
+| [Profesores](modulos/m3_profesores.md) | Plantilla y perfiles |
+| [Materias](modulos/m4_asignaturas.md) | Información académica y plan de estudios |
+| [M5 · Calendario de exámenes](modulos/m5_calendarioExs.md) | Programación de evaluaciones |
+| [M6 · Registro de calificaciones](docs/modulos/m6_calificaciones.md) | Asistencia, actas, revisión y rectificación |
+| [M8 · Aulas](modulos/m8_Aulas.md) | Asignación y disponibilidad de espacios |
+| [M9 · Catálogo de exámenes](docs/modulos/m9_catalogo_examenes.md) | Tipos y requisitos de evaluación |
 
-{TODO - tabla de aginacion de permisos roles versus modulos}
 
-# Abreviaturas
+## Roles y permisos
 
-# Nomenclaturas
+| Rol | Operaciones representativas |
+|---|---|
+| Alumno | Consultar horarios, resultados y tipos de examen. Presentar Solicitud de revisión. |
+| Profesor | Capturar resultados del grupo, cerrar actas, responder revisiones y presentar Solicitud de rectificación. |
+| Profesor con función de aplicador | Consultar las evaluaciones que le corresponde aplicar. |
+| Coordinador académico | Organizar la actividad académica y administrar el Catálogo de exámenes. |
+| Personal de control escolar | Oficializar actas, autorizar o rechazar rectificaciones y registrar la resolución. |
+| Administrador escolar | Administrar cuentas, profesores y permisos del sistema. |
 
-# Referencias bibliográficas
+## Glosario y nomenclatura
+
+| Término | Uso en el proyecto |
+|---|---|
+| Materia | Unidad académica del plan de estudios. Un grupo corresponde a una oferta concreta. |
+| Periodo escolar | Ciclo académico al que pertenecen grupos y evaluaciones. |
+| Ventana de captura | Intervalo autorizado para registrar calificaciones. |
+| Periodo de exámenes | Intervalo en que el Calendario de exámenes programa evaluaciones. |
+| Catálogo de exámenes | Tipos y requisitos para evaluar. |
+| Calendario de exámenes | Evaluaciones concretas con fecha, grupo y modalidad. |
+| Solicitud de revisión | Petición del Alumno para que el Profesor revise un resultado oficial. |
+| Solicitud de rectificación | Petición del Profesor para corregir un resultado con autorización y registro del Personal de control escolar. |
+| Aula / Auditorio | Espacios físicos con disponibilidad y aforo. |
+| Modalidad virtual | Forma de aplicación en línea que puede prescindir de espacio físico. |
+
+**Abreviaturas.** RF significa requerimiento funcional, RNF requerimiento no funcional, UC caso de uso, UML lenguaje unificado de modelado, ER entidad-relación y NP «No presentó».
+
+Los documentos de M6 y M9 usan la forma `mN_nombre.md`. Los diagramas se identifican por nivel, módulo y tipo. Por ejemplo, `n1-m6-calificaciones-dse-cu01.wsd` es la secuencia de UC01 y su imagen lleva el mismo nombre con extensión PNG. DCU identifica casos de uso, DSE secuencias, DAC actividades, DCO componentes, DES estados y DCL clases.
+
+## Referencias
+
+[Asignación de equipos](teams-info.md) · [Modelos de arquitectura](docs/architecture/diagrams/README.md) · [Criterios de documentación](https://github.com/wichis/26b_is1_proyecto-final/issues/81) · [Estructura](https://github.com/wichis/26b_is1_proyecto-final/issues/82) · [Entrega](https://github.com/wichis/26b_is1_proyecto-final/issues/83) · [Formato](https://github.com/wichis/26b_is1_proyecto-final/issues/84)

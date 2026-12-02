@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Componentes del sistema
+component "Acceso y cuentas" as AC
+component Alumnos as A
+component Inscripciones as I
+component Profesores as P
+component Materias as M
+component "Periodo escolar" as PE
+component "Registro de calificaciones" as R
+component "Catálogo de exámenes" as T
+component "Calendario de exámenes" as C
+component "Aulas y grupos" as G
+AC --> A : sesión y permisos
+A --> I : carga académica
+A --> R : consultar resultados
+I --> G : cupos y grupos
+I --> M : oferta académica
+I --> PE : periodo vigente
+R --> I : alumnos inscritos
+R --> PE : Ventana de captura
+R --> T : requisitos aplicables
+R --> M : acreditaciones
+C --> T : tipos activos
+T --> C : exámenes pendientes
+C --> G : disponibilidad
+C --> P : Profesor con función de aplicador
+@enduml

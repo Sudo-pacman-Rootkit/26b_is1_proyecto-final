@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC06 · Presentar Solicitud de revisión · Secuencia
+actor "Alumno" as A
+boundary "Interfaz de Registro de calificaciones" as UI
+control "Servicio de Registro de calificaciones" as S
+participant "Registro de actas" as X
+database "Datos del módulo" as DB
+autonumber
+A -> UI : Selecciona una calificación oficial propia y\nexplica el motivo
+UI -> S : Presentar Solicitud de revisión
+S -> X : Verificar titular y calificación oficial
+X --> S : Resultado de la consulta
+alt Calificación propia y oficializada
+  S -> DB : Registrar Solicitud de revisión pendiente para\nel Profesor del grupo
+  S --> UI : Folio de revisión disponible
+else Condición incumplida
+  S --> UI : Explicar por qué no procede la revisión
+end
+UI --> A : Mostrar resultado
+@enduml

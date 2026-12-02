@@ -27,7 +27,7 @@
 1. Alan Uribe Hernández
 2. Yael Morales Medina
 3. Richard Hernández Díaz
-4. America Fernanda Flores Lopez 
+4. America Fernanda Flores Lopez
 
 
 
@@ -38,11 +38,9 @@
 4. Samuel Riveroll Vargas
 
 
-## Modulo 6: Modulo Registro de calificaciones + Modulo de catalogo de examenes.
+## Equipo 6 · M6 Registro de calificaciones y M9 Catálogo de exámenes
 
 1. Luis Fernando Guerrero Pedroza
 2. Tendzin Angello Diaz Estrada
 3. Erick Daniel Rosales González
 4. Gabriell Quetzalli Santana Reyes
-
-
