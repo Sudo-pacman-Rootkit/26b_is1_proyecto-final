@@ -57,7 +57,27 @@ Finalmente, buscamos establecer una solución modular, organizada y escalable qu
 # III. Alcance del proyecto
 
 ## 3.1 Limites del proyecto
+El proyecto contempla el análisis, diseño y desarrollo de un sistema de control escolar orientado a la administración de los principales procesos académicos y administrativos de una institución educativa. Sin embargo, su alcance se encuentra delimitado por las siguientes consideraciones:
 
+## Dentro de los límites del proyecto:
++ Desarrollo de una plataforma para centralizar y administrar la información escolar.
++ Gestión de periodos académicos, alumnos, profesores y asignaturas.
++ Administración de aulas y calendarios escolares.
++ Registro y consulta de calificaciones.
++ Gestión del catálogo de exámenes y de los procesos de inscripción.
+  
+## Implementación de funcionalidades de consulta, registro, actualización y eliminación de información, de acuerdo con los permisos correspondientes.
+
++ Organización del sistema mediante módulos independientes que faciliten su mantenimiento y evolución.
++ Fuera de los límites del proyecto:
++ Sustituir integralmente los sistemas institucionales oficiales o las plataformas administrativas existentes.
++ Realizar trámites oficiales ante dependencias educativas externas.
++ Gestionar procesos financieros, como pagos de colegiaturas, becas, facturación o administración de recursos económicos.
++ Implementar sistemas de educación virtual, videoconferencias o impartición de clases en línea.
++ Desarrollar aplicaciones móviles nativas para los distintos sistemas operativos.
++ Garantizar la integración con plataformas externas o bases de datos institucionales que no se encuentren disponibles o cuya conexión no esté contemplada en los requerimientos.
+  
+El desarrollo se enfocará en las funcionalidades definidas en los requerimientos del proyecto y en los recursos técnicos disponibles durante su implementación. Cualquier funcionalidad adicional que no esté contemplada en este alcance deberá evaluarse y documentarse antes de considerarse parte del sistema.
 ## 3.2 Exclusiones
 
 # IV. Requerimientos
