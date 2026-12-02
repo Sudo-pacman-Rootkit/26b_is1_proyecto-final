@@ -237,71 +237,69 @@ El coordinador registra el archivo o enlace institucional del temario y lo asoci
 ![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_actividad.png)
 # Diagrama de secuencia
 
-# Diagrama de secuencia
-
 Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
 
-### UC01 Consultar avance curricular
+### UC01: Consultar avance curricular
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC01](../docs/architecture/diagrams/e4_m4_uc01_diagrama_secuencia.png)
 
-### UC02 Consultar mapa curricular
+### UC02: Consultar mapa curricular
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC02](../docs/architecture/diagrams/e4_m4_uc02_diagrama_secuencia.png)
 
-### UC03 Consultar asignaturas sugeridas
+### UC03: Consultar asignaturas sugeridas
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC03](../docs/architecture/diagrams/e4_m4_uc03_diagrama_secuencia.png)
 
-### UC04 Buscar y filtrar asignaturas
+### UC04: Buscar y filtrar asignaturas
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC04](../docs/architecture/diagrams/e4_m4_uc04_diagrama_secuencia.png)
 
-### UC05 Consultar temario de asignatura
+### UC05: Consultar temario de asignatura
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC05](../docs/architecture/diagrams/e4_m4_uc05_diagrama_secuencia.png)
 
-### UC06 Consultar información de asignatura
+### UC06: Consultar información de asignatura
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC06](../docs/architecture/diagrams/e4_m4_uc06_diagrama_secuencia.png)
 
-### UC07 Definir seriación
+### UC07: Definir seriación
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_secuencia.png)
 
-### UC08 Definir datos académicos
+### UC08: Definir datos académicos
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_secuencia.png)
 
-### UC09 Activar/desactivar asignatura
+### UC09: Activar/desactivar asignatura
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_secuencia.png)
 
-### UC10 Modificar asignaturas
+### UC10: Modificar asignaturas
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_secuencia.png)
 
-### UC11 Registrar asignatura
+### UC11: Registrar asignatura
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_secuencia.png)
 
-### UC12 Registrar temario asignatura
+### UC12: Registrar temario asignatura
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_secuencia.png)
 
-### UC13 Gestionar plan de estudios y mapa curricular
+### UC13: Gestionar plan de estudios y mapa curricular
 [Ver código fuente UML](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.uml)
 
 ![Diagrama de secuencia UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_secuencia.png)
