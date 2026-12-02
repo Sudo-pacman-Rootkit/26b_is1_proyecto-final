@@ -1,0 +1,65 @@
+
+@startuml
+title Diagrama de Componentes
+title Equipo 4 - Módulo 4: Asignaturas/Materias
+
+top to bottom direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+
+actor Alumno
+actor Docente
+actor "Coordinador de la carrera" as Coordinador
+
+package "Módulo 4: Asignaturas/Materias" {
+
+  component "Interfaz del módulo" as UI
+
+  package "Consultas académicas" {
+    component "Consultar mapa curricular" as C1
+    component "Consultar avance y sugerencias" as C2
+    component "Consultar información y buscar asignaturas" as C3
+    component "Consultar temarios" as C4
+  }
+
+  package "Administración académica" {
+    component "Registrar y modificar asignaturas" as A1
+    component "Activar o desactivar asignaturas" as A2
+    component "Definir datos académicos y seriación" as A3
+    component "Gestionar plan de estudios y mapa curricular" as A4
+    component "Registrar temarios" as A5
+  }
+
+  component "Acceso a datos" as Datos
+  database "Base de datos académica" as BD
+
+  Alumno --> UI
+  Docente --> UI
+  Coordinador --> UI
+
+  UI --> C1
+  UI --> C2
+  UI --> C3
+  UI --> C4
+
+  UI --> A1
+  UI --> A2
+  UI --> A3
+  UI --> A4
+  UI --> A5
+
+  C1 --> Datos
+  C2 --> Datos
+  C3 --> Datos
+  C4 --> Datos
+
+  A1 --> Datos
+  A2 --> Datos
+  A3 --> Datos
+  A4 --> Datos
+  A5 --> Datos
+
+  Datos --> BD
+}
+
+@enduml
