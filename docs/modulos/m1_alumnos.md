@@ -402,9 +402,4 @@ El acceso a cada operación depende de la sesión autenticada y del rol del usua
 ---
 
 ## X. Referencias Bibliográficas
-
-1. Sommerville, I. *Ingeniería de software*. Pearson Educación.
-2. Pressman, R. S. y Maxim, B. R. *Ingeniería de software: Un enfoque práctico*. McGraw-Hill.
-3. Object Management Group (OMG). *OMG Unified Modeling Language (OMG UML)*. Disponible en: https://www.omg.org/spec/UML/
-4. PlantUML. *PlantUML Language Reference Guide*. Disponible en: https://plantuml.com/
-5. Documentación del proyecto *Sistema Integral de Control Escolar* — Repositorio `26b_is1_proyecto-final` (rama `develop`).
+- PlantUML Documentation. (2025). *PlantUML Language Reference Guide*. https://plantuml.com/
