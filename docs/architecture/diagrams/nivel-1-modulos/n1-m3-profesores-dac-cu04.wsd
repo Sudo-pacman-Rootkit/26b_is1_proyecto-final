@@ -1,0 +1,92 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC4. Dar de baja profesor: actividades
+
+|Administrador escolar|
+start
+:Seleccionar profesor y confirmar solicitud de baja;
+|Módulo Profesores|
+:Comprobar identidad y permiso de operación;
+if (¿Acceso autorizado?) then (sí)
+else (no)
+ :Informar rechazo de acceso;
+ stop
+endif
+
+:Obtener profesor y estado;
+if (¿La consulta terminó correctamente?) then (sí)
+else (no)
+ :Informar fallo de consulta sin cambiar el estado;
+ stop
+endif
+
+if (¿Existe el registro?) then (sí)
+else (no)
+ :Informar que no se encontró el profesor;
+ stop
+endif
+if (¿La baja ya está aplicada?) then (sí)
+ :Informar el estado sin borrar datos;
+ stop
+else (no)
+endif
+:Aplicar baja lógica y conservar historial;
+if (¿Actualización confirmada?) then (sí)
+ :Mostrar confirmación de baja;
+else (no)
+ :Informar fallo sin confirmar la baja;
+endif
+stop
+@enduml
