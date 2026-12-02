@@ -112,14 +112,19 @@ El siguiente diagrama representa las funciones y los actores del Módulo Periodo
 ## Glosario y Abreviaturas
 
 | Término | Definición |
-|---|---|
-| Periodo escolar | Intervalo en el que se desarrollan las actividades académicas. |
-| Periodo activo | Periodo escolar habilitado como vigente dentro del sistema. |
-| Periodo histórico | Periodo escolar anterior que se conserva para consulta. |
-| Ventana de captura de notas | Intervalo durante el cual se permite registrar o capturar calificaciones. |
-| UML | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
-| RF | Requerimiento funcional. |
-| RNF | Requerimiento no funcional. |
+| :--- | :--- |
+| **PeriodoEscolar** | Intervalo académico definido por fechas de inicio y fin en el que se desarrollan las actividades escolares de un ciclo lectivo (no debe confundirse con el semestre sugerido de una asignatura). |
+| **PeriodoEscolar activo** | `PeriodoEscolar` habilitado como vigente dentro del sistema; solo puede existir uno activo a la vez para operar inscripciones, evaluaciones y captura de calificaciones. |
+| **PeriodoEscolar planificado** | `PeriodoEscolar` registrado en el sistema con sus fechas generales, pero que aún no ha sido activado ni iniciado operativamente. |
+| **PeriodoEscolar histórico (finalizado)** | `PeriodoEscolar` concluido y cerrado cuyas ventanas operativas están bloqueadas y que se conserva en el sistema únicamente para consulta académica. |
+| **VentanaCaptura** | Intervalo de tiempo configurado dentro de un `PeriodoEscolar` durante el cual se permite a los profesores registrar o capturar calificaciones de un tipo de evaluación. |
+| **VentanaInscripcion** | Intervalo de tiempo independiente configurado dentro de un `PeriodoEscolar` durante el cual los alumnos pueden realizar su proceso de inscripción o reinscripción a asignaturas. |
+| **Control Escolar** | Rol administrativo responsable de registrar, configurar, activar y finalizar cada `PeriodoEscolar`, así como de administrar sus `VentanaCaptura` y `VentanaInscripcion`. |
+| **Profesor** | Actor académico con permisos para consultar el `PeriodoEscolar` activo o histórico y consultar las fechas vigentes de `VentanaCaptura`. |
+| **Alumno** | Actor académico con permisos para consultar el `PeriodoEscolar` vigente o histórico y conocer los plazos de `VentanaInscripcion`. |
+| **UML** | Lenguaje Unificado de Modelado (*Unified Modeling Language*), estándar utilizado para especificar y visualizar los diagramas de casos de uso, contexto, secuencia y actividad del módulo. |
+| **RF** | Requerimiento funcional; especificación de una operación o comportamiento que el módulo debe ejecutar (como registrar, activar o finalizar un `PeriodoEscolar`). |
+| **RNF** | Requerimiento no funcional; criterio de calidad, restricción o regla técnica del sistema (como unicidad de clave, no traslape de fechas o control de concurrencia en periodos activos). |
 
 ## Requerimientos no funcionales
 
