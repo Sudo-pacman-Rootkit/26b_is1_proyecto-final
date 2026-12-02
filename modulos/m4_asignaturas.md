@@ -173,7 +173,50 @@ El alumno o docente consulta el archivo o enlace institucional del temario asoci
 
 ![Diagrama de actividades - UC06: Consultar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc06_actividad.png)
 
-## Coordinador de la carrera
+## Coordinador de la carrera 
+
+### UC07: Registrar asignatura
+
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
+
+### UC08: Modificar asignatura
+
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
+
+### UC09: Activar o desactivar asignatura
+
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
+
+### UC10: Definir datos académicos
+
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
+
+### UC11: Definir seriación
+
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
+
+### UC13: Registrar temario de asignatura
+
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+
 
 ### UC07: Registrar asignatura
 
