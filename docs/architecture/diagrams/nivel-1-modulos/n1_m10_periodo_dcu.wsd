@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Control Escolar" as CE
+actor "Profesor" as Profesor
+actor "Alumno" as Alumno
+
+rectangle "Módulo PeriodoEscolar" {
+    usecase "Registrar Nuevo PeriodoEscolar" as UC1
+    usecase "Activar PeriodoEscolar" as UC2
+    usecase "Consultar PeriodoEscolar Activo / Histórico" as UC3
+    usecase "Finalizar PeriodoEscolar" as UC4
+    usecase "Gestionar VentanaCaptura" as UC5
+    usecase "Gestionar VentanaInscripcion" as UC6
+}
+
+CE --> UC1
+CE --> UC2
+CE --> UC3
+CE --> UC4
+CE --> UC5
+CE --> UC6
+
+Profesor --> UC3
+Alumno --> UC3
+@enduml

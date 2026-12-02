@@ -105,7 +105,6 @@ El acceso inicia con la cuenta institucional. La navegación se organiza por rol
 | [M8 · Aulas](modulos/m8_Aulas.md) | Asignación y disponibilidad de espacios |
 | [M9 · Catálogo de exámenes](docs/modulos/m9_catalogo_examenes.md) | Tipos y requisitos de evaluación |
 
-
 ## Roles y permisos
 
 | Rol | Operaciones representativas |

@@ -1,0 +1,30 @@
+@startuml
+title Diagrama de Secuencia - UC03: Consultar PeriodoEscolar Activo / Histórico
+skinparam shadowing false
+
+actor "Control Escolar / Profesor / Alumno" as Usuario
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+database "Base de Datos" as DB
+
+Usuario -> UI : 1. Acceder a consulta de PeriodoEscolar
+activate UI
+UI -> API : 2. GET /periodos-escolares?filtro={activo|historico}
+activate API
+
+API -> DB : 3. SELECT * FROM PeriodoEscolar (con ventanas asociadas)
+activate DB
+DB --> API : 4. Lista de PeriodoEscolar
+deactivate DB
+
+alt Existen registros
+    API --> UI : 5. HTTP 200 OK (JSON con PeriodoEscolar)
+    UI --> Usuario : 6. Mostrar detalles (clave, fechas, estatus y ventanas)
+else Sin registros disponibles
+    API --> UI : 5. HTTP 404 Not Found
+    UI --> Usuario : 6. Mostrar mensaje "No hay periodos registrados"
+end
+
+deactivate API
+deactivate UI
+@enduml
