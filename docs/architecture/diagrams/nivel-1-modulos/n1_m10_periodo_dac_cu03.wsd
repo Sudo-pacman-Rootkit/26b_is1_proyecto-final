@@ -1,0 +1,21 @@
+@startuml
+title Diagrama de Actividad - UC03: Consultar PeriodoEscolar Activo / Histórico
+skinparam shadowing false
+
+|Control Escolar / Profesor / Alumno|
+start
+:Acceder a la consulta de PeriodoEscolar;
+:Seleccionar filtro (activo o histórico);
+
+|Sistema (Módulo PeriodoEscolar)|
+:Consultar registros de PeriodoEscolar y ventanas asociadas;
+if (¿Existen registros para el filtro seleccionado?) then (Sí)
+  |Control Escolar / Profesor / Alumno|
+  :Visualizar clave, fechas, estatus y ventanas del PeriodoEscolar;
+  stop
+else (No)
+  |Control Escolar / Profesor / Alumno|
+  :Mostrar mensaje de ausencia de registros;
+  stop
+endif
+@enduml

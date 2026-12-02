@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de Actividad - UC06: Gestionar VentanaInscripcion
+skinparam shadowing false
+
+|Control Escolar|
+start
+:Seleccionar PeriodoEscolar;
+:Abrir gestión de VentanaInscripcion;
+:Definir o modificar modalidad y fechas/horas de inscripción;
+
+|Sistema (Módulo PeriodoEscolar)|
+:Consultar fechas de inicio y fin del PeriodoEscolar;
+if (¿VentanaInscripcion está dentro del PeriodoEscolar?) then (Sí)
+  if (¿Existen traslapes inválidos en VentanaInscripcion?) then (Sí)
+    |Control Escolar|
+    :Mostrar error de traslape de ventanas;
+    stop
+  else (No)
+    :Guardar o actualizar VentanaInscripcion;
+    |Control Escolar|
+    :Confirmar ventanas de inscripción disponibles;
+    stop
+  endif
+else (No)
+  |Control Escolar|
+  :Mostrar error de fechas fuera del PeriodoEscolar;
+  stop
+endif
+@enduml
