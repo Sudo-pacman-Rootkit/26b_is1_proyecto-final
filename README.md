@@ -86,7 +86,21 @@ El diagrama de dominio reúne las clases y relaciones que conectan los módulos 
 
 ![Diagrama general de clases del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.png)
 
-Los diagramas generales de casos de uso y componentes quedan pendientes de integración.
+### Casos de uso del sistema
+
+El diagrama agrupa los objetivos principales de los módulos y los actores que los usan. Las responsabilidades con asignación de rol pendiente se muestran como funciones autorizadas. Las diferencias entre módulos se detallan en [Autenticación y autorización](#autenticación-y-autorización).
+
+[Fuente PlantUML del diagrama de casos de uso](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcu.wsd)
+
+![Diagrama general de casos de uso del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcu.png)
+
+### Componentes del sistema
+
+El modelo identifica los componentes lógicos y las principales dependencias entre módulos. La flecha apunta al módulo del que se consulta información o una regla.
+
+[Fuente PlantUML del diagrama de componentes](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dco.wsd)
+
+![Diagrama general de componentes del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dco.png)
 
 ## 5.2 Interfaz de usuario (mockups, wireframes)
 
@@ -105,7 +119,26 @@ Los diagramas generales de casos de uso y componentes quedan pendientes de integ
 
 ## Autenticación y autorización
 
-{TODO - tabla de aginacion de permisos roles versus modulos}
+Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de operación se determinan por el rol y por las condiciones de cada módulo, como el grupo asignado, el registro propio o una ventana vigente.
+
+| Módulo | Rol documentado | Operaciones y alcance |
+|---|---|---|
+| [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) | Usuario con cuenta | Iniciar y cerrar sesión, cambiar o recuperar su contraseña. |
+| [Alumnos](./docs/modulos/m1_alumnos.md) | Control Escolar / Administrador, Alumno | Control Escolar administra expedientes y bajas. El alumno consulta su propio expediente, su historial y constancias, y edita sus datos de contacto y domicilio. |
+| [Inscripciones](./modulos/modulo-inscripciones.md) | Alumno, Administrador / Coordinador | El alumno consulta la oferta, selecciona materias y confirma la inscripción. El responsable administra ventanas, cupos y ajustes. |
+| [Periodos escolares](./modulos/m10_periodo.md) | Control Escolar, Profesor, Alumno | Control Escolar administra periodos y ventanas. El profesor consulta fechas de captura. El alumno consulta plazos de inscripción. |
+| [Profesores](./docs/modulos/m3_profesores.md) | Administrador escolar, Profesor | El administrador gestiona el padrón docente. Cada profesor consulta su perfil y solo puede actualizar los campos autorizados del perfil asociado a su sesión. |
+| [Asignaturas y materias](./modulos/m4_asignaturas.md) | Alumno, Profesor, Coordinación académica | El alumno consulta el plan y su avance. El profesor consulta información y temarios. Coordinación gestiona asignaturas, seriación y planes de estudio. |
+| [Calendario de exámenes](./modulos/m5_calendarioExs.md) | Administrador / Coordinador, Alumno, Profesor aplicador | El responsable programa y publica. El alumno consulta su calendario. El profesor aplicador consulta su calendario de aplicación y la lista de asistencia. |
+| [Aulas y grupos](./modulos/m8_Aulas.md) | Alumno, Profesor, Administrador / Coordinador | Alumno y profesor consultan disponibilidad y horarios. El profesor solicita espacio. El responsable administra y asigna los espacios. |
+| [Registro de calificaciones](./modulos/m8_calificaciones.md) | Profesor, Personal de Control Escolar, Alumno | El profesor captura calificaciones y asistencia y cierra actas de sus grupos. Control Escolar oficializa. El alumno consulta sus resultados y solicita revisión. |
+| [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md) | Personal de Control Escolar, Profesor, Alumno | Profesor y alumno consultan los tipos activos y requisitos. El módulo asigna el alta y los cambios a Control Escolar. La responsabilidad debe conciliarse con Coordinación académica. |
+
+**Acuerdos pendientes**
+
+- Precisar con Inicio de sesión cómo se vincula la cuenta al perfil de Profesor y qué campos admite la autoedición.
+- Conciliar los permisos administrativos de Inscripciones, Calendario y Aulas. Sus modelos usan la denominación «Administrador / Coordinador».
+- Conciliar la administración de tipos y requisitos de examen. El diagrama general de actores la atribuye a Coordinación académica, mientras que el módulo de Catálogo la asigna a Control Escolar.
 
 # Abreviaturas
 
