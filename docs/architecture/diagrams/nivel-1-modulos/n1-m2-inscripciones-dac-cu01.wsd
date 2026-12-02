@@ -1,0 +1,32 @@
+@startuml
+title UC01 - Consultar oferta académica - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Alumno|
+start
+:Solicitar oferta académica;
+|Inscripciones|
+:Consultar periodo vigente;
+if (¿Existe periodo consultable?) then (Sí)
+ :Solicitar grupos ofertados a Aulas y Grupos;
+ :Consultar datos de Materias;
+ :Obtener horarios, profesor y cupos;
+ :Calcular lugares disponibles;
+ :Mostrar oferta académica;
+else (No)
+ :Mostrar ausencia de oferta;
+endif
+|Alumno|
+:Revisar información;
+stop
+@enduml
