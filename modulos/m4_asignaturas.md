@@ -111,9 +111,14 @@ Representa las funciones principales del módulo y los actores que interactúan 
 
 ![Diagrama de casos de uso del Módulo 4: Asignaturas/Materias](../docs/architecture/diagrams/e4_m4_asignaturas_casos_uso.png)
 
+
 # Diagrama de componentes
 
-Representa los componentes que participan en las funcionalidades del módulo y sus relaciones. Se muestra un diagrama por cada caso de uso.
+El diagrama representa la organización de los componentes del módulo de Asignaturas/Materias, sus responsabilidades y las relaciones entre ellos. Incluye las funciones de consulta académica, administración de asignaturas, gestión curricular y gestión de temarios.
+
+**Código fuente:** [Diagrama de componentes del Módulo 4](../docs/architecture/diagrams/e4_m4_diagrama_componentes.uml)
+
+![Diagrama de componentes - Módulo 4: Asignaturas/Materias](../docs/architecture/diagrams/e4_m4_diagrama_componentes.png)
 
 # Diagrama de actividades
 
