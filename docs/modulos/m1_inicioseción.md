@@ -215,3 +215,39 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 * **Archivo fuente PlantUML:** [`e1_m1_componentes_recuperar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_componentes_recuperar_contrasena.uml)
 
 ![Diagrama de Componentes - Recuperar Contraseña](../resources/imgs/e1_m1_componentes_recuperar_contrasena.png)
+
+---
+
+## 11. Glosario de Términos
+
+* **Autenticación:** Proceso mediante el cual el sistema verifica que las credenciales (`Correo` y `Contrasena`) proporcionadas por un `Usuario` coinciden con un registro válido y habilitado en `BD_Escolar`.
+* **Bitácora de Acceso (`BitacoraAcceso`):** Registro histórico e inmutable de auditoría donde se almacenan todos los eventos críticos de seguridad (inicios de sesión exitosos o fallidos, cierres, bloqueos, cambios y recuperaciones de contraseña), incluyendo fecha, hora y dirección IP.
+* **Bloqueo Preventivo:** Mecanismo de defensa que restringe temporalmente el acceso a una cuenta (cambiando su estado a `Bloqueada`) cuando se detectan tres (3) intentos fallidos consecutivos de inicio de sesión.
+* **Credenciales:** Conjunto de datos confidenciales (`Correo` institucional y `Contrasena`) que identifican y validan a un usuario dentro del sistema escolar.
+* **Expiración de Sesión:** Finalización automática de una sesión activa cuando transcurre el tiempo máximo permitido de inactividad (15 minutos), obligando al usuario a autenticarse nuevamente.
+* **Hash Criptográfico:** Cadena alfanumérica de longitud fija generada mediante un algoritmo matemático unidireccional a partir de una contraseña en texto plano, garantizando que la clave original no pueda ser leída ni reconstruida desde la base de datos.
+* **Sesión (`Sesion`):** Instancia temporal creada por el servidor tras una autenticación exitosa que mantiene el estado de acceso del usuario (`Activa`, `Cerrada` o `Expirada`) mientras navega entre los distintos módulos del sistema.
+* **Token de Recuperación:** Código único y temporal con vigencia limitada enviado al correo electrónico registrado del usuario para autorizar el restablecimiento seguro de una contraseña olvidada.
+* **Usuario (`Usuario`):** Entidad base generalizada en el diagrama de herencia del sistema que agrupa los atributos y métodos de autenticación compartidos por todos los perfiles institucionales (Alumnos, Profesores, Administradores, Coordinadores, Control Escolar y Directivos).
+
+---
+
+## 12. Abreviaturas y Acrónimos
+
+| Abreviatura / Acrónimo | Significado | Contexto de Uso en el Módulo |
+| :--- | :--- | :--- |
+| **BD** | Base de Datos | Repositorio central de persistencia (`BD_Escolar`) donde residen las tablas `Usuarios`, `Sesiones`, `TokensRecuperacion` y `BitacoraAcceso`. |
+| **CU / UC** | Caso de Uso (*Use Case*) | Identificador funcional de los procesos principales del módulo (`UC-01` a `UC-04`). |
+| **ID** | Identificador Único | Clave primaria que distingue registros específicos (`idSesion`, `idRegistro`). |
+| **IP** | Protocolo de Internet (*Internet Protocol*) | Dirección de red del dispositivo cliente registrada en `BitacoraAcceso` para trazabilidad de seguridad. |
+| **RF** | Requerimiento Funcional | Especificación de comportamiento obligatorio del módulo (`RF-01` a `RF-07`). |
+| **RNF** | Requerimiento No Funcional | Criterio de calidad, seguridad y privacidad del módulo (`RNF-01` a `RNF-03`). |
+| **SMTP** | Protocolo Simple de Transferencia de Correo (*Simple Mail Transfer Protocol*) | Servicio utilizado por `ServicioCorreoSMTP` para enviar tokens temporales de recuperación de contraseña. |
+| **UI** | Interfaz de Usuario (*User Interface*) | Componentes visuales de interacción (`VistaLogin`, `MenuNavegacion`, `VistaPerfilUsuario`, `VistaRecuperacionContrasena`). |
+| **UML** | Lenguaje Unificado de Modelado (*Unified Modeling Language*) | Estándar empleado para construir los diagramas estructurales y de comportamiento del módulo. |
+
+---
+
+## 13. Referencias
+
+- PlantUML Documentation. (2025). *PlantUML Language Reference Guide*. https://plantuml.com/
