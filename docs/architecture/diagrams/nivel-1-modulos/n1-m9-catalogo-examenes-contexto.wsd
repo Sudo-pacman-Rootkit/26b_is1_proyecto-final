@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Nivel 1 · Catálogo de exámenes
+left to right direction
+rectangle "Catálogo de exámenes" as M
+actor "Coordinador académico" as A0
+A0 --> M
+actor "Profesor" as A1
+A1 --> M
+actor "Alumno" as A2
+A2 --> M
+component "Calendario de exámenes" as X0 #F0EFF7
+M --> X0 : Consulta de pendientes
+M --> X0 : Tipos y requisitos para programar
+component "Registro de calificaciones" as X1 #F0EFF7
+M --> X1 : Requisitos para evaluar
+@enduml

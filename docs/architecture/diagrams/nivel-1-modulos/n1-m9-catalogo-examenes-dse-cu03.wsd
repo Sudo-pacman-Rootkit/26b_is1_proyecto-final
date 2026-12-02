@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M9 · UC03 · Consultar Catálogo de exámenes · Secuencia
+actor "Profesor o Alumno" as A
+boundary "Interfaz de Catálogo de exámenes" as UI
+control "Servicio de Catálogo de exámenes" as S
+participant "Repositorio del Catálogo" as X
+database "Datos del módulo" as DB
+autonumber
+A -> UI : Solicita los tipos activos y sus requisitos
+UI -> S : Consultar Catálogo de exámenes
+S -> X : Recuperar tipos activos y requisitos vigentes
+X --> S : Resultado de la consulta
+alt Hay tipos activos
+  S -> S : Mostrar clave, nombre, asistencia, mínimo\naprobatorio y oportunidades
+  S --> UI : Consulta completada
+else Condición incumplida
+  S --> UI : Mostrar que no hay tipos activos
+end
+UI --> A : Mostrar resultado
+@enduml
