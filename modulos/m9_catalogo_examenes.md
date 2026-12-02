@@ -186,7 +186,7 @@ Código fuente: [estados_requisitos.puml](./resources/uml/m9_catalogo_examenes/e
 
 ## Diagrama de clases
 
-El profesor pidió **un solo diagrama de clases para todo el proyecto**, así que no va dentro de cada módulo. El del Equipo 6 (Registro de Calificaciones y Catálogo de Exámenes juntos, con las clases de otros módulos en gris) está en el README, sección [5.1 Diagramas UML](../README.md#51-diagramas-uml-casos-de-uso-clases-secuencia-etc).
+Las clases de este módulo se incluyen en el [diagrama de clases del sistema](../README.md#clases-del-sistema).
 
 ## Dato, metadatos y reglas
 
@@ -229,7 +229,9 @@ Son las mismas claves que usa el módulo Calendario de Exámenes.
 
 ### Modelo entidad-relación
 
-La tabla `tipo_examen` de este módulo están en el modelo entidad-relación del Equipo 6, junto al diagrama de clases, en el README, sección [5.1 Diagramas UML](../README.md#51-diagramas-uml-casos-de-uso-clases-secuencia-etc).
+La tabla `tipo_examen` se describe en el modelo de datos compartido con Registro de calificaciones.
+
+[Imagen del modelo de datos](../docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.png) · [Fuente PlantUML](../docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd)
 
 ## Glosario y Abreviaturas
 - **Tipo de examen:** Clase de evaluación (parcial, ordinario, extraordinario o título de suficiencia).

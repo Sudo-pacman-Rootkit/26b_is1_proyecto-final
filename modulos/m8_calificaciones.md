@@ -270,7 +270,7 @@ Código fuente: [estados_solicitud_revision.puml](./resources/uml/m8_calificacio
 
 ## Diagrama de clases
 
-El profesor pidió **un solo diagrama de clases para todo el proyecto**, así que no va dentro de cada módulo. El del Equipo 6 (Registro de Calificaciones y Catálogo de Exámenes juntos, con las clases de otros módulos en gris) está en el README, sección [5.1 Diagramas UML](../README.md#51-diagramas-uml-casos-de-uso-clases-secuencia-etc).
+Las clases de este módulo se incluyen en el [diagrama de clases del sistema](../README.md#clases-del-sistema).
 
 ## Dato, metadatos y reglas
 
@@ -303,7 +303,9 @@ El **dato** es la información principal que maneja el módulo; los **metadatos*
 
 ### Modelo entidad-relación
 
-Las tablas de este módulo están en el modelo entidad-relación del Equipo 6, junto al diagrama de clases, en el README, sección [5.1 Diagramas UML](../README.md#51-diagramas-uml-casos-de-uso-clases-secuencia-etc).
+Las tablas de este módulo se describen en el modelo de datos compartido con Catálogo de exámenes.
+
+[Imagen del modelo de datos](../docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.png) · [Fuente PlantUML](../docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd)
 
 ## Glosario y Abreviaturas
 - **NP:** No presentó.

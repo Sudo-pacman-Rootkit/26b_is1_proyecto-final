@@ -2,13 +2,23 @@
 
 # Tabla de contenido
 
+- [Introducción](#i-introducción)
+- [Contexto del proyecto](#ii-contexto-del-proyecto)
+- [Alcance del proyecto](#iii-alcance-del-proyecto)
+- [Requerimientos](#iv-requerimientos)
+- [Modelado del sistema](#v-modelado-del-sistema)
+- [Índice de módulos](#índice-de-módulos)
+- [Autenticación y autorización](#autenticación-y-autorización)
+
 # I. Introducción
 
 # II. Contexto del proyecto
 
-{TODO diagrama de contexto del proyecto png}
+El diagrama de contexto muestra el límite del sistema y sus intercambios con el alumnado, el profesorado, la coordinación académica y Control Escolar.
 
-{TODO diagrama de contexto codigo fuente uml - una referencia}
+[Fuente PlantUML del diagrama de contexto](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-contexto.wsd)
+
+![Diagrama de contexto del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-contexto.png)
 
 ## 2.1. Problemas que se pretenden resolver
 El presente sistema de control escolar es una herramienta fundamental para la administración de las actividades académicas de una institución educativa.
@@ -54,48 +64,44 @@ Finalmente, buscamos establecer una solución modular, organizada y escalable qu
 
 ## 4.1 Requerimientos funcionales (RF)
 
-## 4.2 Requerimientos No Funcionales (RNF) 
+## 4.2 Requerimientos No Funcionales (RNF)
 
 # V. Modelado del sistema
 
 ## 5.1 Diagramas UML (casos de uso, clases, secuencia, etc.)
 
-{TODO - vista general de los modulos - diagrama de herencia de usuarios/roles/actores}
+### Actores del sistema
 
-{TODO - vista general de los modulos - diagrama de casos de uso}
+El modelo de actores presenta los roles generales y su especialización dentro del sistema.
 
-{TODO - vista general de los modulos - diagrama de componentes}
+[Fuente PlantUML del diagrama de actores](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.wsd)
 
-### Diagrama de clases — Equipo 6 (Registro de Calificaciones y Catálogo de Exámenes)
+![Diagrama general de actores del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.png)
 
-El proyecto lleva un solo diagrama de clases. Esta es la parte del Equipo 6: muestra las clases de Registro de
-Calificaciones (Acta, Calificacion, Asistencia y SolicitudRevision) y de Catálogo de Exámenes (TipoExamen), con sus
-atributos (`-`, privados) y operaciones (`+`, públicas). El rombo negro (composición) indica que las calificaciones no
-existen sin su acta. En gris aparecen las clases de otros módulos con las que se conectan (Alumno, Grupo y
-ExamenProgramado), para unirlo al diagrama general.
+### Clases del sistema
 
-Código fuente: [e6_clases_calificaciones_catalogo.uml](./docs/architecture/diagrams/e6_clases_calificaciones_catalogo.uml)
+El diagrama de dominio reúne las clases y relaciones que conectan los módulos del sistema de control escolar.
 
-![Diagrama de clases del Equipo 6](./docs/architecture/diagrams/e6_clases_calificaciones_catalogo.png)
+[Fuente PlantUML del diagrama de clases](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.wsd)
 
-### Modelo entidad-relación — Equipo 6
+![Diagrama general de clases del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.png)
 
-Muestra las tablas que guardan los datos de Registro de Calificaciones y Catálogo de Exámenes y cómo se relacionan.
-Las tablas en gris (alumno y grupo) pertenecen a otros módulos.
-
-Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams/e6_er_calificaciones_catalogo.uml)
-
-![Modelo entidad-relación del Equipo 6](./docs/architecture/diagrams/e6_er_calificaciones_catalogo.png)
+Los diagramas generales de casos de uso y componentes quedan pendientes de integración.
 
 ## 5.2 Interfaz de usuario (mockups, wireframes)
 
-# Índice de Módulos
+# Índice de módulos
 
-- [Módulo 1: Alumnos](./docs/modulos/m1_alumnos.md) 
-- 
-- [Módulo 2: Inscripciones](./modulos/modulo-inscripciones.md)
-- 
-- [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
+- [Alumnos](./docs/modulos/m1_alumnos.md)
+- [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md)
+- [Inscripciones](./modulos/modulo-inscripciones.md)
+- [Periodos escolares](./modulos/m10_periodo.md)
+- [Profesores](./docs/modulos/m3_profesores.md)
+- [Asignaturas y materias](./modulos/m4_asignaturas.md)
+- [Calendario de exámenes](./modulos/m5_calendarioExs.md)
+- [Aulas y grupos](./modulos/m8_Aulas.md)
+- [Registro de calificaciones](./modulos/m8_calificaciones.md)
+- [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md)
 
 ## Autenticación y autorización
 
