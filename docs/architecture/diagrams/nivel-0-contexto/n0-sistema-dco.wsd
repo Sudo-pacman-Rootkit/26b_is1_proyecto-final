@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Componentes lógicos del Sistema de Control Escolar · Nivel 0
+top to bottom direction
+skinparam packageStyle rectangle
+
+package "Acceso y comunidad" {
+  component "Inicio de sesión\nSesiones y acceso compartido" as Acceso
+  component Alumnos
+  component Profesores
+}
+
+package "Organización académica" {
+  component "Periodos escolares" as Periodos
+  component Asignaturas
+  component Inscripciones
+}
+
+package "Evaluaciones y espacios" {
+  component "Calendario de exámenes" as Calendario
+  component "Aulas y grupos" as Aulas
+  component "Catálogo de exámenes" as Catalogo
+  component "Registro de calificaciones" as Calificaciones
+}
+
+note top of Acceso
+  Capacidad transversal de autenticación y sesión.
+  Cada módulo aplica sus reglas de autorización.
+end note
+
+Inscripciones ..> Alumnos : matrícula y estado
+Inscripciones ..> Asignaturas : oferta y seriación
+Inscripciones ..> Periodos : ventana de inscripción
+Calendario ..> Aulas : espacios y horarios
+Calendario ..> Catalogo : tipos de examen
+Calificaciones ..> Periodos : ventana de captura
+Calificaciones ..> Inscripciones : lista de inscritos
+Calificaciones ..> Profesores : identidad docente
+Calificaciones ..> Catalogo : requisitos de evaluación
+@enduml

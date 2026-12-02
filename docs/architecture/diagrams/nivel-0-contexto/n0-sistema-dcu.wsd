@@ -1,0 +1,89 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Casos de uso del Sistema de Control Escolar · Nivel 0
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Usuario con cuenta" as Usuario
+actor Alumno
+actor Profesor
+actor "Profesor aplicador" as Aplicador
+actor "Coordinación académica" as Coordinacion
+actor "Control Escolar" as Control
+actor "Administrador escolar" as Administrador
+actor "Responsable autorizado\ndel catálogo" as GestorCatalogo
+actor "Responsable autorizado\nde inscripciones y espacios" as Responsable
+
+Usuario <|-- Alumno
+Usuario <|-- Profesor
+Profesor <|-- Aplicador
+Usuario <|-- Control
+Usuario <|-- Coordinacion
+Usuario <|-- Administrador
+Usuario <|-- Responsable
+Usuario <|-- GestorCatalogo
+
+rectangle "Sistema de Control Escolar" {
+  usecase "Gestionar el acceso\na la cuenta" as Acceso
+  usecase "Gestionar expedientes\nde alumnos" as PadronAlumnos
+  usecase "Gestionar el padrón\nde profesores" as PadronProfesores
+  usecase "Consultar o actualizar\nel perfil propio" as Perfil
+  usecase "Consultar el historial\ny emitir constancia propia" as Historial
+  usecase "Gestionar periodos\ny ventanas escolares" as Periodos
+  usecase "Consultar información\ncurricular" as Curricula
+  usecase "Gestionar asignaturas\ny planes de estudio" as Asignaturas
+  usecase "Inscribirse a materias\ny consultar el horario" as Inscribir
+  usecase "Gestionar la inscripción\ny los cupos" as Inscripciones
+  usecase "Consultar horarios\ny disponibilidad de aulas" as Horarios
+  usecase "Solicitar espacio\nacadémico" as Solicitar
+  usecase "Gestionar aulas\ny programar exámenes" as Programar
+  usecase "Consultar calendario\no aplicación asignada" as Calendario
+  usecase "Gestionar el catálogo\nde exámenes" as Catalogo
+  usecase "Consultar tipos de examen\ny sus requisitos" as Tipos
+  usecase "Registrar asistencia,\ncalificaciones y cerrar actas" as Capturar
+  usecase "Oficializar actas" as Oficializar
+  usecase "Consultar calificaciones\ny solicitar revisión" as Resultados
+}
+
+Usuario -- Acceso
+Control -- PadronAlumnos
+Administrador -- PadronProfesores
+Alumno -- Perfil
+Profesor -- Perfil
+Alumno -- Historial
+Control -- Periodos
+Alumno -- Curricula
+Profesor -- Curricula
+Coordinacion -- Asignaturas
+Alumno -- Inscribir
+Responsable -- Inscripciones
+Alumno -- Horarios
+Profesor -- Horarios
+Profesor -- Solicitar
+Responsable -- Programar
+Alumno -- Calendario
+Aplicador -- Calendario
+GestorCatalogo -- Catalogo
+Alumno -- Tipos
+Profesor -- Tipos
+Profesor -- Capturar
+Control -- Oficializar
+Alumno -- Resultados
+@enduml
