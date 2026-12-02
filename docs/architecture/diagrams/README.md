@@ -1,5 +1,7 @@
 # Diagramas del Sistema de Control Escolar
 
+Consulta el [Formato universal](FORMATO_UNIVERSAL.md) para preparar y revisar diagramas.
+
 El modelo de dominio reúne la organización académica, los usuarios, las evaluaciones y las calificaciones. El modelo de datos detalla las claves y el historial que comparten M6 y M9.
 
 | Modelo | Imagen | Fuente |
