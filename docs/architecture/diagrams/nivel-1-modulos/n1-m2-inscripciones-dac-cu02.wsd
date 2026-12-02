@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 200
+title UC02 - Seleccionar materias Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Alumno|
+start
+:Elegir grupo;
+|Inscripciones|
+:Consultar grupo y materia;
+if (¿Grupo existe en oferta?) then (No)
+ :Mostrar grupo no disponible;
+else (Sí)
+ if (¿Grupo o materia duplicados?) then (Sí)
+  :Mostrar advertencia de duplicidad;
+ else (No)
+  :Agregar a selección temporal;
+  :Actualizar horario preliminar;
+ endif
+endif
+|Alumno|
+:Revisar selección;
+if (¿Desea quitar grupo?) then (Sí)
+ |Inscripciones|
+ :Retirar grupo seleccionado;
+endif
+:Conservar selección para CU03;
+stop
+note right
+La selección temporal aún no reserva cupo.
+end note
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 200
+title CU06 - Validar cupo disponible - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Inscripciones|
+start
+:Recibir grupos seleccionados;
+while (¿Quedan grupos por revisar?) is (Sí)
+ :Consultar capacidad en Aulas/Grupos;
+ :Contar inscripciones confirmadas vigentes;
+ if (¿Ocupación menor a capacidad?) then (Sí)
+  :Marcar preliminarmente disponible;
+ else (No)
+  :Anotar grupo sin cupo;
+ endif
+endwhile (No)
+if (¿Existe grupo lleno?) then (Sí)
+ :Retornar inválido y grupos afectados;
+else (No)
+ :Retornar disponibilidad preliminar;
+endif
+stop
+note right
+CU03 revalida el cupo al confirmar.
+end note
+@enduml

@@ -46,6 +46,7 @@ La ausencia de una conexión adecuada entre los diferentes procesos escolares pu
 Por lo anterior, se propone desarrollar un sistema de control escolar que integre los módulos de Periodos, Alumnos, Profesores, Asignaturas, Calendario, Aulas, Calificaciones, Catálogo de Exámenes e Inscripciones. La finalidad es proporcionar una solución centralizada, organizada y fácil de utilizar, que permita optimizar la gestión académica y administrativa, así como mejorar la experiencia de los usuarios involucrados.
 
 ## 2.2. Oportunidades que buscan aprovechar
+El desarrollo de este sistema representa una oportunidad para optimizar y modernizar los procesos de gestión escolar mediante la implementación de una plataforma digital centralizada. Buscamos aprovechar las posibilidades que ofrecen las tecnologías de la información para reducir las actividades manuales, evitar la duplicidad de información y facilitar el acceso a los datos académicos y administrativos.
 
 El desarrollo del Sistema de Control Escolar representa una oportunidad para mejorar la organización y administración de los procesos académicos mediante una solución modular e integrada.
 
@@ -60,6 +61,10 @@ Entre las principales oportunidades que se buscan aprovechar se encuentran:
 - **Facilidad de mantenimiento y crecimiento:** Utilizar una estructura modular que permita actualizar o ampliar funcionalidades sin modificar innecesariamente el resto del sistema.
 
 Estas oportunidades buscan establecer una base para mejorar la administración escolar y facilitar la integración de los diferentes procesos institucionales.
+
+Asimismo, pretendemos mejorar la comunicación y organización entre los distintos actores de la institución, como alumnos, profesores y personal administrativo, mediante herramientas que permitan gestionar de manera más eficiente los periodos escolares, asignaturas, inscripciones, aulas, calendarios y calificaciones.
+
+Finalmente, buscamos establecer una solución modular, organizada y escalable que pueda adaptarse a futuras necesidades, facilitando la incorporación de nuevas funcionalidades y contribuyendo a una administración escolar más eficiente, accesible y confiable.
 
 # III. Alcance del proyecto
 
@@ -158,6 +163,8 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 - [Módulo 1: Alumnos](./modulos/m1_alumnos.md)
 - [Módulo 2: Inscripciones](./modulos/modulo-inscripciones.md)
 - [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
+- [Módulo 5: Calendario de Exámenes](./modulos/m5_calendarioExs.md)
+- [Módulo 8: Aulas](./modulos/m8_Aulas.md)
 - [Módulo Registro de calificaciones (Equipo 6)](./modulos/m8_calificaciones.md)
 - [Módulo Catálogo de exámenes (Equipo 6)](./modulos/m9_catalogo_examenes.md)
 

@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC01 · Capturar calificaciones · Actividades
+|Profesor|
+start
+:Selecciona grupo y evaluación e indica\ncalificación o NP;
+|Registro de calificaciones|
+:Consultar inscritos y validar Ventana de\ncaptura (UC07);
+if (Inscrito, acta en captura, ventana abierta y\nvalor válido?) then (sí)
+if (¿Evaluación final y requisitos incumplidos?) then (sí)
+:Informar requisito incumplido;
+stop
+else (no)
+endif
+:Guardar calificación o NP en el acta del grupo;
+:Captura confirmada;
+else (no)
+:Rechazar la captura e indicar la condición\nincumplida;
+endif
+stop
+@enduml
