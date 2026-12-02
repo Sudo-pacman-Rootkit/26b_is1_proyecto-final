@@ -1,0 +1,60 @@
+@startuml
+title M4 · Clases de Asignaturas/Materias
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #444444
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EAF2FB
+skinparam classBorderColor #2F5D8A
+skinparam titleFontColor #1F3B57
+skinparam nodesep 100
+skinparam ranksep 65
+hide circle
+hide empty members
+
+class ProgramaEducativo {
+  idPrograma : Entero
+  nombre : Texto
+}
+class PlanEstudios {
+  idPlan : Entero
+  creditosRequeridos : Entero
+  obtenerMapaCurricular()
+}
+class AsignaturaPlan {
+  periodoCurricular : Catálogo
+  horasTeoricas : Entero
+  horasPracticas : Entero
+  /totalHoras : Entero
+  creditos : Entero
+  caracter : Catálogo
+  tipo : Catálogo
+  areaCurricular : Catálogo
+  nucleoFormacion : Catálogo
+  obtenerPrerrequisitos()
+}
+class Asignatura {
+  idAsignatura : Entero
+  clave : Texto {única en catálogo}
+  nombre : Texto
+  estado : Activa | Inactiva
+  activar()
+  desactivar()
+}
+class Temario {
+  tipoRecurso : Archivo | Enlace
+  referencia : Texto
+}
+class EspacioAcademico {
+  idEspacio : Entero
+  nombre : Texto
+}
+
+ProgramaEducativo "1" -right- "0..*" PlanEstudios
+PlanEstudios "1" *-down- "0..*" AsignaturaPlan : organiza
+Asignatura "1" -right- "0..*" AsignaturaPlan
+AsignaturaPlan "0..*" --> "0..*" AsignaturaPlan : requiere acreditar
+Asignatura "1" -down- "0..1" Temario : tiene vigente
+Asignatura "0..*" -down- "0..*" EspacioAcademico : se imparte en
+@enduml

@@ -1,0 +1,180 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Sistema de Control Escolar · Clases de dominio
+package "Identidad y comunidad" {
+class "Usuario" as Usuario {
+- idUsuario: int
+- correo: String
++ iniciarSesion()
+}
+class "Alumno" as Alumno {
+- matricula: String
++ consultarCalificaciones()
+}
+class "Profesor" as Profesor {
+- idProfesor: int
++ capturarCalificaciones()
++ solicitarRectificacion()
+}
+}
+package "Organización académica" {
+class "Materia" as Materia {
+- clave: String
+- nombre: String
+
+}
+class "Grupo" as Grupo {
+- idGrupo: int
+
+}
+class "Inscripción" as Inscripcion {
+- fecha: Date
+- estado: String
+
+}
+class "Periodo escolar" as Periodoescolar {
+- inicio: Date
+- fin: Date
+
+}
+class "Ventana de captura" as Ventanadecaptura {
+- apertura: DateTime
+- cierre: DateTime
+
+}
+}
+package "Calendario y espacios" {
+class "Periodo de exámenes" as Periododeexamenes {
+- inicio: Date
+- fin: Date
+
+}
+class "Examen programado" as Examenprogramado {
+- fechaHora: DateTime
+- modalidad: String
+
+}
+class "Espacio" as Espacio {
+- identificador: String
+- capacidad: int
+
+}
+class "Aula" as Aula {
+
+
+}
+class "Auditorio" as Auditorio {
+
+
+}
+}
+package "Catálogo de exámenes" {
+class "Tipo de examen" as Tipodeexamen {
+- clave: String
+- nombre: String
+- estado: String
++ desactivar()
++ reactivar()
+}
+class "Versión de requisitos" as Versionderequisitos {
+- version: int
+- asistenciaMinima: decimal
+- minimoAprobatorio: decimal
+- oportunidades: int
+
+}
+}
+package "Registro de calificaciones" {
+class "Acta" as Acta {
+- folio: String
+- estado: String
+- fechaCierre: Date
++ cerrar()
++ oficializar()
+}
+class "Calificación" as Calificacion {
+- id: int
+- valorOriginal: decimal
+- esNP: boolean
++ consultarVigente()
+}
+class "Asistencia" as Asistencia {
+- fecha: Date
+- presente: boolean
+
+}
+class "Solicitud de revisión" as Solicitudderevision {
+- folio: String
+- motivo: String
+- dictamen: String
+- estado: String
+
+}
+class "Solicitud de rectificación" as Solicitudderectificacion {
+- folio: String
+- anterior: Resultado
+- propuesto: Resultado
+- motivo: String
+- estado: String
+- fechaResolucion: DateTime
++ autorizar()
++ rechazar()
+}
+}
+
+class "Coordinador académico" as Coord
+class "Personal de control escolar" as Control
+class "Administrador escolar" as Admin
+Usuario <|-- Coord
+Usuario <|-- Control
+Usuario <|-- Admin
+Coord --> Tipodeexamen : administra
+Control --> Acta : oficializa
+Usuario <|-- Alumno
+Usuario <|-- Profesor
+Materia "1" -- "*" Grupo
+Periodoescolar "1" -- "*" Grupo
+Profesor "1" -- "*" Grupo : imparte
+Alumno "1" -- "*" Inscripcion
+Inscripcion "*" -- "1" Grupo
+Periodoescolar "1" *-- "*" Ventanadecaptura
+Periodoescolar "1" -- "*" Periododeexamenes
+Periododeexamenes "1" -- "*" Examenprogramado
+Examenprogramado "*" -- "1" Grupo
+Profesor "1" -- "*" Examenprogramado : aplica
+Espacio <|-- Aula
+Espacio <|-- Auditorio
+Examenprogramado "*" -- "0..1" Espacio : reserva
+Tipodeexamen "1" *-- "1..*" Versionderequisitos
+Examenprogramado "*" -- "1" Versionderequisitos
+Acta "*" -- "1" Versionderequisitos
+Grupo "1" -- "*" Acta
+Profesor "1" -- "*" Acta : responsable
+Acta "1" *-- "0..*" Calificacion
+Alumno "1" -- "*" Calificacion
+Grupo "1" -- "*" Asistencia
+Alumno "1" -- "*" Asistencia
+Calificacion "1" -- "*" Solicitudderevision
+Solicitudderevision "1" -- "0..1" Solicitudderectificacion
+Solicitudderectificacion "*" --> "1" Profesor : solicita
+Solicitudderectificacion "*" --> "0..1" Control : autoriza y registra
+note bottom of Espacio : Modalidad virtual admite una evaluación sin reserva física.
+note bottom of Acta : Al cerrar se exige un resultado por inscrito.
+@enduml

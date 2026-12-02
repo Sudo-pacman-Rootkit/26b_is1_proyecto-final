@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 200
+title CU08 - Descargar comprobante - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Alumno|
+start
+:Solicitar descarga con folio;
+|Inscripciones|
+:Comprobar identidad y pertenencia;
+:Consultar inscripción y detalles;
+if (¿Es propia y está confirmada?) then (No)
+ :Mostrar acceso no permitido;
+else (Sí)
+ :Generar comprobante PDF;
+ :Entregar comprobante;
+endif
+|Alumno|
+:Descargar o revisar mensaje;
+stop
+@enduml

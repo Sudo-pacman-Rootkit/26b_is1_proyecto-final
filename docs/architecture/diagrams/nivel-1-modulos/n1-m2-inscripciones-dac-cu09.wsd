@@ -1,0 +1,32 @@
+@startuml
+skinparam dpi 200
+title UC09 - Consultar estado de inscripción - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Alumno|
+start
+:Solicitar estado del trámite;
+|Inscripciones|
+:Identificar alumno autenticado;
+:Determinar periodo consultado;
+:Buscar inscripción del alumno;
+if (¿Existe trámite?) then (No)
+ :Mostrar sin inscripción registrada;
+else (Sí)
+ :Obtener folio, estado y materias/grupos;
+ :Mostrar detalle del trámite;
+endif
+|Alumno|
+:Revisar resultado;
+stop
+@enduml

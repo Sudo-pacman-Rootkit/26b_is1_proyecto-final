@@ -119,90 +119,117 @@ Representa los componentes que participan en las funcionalidades del módulo y s
 
 Representa el flujo de acciones y decisiones de cada funcionalidad. Se muestra un diagrama por cada caso de uso.
 
+Los flujos de los diagramas de actividades parten del **Menú principal** y desde ahí se accede al **Panel de Asignaturas/Materias** antes de seleccionar la funcionalidad correspondiente. Se considera que el actor cuenta con una sesión autenticada; la autenticación pertenece al **Módulo de Inicio de Sesión**.
+
 ## Alumno
 
 ### UC01: Consultar mapa curricular
 
-**Código fuente:** [Diagrama de actividades UC01](../docs/architecture/diagrams/e4_m4_uc01_diagrama_actividad.uml)
+El alumno accede al módulo desde el menú principal y consulta la organización de las asignaturas correspondiente a su plan de estudios.
 
-![Diagrama de actividades - UC01: Consultar mapa curricular](../docs/architecture/diagrams/e4_m4_uc01_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC01](../docs/architecture/diagrams/e4_m4_uc01_actividad.wsd)
+
+![Diagrama de actividades - UC01: Consultar mapa curricular](../docs/architecture/diagrams/e4_m4_uc01_actividad.png)
 
 ### UC02: Consultar avance curricular
 
-**Código fuente:** [Diagrama de actividades UC02](../docs/architecture/diagrams/e4_m4_uc02_diagrama_actividad.uml)
+El alumno consulta su avance curricular a partir del plan de estudios, las asignaturas acreditadas y las asignaturas inscritas.
 
-![Diagrama de actividades - UC02: Consultar avance curricular](../docs/architecture/diagrams/e4_m4_uc02_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC02](../docs/architecture/diagrams/e4_m4_uc02_actividad.wsd)
+
+![Diagrama de actividades - UC02: Consultar avance curricular](../docs/architecture/diagrams/e4_m4_uc02_actividad.png)
 
 ### UC03: Consultar asignaturas sugeridas
 
-**Código fuente:** [Diagrama de actividades UC03](../docs/architecture/diagrams/e4_m4_uc03_diagrama_actividad.uml)
+El alumno consulta las asignaturas que puede considerar para el siguiente periodo de acuerdo con su trayectoria y las relaciones de seriación.
 
-![Diagrama de actividades - UC03: Consultar asignaturas sugeridas](../docs/architecture/diagrams/e4_m4_uc03_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC03](../docs/architecture/diagrams/e4_m4_uc03_actividad.wsd)
+
+![Diagrama de actividades - UC03: Consultar asignaturas sugeridas](../docs/architecture/diagrams/e4_m4_uc03_actividad.png)
 
 ### UC05: Buscar y filtrar asignaturas
 
-**Código fuente:** [Diagrama de actividades UC05](../docs/architecture/diagrams/e4_m4_uc05_diagrama_actividad.uml)
+El alumno busca asignaturas mediante los criterios disponibles y puede ajustar los filtros para refinar los resultados.
 
-![Diagrama de actividades - UC05: Buscar y filtrar asignaturas](../docs/architecture/diagrams/e4_m4_uc05_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC05](../docs/architecture/diagrams/e4_m4_uc05_actividad.wsd)
+
+![Diagrama de actividades - UC05: Buscar y filtrar asignaturas](../docs/architecture/diagrams/e4_m4_uc05_actividad.png)
 
 ## Alumno y Docente
 
 ### UC04: Consultar información de asignatura
 
-**Código fuente:** [Diagrama de actividades UC04](../docs/architecture/diagrams/e4_m4_uc04_diagrama_actividad.uml)
+El alumno o docente consulta la información académica registrada de una asignatura seleccionada.
 
-![Diagrama de actividades - UC04: Consultar información de asignatura](../docs/architecture/diagrams/e4_m4_uc04_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC04](../docs/architecture/diagrams/e4_m4_uc04_actividad.wsd)
+
+![Diagrama de actividades - UC04: Consultar información de asignatura](../docs/architecture/diagrams/e4_m4_uc04_actividad.png)
 
 ### UC06: Consultar temario de asignatura
 
-**Código fuente:** [Diagrama de actividades UC06](../docs/architecture/diagrams/e4_m4_uc06_diagrama_actividad.uml)
+El alumno o docente consulta el archivo o enlace institucional del temario asociado a una asignatura.
 
-![Diagrama de actividades - UC06: Consultar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc06_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC06](../docs/architecture/diagrams/e4_m4_uc06_actividad.wsd)
+
+![Diagrama de actividades - UC06: Consultar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc06_actividad.png)
 
 ## Coordinador de la carrera
 
 ### UC07: Registrar asignatura
 
-**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
+El coordinador registra una nueva asignatura después de validar los datos requeridos y comprobar que su clave no esté duplicada.
 
-![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_actividad.wsd)
+
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_actividad.png)
 
 ### UC08: Modificar asignatura
 
-**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
+El coordinador modifica la información general de una asignatura existente conservando sus relaciones y antecedentes no modificados.
 
-![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_actividad.wsd)
+
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_actividad.png)
 
 ### UC09: Activar o desactivar asignatura
 
-**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
+El coordinador cambia el estado de una asignatura sin eliminar su información histórica.
 
-![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_actividad.wsd)
+
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_actividad.png)
 
 ### UC10: Definir datos académicos
 
-**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
+El coordinador define y valida la carga y clasificación académica de una asignatura.
 
-![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_actividad.wsd)
+
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_actividad.png)
 
 ### UC11: Definir seriación
 
-**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
+El coordinador establece las relaciones de antecedente o consecuente entre asignaturas y el sistema valida su consistencia.
 
-![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_actividad.wsd)
+
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_actividad.png)
 
 ### UC12: Gestionar plan de estudios y mapa curricular
 
-**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
+El coordinador organiza las asignaturas dentro del plan de estudios y actualiza la estructura del mapa curricular.
 
-![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_actividad.wsd)
+
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_actividad.png)
 
 ### UC13: Registrar temario de asignatura
 
-**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
+El coordinador registra el archivo o enlace institucional del temario y lo asocia con la asignatura correspondiente.
 
-![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_actividad.wsd)
 
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_actividad.png)
 # Diagrama de secuencia
 
 Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
@@ -215,8 +242,30 @@ TODO-Falta informacion para complementar el resto de la informacion.
 
 # Diagrama de clases
 
-Representa las clases principales del módulo, sus atributos y las relaciones entre ellas.
-TODO-Falta informacion para complementar el resto de la informacion.
+**Modelo de dominio de M4 para integrar al diagrama general.** Una `Asignatura` identifica la materia del catálogo. `AsignaturaPlan` describe cómo se cursa esa materia dentro de un plan. Esta distinción permite compartir una materia entre programas, conservar una sola clave institucional y cambiar su ubicación en un plan sin afectar los demás.
+
+[Código fuente del diagrama de clases de M4](../docs/architecture/diagrams/e4_m4_asignaturas_clases.wsd)
+
+![Clases de M4 con atributos, relaciones y multiplicidades del catálogo y del plan](../docs/architecture/diagrams/e4_m4_asignaturas_clases.png)
+
+**Cómo leer las relaciones**
+
+- Cada `PlanEstudios` corresponde a un programa educativo. Cada `AsignaturaPlan` pertenece a un único plan y apunta a una única asignatura. La pareja plan–asignatura identifica una incorporación al plan. El mapa curricular se obtiene al ordenar esas incorporaciones por periodo y mostrar sus relaciones de seriación (UC01 y UC12).
+- Una materia del plan puede tener cero o varios antecedentes y ser antecedente de otras. La flecha va de la materia que exige el requisito hacia la que debe acreditarse primero. Se propone validar en UC11 que ambos extremos pertenezcan al mismo plan y que la relación sea única, sin autorreferencias ni ciclos.
+- La carga y clasificación se modelan en `AsignaturaPlan` porque se validan contra el plan (UC04 y UC10). El periodo curricular expresa una posición como «séptimo». El periodo escolar de Inscripciones identifica una convocatoria o ciclo concreto. La formación común se reconoce cuando una materia figura en planes de programas distintos.
+- M4 conserva la asignatura al desactivarla (UC09). Una materia puede tener varios espacios académicos y, para UC06 y UC13, una referencia de temario vigente. Un espacio académico es una unidad donde puede impartirse la materia. Aulas gestiona la disponibilidad de salones.
+
+**Puntos de integración para los demás equipos**
+
+| Módulo | Datos que se intercambian con M4 | Uso en el modelo general |
+|---|---|---|
+| Alumnos | Aporta el identificador del alumno y el plan asociado. | Vincular la trayectoria con `PlanEstudios` para UC01–UC03. |
+| Inscripciones | Aporta las asignaturas inscritas del alumno y el periodo de la inscripción. Consume el catálogo y los antecedentes por plan. | Enlazar la oferta con `Asignatura` y consultar los prerrequisitos en `AsignaturaPlan`, nombre ya utilizado en la secuencia de Inscripciones. |
+| Registro de Calificaciones | Aporta el resultado oficial de acreditación por alumno y asignatura. | M4 cruza los resultados con las materias del plan para calcular avance y sugerencias (UC02–UC03). En el modelo de E6, la calificación pertenece a un alumno y un acta. El acta identifica el grupo que permite llegar a la asignatura. |
+| Calendario de exámenes | Su clase externa `ReferenciaAsignatura` apunta a la materia de un examen. | Vincularla con `Asignatura`. Calendario usa UUID y M4 propone un entero. Ambos equipos deben acordar el tipo de `idAsignatura` al integrar. |
+| Aulas / Grupos y Profesores | La oferta de un grupo referencia la asignatura del catálogo. | Grupo, aula, horario y profesor asignado se relacionan con la impartición en un periodo. |
+
+Para conciliar el modelo entre equipos se proponen `idAsignatura` e `idPlan` como identificadores numéricos compartidos y `clave` como identificador institucional del catálogo. Las clases y multiplicidades de esta vista son la propuesta de M4 para esa integración.
 
 # Glosario y Abreviaturas
 

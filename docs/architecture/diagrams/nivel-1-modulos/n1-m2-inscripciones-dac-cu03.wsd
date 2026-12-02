@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 200
+title UC03 - Confirmar inscripción - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Alumno|
+start
+:Solicitar confirmación;
+|Inscripciones|
+:Verificar ventana/turno (CU04);
+:Validar elegibilidad del Alumno;
+:Validar requisitos (CU05);
+:Validar cupos (CU06);
+:Validar horarios (CU07);
+if (¿Alguna validación falla?) then (Sí)
+ :Mostrar motivos y solicitar corrección;
+else (No)
+ :Iniciar registro integral;
+ :Revalidar ocupación con protección concurrente;
+ if (¿Se mantienen los cupos?) then (No)
+  :Revertir y mostrar cupo agotado;
+ else (Sí)
+  :Guardar inscripción y detalles;
+  :Confirmar operación;
+  :Informar ocupación a Aulas/Grupos;
+  :Mostrar folio y confirmación;
+ endif
+endif
+|Alumno|
+:Revisar resultado;
+stop
+note right
+La inscripción no debe guardarse parcialmente.
+end note
+@enduml
