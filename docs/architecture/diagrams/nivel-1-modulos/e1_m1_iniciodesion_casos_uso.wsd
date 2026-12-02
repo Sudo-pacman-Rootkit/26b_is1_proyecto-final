@@ -1,0 +1,50 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor #1E3A8A
+    FontColor #0F172A
+}
+skinparam usecase {
+    BackgroundColor #E0F2FE
+    BorderColor #0284C7
+    FontColor #0C4A6E
+}
+
+title Diagrama de Casos de Uso - Módulo Inicio de Sesión
+left to right direction
+
+actor "Usuario" as U
+
+rectangle "Módulo Inicio de Sesión" {
+    usecase "UC-01: Iniciar sesión" as UC1
+    usecase "UC-02: Cerrar sesión" as UC2
+    usecase "UC-03: Cambiar contraseña" as UC3
+    usecase "UC-04: Recuperar contraseña" as UC4
+    usecase "Validar credenciales" as UC_VAL
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+
+UC1 ..> UC_VAL : <<include>>
+UC3 ..> UC_VAL : <<include>>
+@enduml
