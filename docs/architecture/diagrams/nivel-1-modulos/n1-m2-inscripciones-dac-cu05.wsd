@@ -1,0 +1,32 @@
+@startuml
+skinparam dpi 200
+title UC05 - Validar requisitos académicos - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+|Inscripciones|
+start
+:Recibir materias seleccionadas;
+:Consultar historial académico oficial;
+while (¿Quedan materias por validar?) is (Sí)
+ :Consultar seriación y prerrequisitos en Materias;
+ if (¿Faltan requisitos acreditados?) then (Sí)
+  :Registrar materia y requisitos faltantes;
+ endif
+endwhile (No)
+if (¿Se detectaron incumplimientos?) then (Sí)
+ :Retornar inválido con detalle;
+else (No)
+ :Retornar válido;
+endif
+stop
+@enduml
