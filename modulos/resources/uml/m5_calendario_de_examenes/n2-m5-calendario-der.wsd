@@ -1,5 +1,5 @@
 @startuml n2_m5_calendario_der
-title Módulo 5 - Modelo entidad-relación
+title Módulo 5 - Modelo entidad-relación conceptual
 skinparam shadowing false
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
