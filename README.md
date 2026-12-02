@@ -102,9 +102,41 @@ Soporte y mantenimiento posterior: no se incluye un servicio permanente de sopor
 Estas exclusiones permiten establecer expectativas claras sobre los resultados del proyecto y evitar la incorporación de funcionalidades que excedan los recursos, el tiempo y los objetivos establecidos para su desarrollo.
 # IV. Requerimientos
 
+Los identificadores de esta sección corresponden al sistema completo. La [documentación de cada módulo](#índice-de-módulos) detalla sus casos de uso, datos y reglas. Los roles administrativos pendientes de conciliación se describen en [Autenticación y autorización](#autenticación-y-autorización).
+
 ## 4.1 Requerimientos funcionales (RF)
 
+El sistema debe ofrecer las siguientes funciones dentro del alcance definido. El [diagrama general de casos de uso](#casos-de-uso-del-sistema) muestra los actores que intervienen.
+
+| ID | El sistema debe permitir | Referencia |
+| --- | --- | --- |
+| RF-01 | Iniciar y cerrar sesión con una cuenta institucional, cambiar la contraseña y solicitar su recuperación desde el correo registrado. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) |
+| RF-02 | Al personal autorizado, registrar alumnos con matrícula única, consultar y actualizar expedientes y gestionar cambios de estatus. Al alumno, consultar su expediente e historial académico y actualizar los datos de contacto y domicilio permitidos. | [Alumnos](./docs/modulos/m1_alumnos.md) |
+| RF-03 | Al administrador escolar, registrar, consultar, actualizar y dar de baja profesores. Al profesor, consultar su perfil y actualizar los campos autorizados. | [Profesores](./docs/modulos/m3_profesores.md) |
+| RF-04 | A Control Escolar, configurar los periodos escolares y sus ventanas operativas. Al alumno y al profesor, consultar las fechas de inscripción y captura que les correspondan. | [Periodos escolares](./modulos/m10_periodo.md) |
+| RF-05 | A Coordinación académica, administrar asignaturas, seriaciones y planes de estudio. Al alumno y al profesor, consultar la información curricular que les corresponda. | [Asignaturas y materias](./modulos/m4_asignaturas.md) |
+| RF-06 | Al alumno, consultar la oferta, seleccionar materias, confirmar su inscripción y consultar el horario resultante. La confirmación debe comprobar la ventana vigente y el cupo disponible. | [Inscripciones](./modulos/modulo-inscripciones.md) |
+| RF-07 | Al responsable autorizado, gestionar los cupos y los ajustes de inscripción. | [Inscripciones](./modulos/modulo-inscripciones.md) |
+| RF-08 | Al alumno y al profesor, consultar horarios y disponibilidad de aulas. Al profesor, solicitar espacios académicos. Al responsable autorizado, asignarlos previa validación de disponibilidad y aforo. | [Aulas y grupos](./modulos/m8_Aulas.md) |
+| RF-09 | Al responsable autorizado, programar y publicar exámenes tras validar traslapes y disponibilidad de aula. Al alumno, consultar sus exámenes publicados y, al profesor aplicador, consultar los que tiene asignados. | [Calendario de exámenes](./modulos/m5_calendarioExs.md) |
+| RF-10 | Al responsable autorizado, registrar, modificar o desactivar tipos de examen y configurar sus requisitos. Al alumno y al profesor, consultar los tipos activos y los requisitos vigentes. | [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md) |
+| RF-11 | Al profesor, registrar asistencia y calificaciones de sus grupos dentro de las ventanas aplicables y cerrar sus actas. A Control Escolar, oficializar las actas cerradas. | [Registro de calificaciones](./modulos/m8_calificaciones.md) |
+| RF-12 | Al alumno, consultar sus calificaciones y solicitar la revisión de una calificación oficial. | [Registro de calificaciones](./modulos/m8_calificaciones.md) |
+
 ## 4.2 Requerimientos No Funcionales (RNF)
+
+| ID | Atributo | Requerimiento y criterio de verificación | Referencia |
+| --- | --- | --- | --- |
+| RNF-01 | Seguridad | Las operaciones protegidas requieren sesión válida y permiso sobre la operación y el registro. Verificar que una sesión expirada, un rol sin permiso y una consulta a un expediente ajeno sean rechazados. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) y [Autorización](#autenticación-y-autorización) |
+| RNF-02 | Protección de credenciales | Las contraseñas deben almacenarse como hashes unidireccionales. En recuperación, la respuesta visible debe ser la misma para un correo registrado y uno desconocido. Verificar el almacenamiento y comparar las respuestas de ambos casos. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) |
+| RNF-03 | Integridad | Las relaciones entre registros académicos deben conservarse al guardar cambios. Verificar que una calificación corresponda a un alumno inscrito en el grupo y que, con dos confirmaciones simultáneas para el último cupo, se registre como máximo una inscripción. | [Registro de calificaciones](./modulos/m8_calificaciones.md) e [Inscripciones](./modulos/modulo-inscripciones.md) |
+| RNF-04 | Trazabilidad y conservación | Los eventos de acceso deben dejar una entrada de bitácora con identificador, fecha y hora, tipo y resultado. Las bajas documentadas de alumnos y profesores deben conservar el historial previo. Verificar los registros consultables después de ejecutar los eventos y las bajas. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md), [Alumnos](./docs/modulos/m1_alumnos.md) y [Profesores](./docs/modulos/m3_profesores.md) |
+| RNF-05 | Usabilidad | Las operaciones de registro, actualización o baja del padrón docente deben informar el resultado. La consulta de periodos debe distinguir el periodo activo de los históricos. Verificar esos mensajes y estados con los roles que usan cada operación. | [Profesores](./docs/modulos/m3_profesores.md) y [Periodos escolares](./modulos/m10_periodo.md) |
+| RNF-06 | Rendimiento | Confirmar y guardar una inscripción debe tomar como máximo 2 segundos. Validar disponibilidad e idoneidad de un aula debe tomar menos de 5 segundos. Medir ambas operaciones con la carga y el entorno de prueba que acuerden los módulos responsables. | [Inscripciones](./modulos/modulo-inscripciones.md) y [Aulas y grupos](./modulos/m8_Aulas.md) |
+| RNF-07 | Disponibilidad | El servicio de inscripción debe estar disponible durante las ventanas oficiales habilitadas. Verificar el acceso y la confirmación de una inscripción autorizada dentro de la ventana. | [Inscripciones](./modulos/modulo-inscripciones.md) y [Periodos escolares](./modulos/m10_periodo.md) |
+| RNF-08 | Compatibilidad | El flujo de inscripción debe funcionar en versiones actuales de Chrome, Firefox y Edge. Verificar en cada navegador que el alumno pueda consultar la oferta, seleccionar materias y confirmar su inscripción. | [Inscripciones](./modulos/modulo-inscripciones.md) |
+
+Quedan por acordar la carga, el volumen de datos y el entorno para las pruebas de rendimiento, así como las metas globales de disponibilidad.
 
 # V. Modelado del sistema
 
