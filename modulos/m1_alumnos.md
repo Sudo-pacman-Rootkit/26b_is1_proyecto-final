@@ -80,7 +80,8 @@ Mantener centralizado y confiable el padrón estudiantil y los expedientes acad�
 
 Muestra la frontera del **Módulo de Alumnos** dividida entre las acciones administrativas de Control Escolar (`UC1`–`UC4`) y las de autogestión del alumno (`UC5`–`UC8`).
 
-![Diagrama de casos de uso - Módulo Alumnos](resources/imgs/n1-m1-alumnos-dcu.png)
+![Diagrama de casos de uso - Módulo Alumnos](./resources/imgs/n1-m1-alumnos-dcu.png)
+Diagrama de casos de uso - Módulo Alumnos(./resourcer/img/n1-m1-alumnos-dcu.wsb)
 
 ### Contrato de Precondiciones y Postcondiciones
 
@@ -102,28 +103,36 @@ Muestra la frontera del **Módulo de Alumnos** dividida entre las acciones admin
 Detalla las piezas internas del módulo (`Interfaz Web`, `Controlador de Alumnos`, `Controlador de Documentos`, `Generador de Matrícula`, `Generador de PDF` y `Base de Datos`) y su interacción con módulos externos en cada caso de uso.
 
 ### UC1: Registrar alumno y generar matrícula
-![Componentes UC1 - Registrar alumno y generar matrícula](resources/imgs/n1-m1-alumnos-dco-cu01.png)
+![Componentes UC1 - Registrar alumno y generar matrícula](./resources/imgs/n1-m1-alumnos-dco-cu01.png)
+Componentes UC1 - Registrar alumno y generar matrícula(./resourcer/img/n1-m1-alumnos-dco-cu01.wsb)
 
 ### UC2: Consultar alumnos
 ![Componentes UC2 - Consultar alumnos](./resources/imgs/n1-m1-alumnos-dco-cu02.png)
+Componentes UC2 - Consultar alumnos(./resourcer/img/n1-m1-alumnos-dco-cu02.wsb)
 
 ### UC3: Modificar datos académicos del alumno
 ![Componentes UC3 - Modificar datos académicos del alumno](./resources/imgs/n1-m1-alumnos-dco-cu03.png)
+Componentes UC3 - Modificar datos académicos del alumno(./resourcer/img/n1-m1-alumnos-dco-cu03.wsb)
 
 ### UC4: Cambiar estatus / Dar de baja alumno
 ![Componentes UC4 - Cambiar estatus / Dar de baja alumno](./resources/imgs/n1-m1-alumnos-dco-cu04.png)
+Componentes UC4 - Cambiar estatus / Dar de baja alumno(./resourcer/img/n1-m1-alumnos-dco-cu04.wsb)
 
 ### UC5: Consultar datos personales y académicos
 ![Componentes UC5 - Consultar datos personales y académicos](./resources/imgs/n1-m1-alumnos-dco-cu05.png)
+Componentes UC5 - Consultar datos personales y académicos(./resourcer/img/n1-m1-alumnos-dco-cu05.wsb)
 
 ### UC6: Editar datos de contacto y domicilio
 ![Componentes UC6 - Editar datos de contacto y domicilio](./resources/imgs/n1-m1-alumnos-dco-cu06.png)
+Componentes UC6 - Editar datos de contacto y domicilio(./resourcer/img/n1-m1-alumnos-dco-cu06.wsb)
 
 ### UC7: Consultar historial académico (Kárdex)
 ![Componentes UC7 - Consultar historial académico (Kárdex)](./resources/imgs/n1-m1-alumnos-dco-cu07.png)
+Componentes UC7 - Consultar historial académico (Kárdex)(./resourcer/img/n1-m1-alumnos-dco-cu07.wsb)
 
 ### UC8: Descargar constancia de estudios (PDF)
 ![Componentes UC8 - Descargar constancia de estudios (PDF)](./resources/imgs/n1-m1-alumnos-dco-cu08.png)
+Componentes UC8 - Descargar constancia de estudios (PDF)(./resourcer/img/n1-m1-alumnos-dco-cu08.wsb)
 
 ---
 
@@ -133,27 +142,35 @@ Refleja el orden de mensajes entre actores, interfaz web, controladores, módulo
 
 ### UC1: Registrar alumno y generar matrícula
 ![Secuencia UC1 - Registrar alumno y generar matrícula](./resources/imgs/n1-m1-alumnos-dse-cu01.png)
+Secuencia UC1 - Registrar alumno y generar matrícula(./resourcer/img/n1-m1-alumnos-dse-cu01.wsb)
 
 ### UC2: Consultar alumnos
 ![Secuencia UC2 - Consultar alumnos](./resources/imgs/n1-m1-alumnos-dse-cu02.png)
+Secuencia UC2 - Consultar alumnos(./resourcer/img/n1-m1-alumnos-dse-cu02.wsb)
 
 ### UC3: Modificar datos académicos del alumno
 ![Secuencia UC3 - Modificar datos académicos del alumno](./resources/imgs/n1-m1-alumnos-dse-cu03.png)
+Secuencia UC3 - Modificar datos académicos del alumno(./resourcer/img/n1-m1-alumnos-dse-cu03.wsb)
 
 ### UC4: Cambiar estatus / Dar de baja alumno
 ![Secuencia UC4 - Cambiar estatus / Dar de baja alumno](./resources/imgs/n1-m1-alumnos-dse-cu04.png)
+Secuencia UC4 - Cambiar estatus / Dar de baja alumno(./resourcer/img/n1-m1-alumnos-dse-cu04.wsb)
 
 ### UC5: Consultar datos personales y académicos
 ![Secuencia UC5 - Consultar datos personales y académicos](./resources/imgs/n1-m1-alumnos-dse-cu05.png)
+Secuencia UC5 - Consultar datos personales y académicos(./resourcer/img/n1-m1-alumnos-dse-cu05.wsb)
 
 ### UC6: Editar datos de contacto y domicilio
 ![Secuencia UC6 - Editar datos de contacto y domicilio](./resources/imgs/n1-m1-alumnos-dse-cu06.png)
+Secuencia UC6 - Editar datos de contacto y domicilio(./resourcer/img/n1-m1-alumnos-dse-cu06.wsb)
 
 ### UC7: Consultar historial académico (Kárdex)
 ![Secuencia UC7 - Consultar historial académico (Kárdex)](./resources/imgs/n1-m1-alumnos-dse-cu07.png)
+Secuencia UC7 - Consultar historial académico (Kárdex)(./resourcer/img/n1-m1-alumnos-dse-cu07.wsb)
 
 ### UC8: Descargar constancia de estudios (PDF)
 ![Secuencia UC8 - Descargar constancia de estudios (PDF)](./resources/imgs/n1-m1-alumnos-dse-cu08.png)
+Secuencia UC8 - Descargar constancia de estudios (PDF)(./resourcer/img/n1-m1-alumnos-dse-cu08.wsb)
 
 ---
 
@@ -163,27 +180,35 @@ Detalla el flujo paso a paso en carriles (*swimlanes*) separando las acciones de
 
 ### UC1: Registrar alumno y generar matrícula
 ![Actividad UC1 - Registrar alumno y generar matrícula](./resources/imgs/n1-m1-alumnos-dac-cu01.png)
+Actividad UC1 - Registrar alumno y generar matrícula(./resourcer/img/n1-m1-alumnos-dac-cu01.wsb)
 
 ### UC2: Consultar alumnos
 ![Actividad UC2 - Consultar alumnos](./resources/imgs/n1-m1-alumnos-dac-cu02.png)
+Actividad UC2 - Consultar alumnos(./resourcer/img/n1-m1-alumnos-dac-cu02.wsb)
 
 ### UC3: Modificar datos académicos del alumno
 ![Actividad UC3 - Modificar datos académicos del alumno](./resources/imgs/n1-m1-alumnos-dac-cu03.png)
+Actividad UC3 - Modificar datos académicos del alumno(./resourcer/img/n1-m1-alumnos-dac-cu03.wsb)
 
 ### UC4: Cambiar estatus / Dar de baja alumno
 ![Actividad UC4 - Cambiar estatus / Dar de baja alumno](./resources/imgs/n1-m1-alumnos-dac-cu04.png)
+Actividad UC4 - Cambiar estatus / Dar de baja alumno(./resourcer/img/n1-m1-alumnos-dac-cu04.wsb)
 
 ### UC5: Consultar datos personales y académicos
 ![Actividad UC5 - Consultar datos personales y académicos](./resources/imgs/n1-m1-alumnos-dac-cu05.png)
+Actividad UC5 - Consultar datos personales y académicos(./resourcer/img/n1-m1-alumnos-dac-cu05.wsb)
 
 ### UC6: Editar datos de contacto y domicilio
 ![Actividad UC6 - Editar datos de contacto y domicilio](./resources/imgs/n1-m1-alumnos-dac-cu06.png)
+Actividad UC6 - Editar datos de contacto y domicilio(./resourcer/img/n1-m1-alumnos-dac-cu06.wsb)
 
 ### UC7: Consultar historial académico (Kárdex)
 ![Actividad UC7 - Consultar historial académico (Kárdex)](./resources/imgs/n1-m1-alumnos-dac-cu07.png)
+Actividad UC7 - Consultar historial académico (Kárdex)(./resourcer/img/n1-m1-alumnos-dac-cu07.wsb)
 
 ### UC8: Descargar constancia de estudios (PDF)
 ![Actividad UC8 - Descargar constancia de estudios (PDF)](./resources/imgs/n1-m1-alumnos-dac-cu08.png)
+Actividad UC8 - Descargar constancia de estudios (PDF)(./resourcer/img/n1-m1-alumnos-dac-cu08.wsb)
 
 ---
 
@@ -194,12 +219,14 @@ Detalla el flujo paso a paso en carriles (*swimlanes*) separando las acciones de
 Muestra los estados del expediente (`Activo`, `Baja Temporal`, `Baja Definitiva` y `Egresado`) y las transiciones permitidas en `UC1` y `UC4` (reincorporación desde baja temporal, baja definitiva sin eliminar historial o egreso al completar el 100 % de créditos).
 
 ![Estados del Alumno](./resources/imgs/n1-m1-alumnos-des-alumno.png)
+Estados del Alumno(./resourcer/img/n1-m1-alumnos-des-alumno.wsb)
 
 ### 2. Ciclo de vida de la Constancia de Estudios
 
 Muestra el recorrido de una solicitud de constancia en `UC8`: `Solicitada` $\rightarrow$ `Validando` $\rightarrow$ `Generada` (asigna folio único) o `Rechazada` (alumno inactivo o sin inscripción vigente) $\rightarrow$ `Descargada`.
 
 ![Estados de la Constancia de Estudios](./resources/imgs/n1-m1-alumnos-des-constancia.png)
+Estados de la Constancia de Estudios(./resourcer/img/n1-m1-alumnos-des-constancia.wsb)
 
 ---
 
@@ -209,6 +236,7 @@ Muestra el recorrido de una solicitud de constancia en `UC8`: `Solicitada` $\rig
 > El diagrama de clases completo del sistema se integra a nivel proyecto; aquí se muestran las clases y enumeración propias del módulo (`Alumno`, `EstatusAlumno`, `ConstanciaEstudios`, `BitacoraEstatus`) y su relación con las entidades externas (`Usuario`, `PeriodoEscolar`, `PlanEstudios`, `Inscripcion`, `Calificacion`).
 
 ![Diagrama de clases - Módulo Alumnos](./resources/imgs/n1-m1-alumnos-dcl.png)
+Diagrama de clases - Módulo Alumnos(./resourcer/img/n1-m1-alumnos-dcl.wsb)
 
 ---
 
@@ -348,16 +376,15 @@ El acceso a cada operación depende de la sesión autenticada y del rol del usua
 ### Nomenclaturas del Módulo
 
 - **Requerimientos y casos de uso:** `RF-01`–`RF-08`, `RNF-01`–`RNF-08` y `UC1`–`UC8`.
-- **Archivos de diagramas (`resourcer/img/n1-m1-alumnos-...`):**
-  - `dcu`: Diagrama de Casos de Uso (`n1-m1-alumnos-dcu.png`).
-  - `dco`: Diagrama de Componentes (`n1-m1-alumnos-dco-cu01.png` a `cu08.png`).
-  - `dse`: Diagrama de Secuencia (`n1-m1-alumnos-dse-cu01.png` a `cu08.png`).
-  - `dac`: Diagrama de Actividades (`n1-m1-alumnos-dac-cu01.png` a `cu08.png`).
-  - `des`: Diagrama de Estados (`n1-m1-alumnos-des-alumno.png`, `n1-m1-alumnos-des-constancia.png`).
-  - `dcl`: Diagrama de Clases (`n1-m1-alumnos-dcl.png`).
+- **Archivos de diagramas (`resources/imgs/n1-m1-alumnos-...` y `resourcer/img/n1-m1-alumnos-...`):**
+  - `dcu`: Diagrama de Casos de Uso (`n1-m1-alumnos-dcu.png`, `n1-m1-alumnos-dcu.wsb`).
+  - `dco`: Diagrama de Componentes (`n1-m1-alumnos-dco-cu01.png` a `cu08.png` / `.wsb`).
+  - `dse`: Diagrama de Secuencia (`n1-m1-alumnos-dse-cu01.png` a `cu08.png` / `.wsb`).
+  - `dac`: Diagrama de Actividades (`n1-m1-alumnos-dac-cu01.png` a `cu08.png` / `.wsb`).
+  - `des`: Diagrama de Estados (`n1-m1-alumnos-des-alumno.png`, `n1-m1-alumnos-des-constancia.png` / `.wsb`).
+  - `dcl`: Diagrama de Clases (`n1-m1-alumnos-dcl.png`, `n1-m1-alumnos-dcl.wsb`).
 
 ---
 
 ## X. Referencias Bibliográficas
-
 1. PlantUML. *PlantUML Language Reference Guide*. Disponible en: https://plantuml.com/
