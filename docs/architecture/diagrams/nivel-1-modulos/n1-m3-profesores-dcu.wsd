@@ -1,0 +1,76 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title Profesores: casos de uso
+
+left to right direction
+skinparam nodesep 25
+skinparam ranksep 35
+actor "Administrador\nescolar" as Admin
+actor "Profesor" as Prof
+rectangle "Módulo Profesores" {
+ usecase "UC1\nRegistrar profesor" as UC1
+ usecase "UC2\nConsultar profesores" as UC2
+ usecase "UC3\nModificar datos\ndel profesor" as UC3
+ usecase "UC4\nDar de baja profesor" as UC4
+ usecase "UC5\nConsultar perfil propio" as UC5
+ usecase "UC6\nActualizar datos\npersonales" as UC6
+}
+Admin -- UC1
+Admin -- UC2
+Admin -- UC3
+Admin -- UC4
+Prof -- UC5
+Prof -- UC6
+@enduml

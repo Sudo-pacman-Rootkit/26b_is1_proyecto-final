@@ -1,0 +1,106 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC4. Dar de baja profesor: secuencia
+
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Administrador escolar" as Actor
+boundary "Vista de\nProfesores" as Vista
+control "Control de\nProfesores" as Control
+participant "Acceso\ncompartido" as Acceso
+database "Registro de\nprofesores" as Registro
+Actor -> Vista : Seleccionar profesor y confirmar solicitud de baja
+Vista -> Control : darBajaProfesor(id, confirmación)
+Control -> Acceso : comprobarAcceso(operación, sesión)
+Acceso --> Control : permiso
+alt acceso no autorizado
+ Control --> Vista : acceso rechazado
+ Vista --> Actor : informar rechazo
+else acceso autorizado
+
+Control -> Registro : obtenerProfesor(profesorId)
+alt fallo de lectura
+  Registro --> Control : error de consulta
+  Control --> Vista : consulta no disponible
+  Vista --> Actor : informar fallo sin cambiar el estado
+else registro inexistente
+  Registro --> Control : ausencia
+  Control --> Vista : profesor no encontrado
+  Vista --> Actor : informar ausencia
+else registro encontrado
+  Registro --> Control : datos y estado
+  alt baja ya aplicada
+    Control --> Vista : estado ya dado de baja
+    Vista --> Actor : informar sin borrar datos
+  else registro vigente
+    Control -> Registro : marcarBajaLogica(profesorId)
+    note right of Registro
+      Conservar el registro y sus
+      referencias históricas.
+      No realizar borrado físico.
+    end note
+    alt actualización confirmada
+      Registro --> Control : baja confirmada
+      Control --> Vista : confirmación de baja
+      Vista --> Actor : mostrar estado actualizado
+    else fallo de actualización
+      Registro --> Control : operación no confirmada
+      Control --> Vista : error de baja
+      Vista --> Actor : informar fallo sin confirmar la baja
+    end
+  end
+end
+end
+@enduml

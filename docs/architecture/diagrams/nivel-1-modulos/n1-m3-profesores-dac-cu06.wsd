@@ -1,0 +1,114 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC6. Actualizar datos personales: actividades
+|Profesor|
+start
+:Enviar cambios de sus datos personales;
+|Módulo Profesores|
+:Comprobar identidad y permiso de operación;
+if (¿Acceso autorizado?) then (sí)
+else (no)
+  :Informar rechazo de acceso;
+  stop
+endif
+
+:Resolver el vínculo docente desde la sesión;
+if (¿Existe vínculo con perfil docente?) then (sí)
+else (no)
+  :Informar falta de vínculo con el perfil;
+  stop
+endif
+
+:Consultar el registro docente vinculado;
+if (¿Lectura correcta?) then (sí)
+else (no)
+  :Informar fallo de consulta;
+  stop
+endif
+
+if (¿Se encontró el registro?) then (sí)
+else (no)
+  :Informar inconsistencia del vínculo;
+  stop
+endif
+
+:Validar datos y campos permitidos para autoedición;
+if (¿Cambios válidos y permitidos?) then (sí)
+else (no)
+  :Informar rechazo sin guardar;
+  stop
+endif
+
+:Consultar duplicados según las reglas acordadas;
+if (¿Consulta de duplicados correcta?) then (sí)
+else (no)
+  :Informar fallo en la consulta sin guardar;
+  stop
+endif
+
+if (¿Existe otra coincidencia?) then (sí)
+  :Informar duplicado sin guardar;
+  stop
+else (no)
+endif
+
+:Guardar únicamente los cambios propios autorizados;
+if (¿Guardado confirmado?) then (sí)
+  :Mostrar confirmación de actualización;
+else (no)
+  :Informar fallo sin confirmar los cambios;
+endif
+stop
+@enduml

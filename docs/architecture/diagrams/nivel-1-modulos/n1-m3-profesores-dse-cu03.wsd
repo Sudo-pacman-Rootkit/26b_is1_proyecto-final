@@ -1,0 +1,121 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC3. Modificar datos del profesor: secuencia
+
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Administrador escolar" as Actor
+boundary "Vista de\nProfesores" as Vista
+control "Control de\nProfesores" as Control
+participant "Acceso\ncompartido" as Acceso
+database "Registro de\nprofesores" as Registro
+
+Actor -> Vista : Seleccionar profesor y enviar cambios
+Vista -> Control : modificarProfesor(profesorId, cambios)
+Control -> Acceso : comprobarAcceso(operación, sesión)
+Acceso --> Control : permiso
+alt acceso no autorizado
+  Control --> Vista : acceso rechazado
+  Vista --> Actor : informar rechazo
+else acceso autorizado
+  Control -> Registro : obtenerProfesor(profesorId)
+  alt fallo de lectura
+    Registro --> Control : error de consulta
+    Control --> Vista : consulta no disponible
+    Vista --> Actor : informar fallo sin modificar
+  else registro inexistente
+    Registro --> Control : ausencia
+    Control --> Vista : profesor no encontrado
+    Vista --> Actor : informar ausencia
+  else registro existente
+    Registro --> Control : datos actuales
+    Control -> Control : validarCamposYDatos(cambios)
+    alt datos inválidos o campos no permitidos
+      Control --> Vista : cambios rechazados
+      Vista --> Actor : mostrar motivo, sin guardar
+    else datos válidos y permitidos
+      Control -> Registro : buscarDuplicadoExcluyendo(profesorId)
+      alt fallo al consultar duplicados
+        Registro --> Control : error de consulta
+        Control --> Vista : consulta no disponible
+        Vista --> Actor : informar fallo sin guardar
+      else consulta correcta
+        Registro --> Control : coincidencia o ausencia
+        alt existe duplicado
+          Control --> Vista : cambios rechazados
+          Vista --> Actor : informar duplicado sin guardar
+        else no existe duplicado
+          Control -> Registro : actualizarDatos(profesorId, cambios)
+          alt guardado confirmado
+            Registro --> Control : actualización confirmada
+            Control --> Vista : confirmación
+            Vista --> Actor : mostrar datos actualizados
+          else fallo de guardado
+            Registro --> Control : operación no confirmada
+            Control --> Vista : error de actualización
+            Vista --> Actor : informar fallo sin confirmar cambios
+          end
+        end
+      end
+    end
+  end
+end
+
+note over Control, Registro
+  La regla exacta de duplicados está pendiente;
+  excluir siempre el profesor que se modifica.
+  La modificación no cambia su estado de baja.
+end note
+@enduml

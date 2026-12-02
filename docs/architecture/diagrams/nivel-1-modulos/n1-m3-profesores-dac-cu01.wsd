@@ -1,0 +1,101 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC1. Registrar profesor: actividades
+
+|Administrador escolar|
+start
+:Abrir formulario y capturar datos;
+|Módulo Profesores|
+if (¿Cancela el formulario?) then (sí)
+ :Descartar captura y volver a la pantalla anterior;
+ stop
+endif
+if (¿Intenta recargar con cambios?) then (sí)
+ :Advertir sobre datos sin guardar;
+ if (¿Confirma la recarga?) then (sí)
+  :Descartar captura y mostrar el formulario vacío;
+ else (no)
+  :Conservar los datos en el formulario;
+ endif
+ stop
+endif
+:Recibir solicitud de guardado;
+:Comprobar identidad y permiso de operación;
+if (¿Acceso autorizado?) then (sí)
+else (no)
+ :Informar rechazo de acceso;
+ stop
+endif
+
+:Validar datos según las reglas acordadas;
+if (¿Datos válidos?) then (sí)
+else (no)
+ :Mostrar errores de captura;
+ stop
+endif
+:Consultar duplicados con la clave acordada;
+if (¿Existe duplicado?) then (sí)
+ :Informar coincidencia y rechazar alta;
+ stop
+else (no)
+endif
+:Guardar nuevo profesor;
+if (¿Guardado confirmado?) then (sí)
+ :Mostrar identificador y confirmación;
+else (no)
+ :Informar fallo sin confirmar el alta;
+endif
+stop
+@enduml

@@ -1,0 +1,110 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam actor {
+  BackgroundColor #FFF2CC
+  BorderColor #B58A1C
+  FontColor #243B53
+}
+skinparam usecase {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEEFF
+  ParticipantBorderColor #355C7D
+  LifeLineBorderColor #8BA7C2
+  ActorBorderColor #B58A1C
+  GroupBackgroundColor #FFF7D6
+  GroupHeaderFontColor #243B53
+}
+skinparam activity {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  DiamondBackgroundColor #FFF2CC
+  DiamondBorderColor #B58A1C
+}
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam component {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+
+title UC1. Registrar profesor: secuencia
+
+hide footbox
+skinparam sequenceMessageAlign center
+actor "Administrador escolar" as Actor
+boundary "Módulo\nProfesores" as Vista
+control "Control de\nProfesores" as Control
+participant "Acceso\ncompartido" as Acceso
+database "Registro de\nprofesores" as Registro
+Actor -> Vista : Abrir formulario y capturar datos
+alt cancela antes de guardar
+  Vista -> Vista : descartar datos capturados
+  Vista --> Actor : regresar a la pantalla anterior
+else intenta recargar con datos sin guardar
+  Vista --> Actor : advertir sobre datos sin guardar
+  alt confirma recarga
+    Vista -> Vista : descartar datos capturados
+    Vista --> Actor : mostrar formulario vacío
+  else decide quedarse
+    Vista --> Actor : conservar datos en el formulario
+  end
+else solicita guardar
+Vista -> Control : registrarProfesor(datos)
+Control -> Acceso : comprobarAcceso(operación, sesión)
+Acceso --> Control : permiso
+alt acceso no autorizado
+ Control --> Vista : acceso rechazado
+ Vista --> Actor : informar rechazo
+else acceso autorizado
+
+Control -> Control : validarDatos(datos)
+opt datos con formato válido
+  Control -> Registro : buscarDuplicado(criterio acordado)
+  Registro --> Control : coincidencia o ausencia
+end
+alt datos inválidos o duplicados
+  Control --> Vista : validación rechazada
+  Vista --> Actor : mostrar motivo de rechazo
+  note right of Vista
+    Un reenvío se vuelve a validar y se comprueba si ya existe un registro.
+  end note
+else datos válidos y sin duplicado
+  Control -> Registro : crearProfesor(datos)
+  alt guardado correcto
+    Registro --> Control : profesor creado, identificador
+    Control --> Vista : alta confirmada
+    Vista --> Actor : mostrar confirmación
+  else fallo de guardado
+    Registro --> Control : operación no confirmada
+    Control --> Vista : error de registro
+    Vista --> Actor : informar fallo
+  end
+end
+end
+end
+@enduml
