@@ -10,7 +10,7 @@
 
 {TODO diagrama de contexto codigo fuente uml - una referencia}
 
-## 2.1. Problemas que se prenden resolver
+## 2.1. Problemas que se pretenden resolver
 El presente sistema de control escolar es una herramienta fundamental para la administración de las actividades académicas de una institución educativa.
 En el desarrollo de este proyecto buscamos optimizar la organización de la información, la accesibilidad de sus funciones y la interacción con los usuarios, lo que puede complicar la realización de trámites y consultas académicas.
 
@@ -39,7 +39,11 @@ La ausencia de una conexión adecuada entre los diferentes procesos escolares pu
 Por lo anterior, se propone desarrollar un sistema de control escolar que integre los módulo de Periodos, Alumnos, Profesores, Asignaturas, Calendario, Aulas, Calificaciones, Catálogo de Exámenes e Inscripciones. La finalidad es proporcionar una solución centralizada, organizada y fácil de utilizar, que permita optimizar las gestión académica y administrativa, así como mejorar la experiencia de los usuarios involucrados.
 
 ## 2.2. Oportunidades que buscan aprovechar
+El desarrollo de este sistema representa una oportunidad para optimizar y modernizar los procesos de gestión escolar mediante la implementación de una plataforma digital centralizada. Buscamos aprovechar las posibilidades que ofrecen las tecnologías de la información para reducir las actividades manuales, evitar la duplicidad de información y facilitar el acceso a los datos académicos y administrativos.
 
+Asimismo, pretendemos mejorar la comunicación y organización entre los distintos actores de la institución, como alumnos, profesores y personal administrativo, mediante herramientas que permitan gestionar de manera más eficiente los periodos escolares, asignaturas, inscripciones, aulas, calendarios y calificacciones.
+
+Finalmente, buscamos establecer una solución modular, organizada y escalable que pueda adaptarse a futuras necesidades, facilitando la incorporación de nuevas funcionalidades y contribuyendo a una administración escolar más eficiente, accesible y confiable.
 # III. Alcance del proyecto
 
 ## 3.1 Limites del proyecto
