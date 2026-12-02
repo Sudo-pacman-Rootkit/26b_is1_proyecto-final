@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC11 · Resolver Solicitud de rectificación · Secuencia
+actor "Personal de control escolar" as A
+boundary "Interfaz de Registro de calificaciones" as UI
+control "Servicio de Registro de calificaciones" as S
+participant "Registro de actas" as X
+database "Datos del módulo" as DB
+autonumber
+A -> UI : Examina la solicitud, la evidencia y el\nresultado vigente
+UI -> S : Resolver Solicitud de rectificación
+S -> X : Consultar solicitud pendiente y calificación de\norigen
+X --> S : Resultado de la consulta
+alt Solicitud pendiente y usuario autorizado
+  alt ¿Se autoriza la rectificación?
+    S -> DB : Registrar valor anterior, nuevo, responsable y\nmotivo; publicar vigente
+  else En otro caso
+    S -> DB : Registrar rechazo motivado; conservar vigente
+  end
+  S --> UI : Alumno y Profesor pueden conocer el dictamen
+else Condición incumplida
+  S --> UI : Informar operación no disponible
+end
+UI --> A : Mostrar resultado
+@enduml
