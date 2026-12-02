@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC07 · Validar Ventana de captura · Actividades
+|UC01|
+start
+:UC01 solicita validar las fechas del grupo;
+|Registro de calificaciones|
+:Leer apertura y cierre de la Ventana de captura;
+if (Fecha de captura dentro del intervalo\nautorizado?) then (sí)
+:Devolver autorización de fecha sin modificar el\nacta;
+:UC01 puede continuar;
+else (no)
+:Devolver captura bloqueada a UC01;
+endif
+stop
+@enduml
