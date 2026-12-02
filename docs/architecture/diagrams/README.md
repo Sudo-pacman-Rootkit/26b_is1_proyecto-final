@@ -1,14 +1,11 @@
+# Diagramas del Sistema de Control Escolar
 
-## Diagrama de herencia de usuarios, roles y actores
+El modelo de dominio reúne la organización académica, los usuarios, las evaluaciones y las calificaciones. El modelo de datos detalla las claves y el historial que comparten M6 y M9.
 
-Este diagrama representa la estructura jerárquica de los usuarios del sistema, mostrando las relaciones de herencia entre las diferentes clases y sus funcionalidades.
+| Modelo | Imagen | Fuente |
+|---|---|---|
+| Clases del proyecto | [Abrir](nivel-0-contexto/n0-sistema-dcl.png) | [PlantUML](nivel-0-contexto/n0-sistema-dcl.wsd) |
+| Datos de M6 y M9 | [Abrir](nivel-2-especiales/n2-m6-m9-datos.png) | [PlantUML](nivel-2-especiales/n2-m6-m9-datos.wsd) |
+| Herencia de actores | [Abrir](nivel-0-contexto/n0-sistema-actores.png) | [PlantUML](nivel-0-contexto/n0-sistema-actores.wsd) |
 
-Complementa los diagramas de casos de uso y permite comprender la organización de los usuarios dentro del Sistema de Control Escolar.
-
-### Representación gráfica
-
-![Diagrama de herencia](Diagrama_De_Herencia.png)
-
-### Código fuente
-
-[Consultar Diagrama_De_Herencia.puml](Diagrama_De_Herencia.puml)
+**Lectura de las relaciones.** Cada acta corresponde a un grupo y a una versión de requisitos de un tipo de examen. Cada calificación hereda esos requisitos mediante el acta. Un acta en captura puede estar vacía. Para cerrarla se exige un resultado por inscrito. Una rectificación autorizada añade un nuevo valor al historial y permite reconstruir el original.
