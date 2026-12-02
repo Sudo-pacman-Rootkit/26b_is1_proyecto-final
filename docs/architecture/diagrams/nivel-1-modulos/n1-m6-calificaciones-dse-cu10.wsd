@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC10 · Presentar Solicitud de rectificación · Secuencia
+actor "Profesor" as A
+boundary "Interfaz de Registro de calificaciones" as UI
+control "Servicio de Registro de calificaciones" as S
+participant "Historial de revisiones" as X
+database "Datos del módulo" as DB
+autonumber
+A -> UI : Envía la corrección justificada y referencia la\nrevisión
+UI -> S : Presentar Solicitud de rectificación
+S -> X : Recuperar dictamen favorable y valor vigente
+X --> S : Resultado de la consulta
+alt Dictamen favorable y sin rectificación\npendiente para esa revisión
+  S -> DB : Registrar valor propuesto y motivo; remitir a\nPersonal de control escolar
+  S --> UI : Solicitud de rectificación pendiente
+else Condición incumplida
+  S --> UI : Devolver motivo y conservar resultado
+end
+UI --> A : Mostrar resultado
+@enduml

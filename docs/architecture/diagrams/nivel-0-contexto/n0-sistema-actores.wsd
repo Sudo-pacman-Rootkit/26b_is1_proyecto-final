@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Herencia de actores
+left to right direction
+actor Usuario as U
+actor Alumno as A
+actor Profesor as P
+actor "Profesor con función de aplicador" as AP
+actor "Coordinador académico" as C
+actor "Personal de control escolar" as E
+actor "Administrador escolar" as AD
+actor "Secretaria" as SEC
+actor "Directivo" as DIR
+U <|-- A
+U <|-- P
+P <|-- AP
+U <|-- C
+U <|-- E
+U <|-- AD
+U <|-- SEC
+U <|-- DIR
+note right of C : Administra tipos y requisitos.
+note right of E : Oficializa actas y resuelve rectificaciones.
+note right of AD : Administra cuentas y permisos.
+@enduml

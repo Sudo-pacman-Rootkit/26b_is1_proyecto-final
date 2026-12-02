@@ -1,0 +1,137 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Registro de calificaciones y Catálogo de exámenes · Modelo de datos
+hide circle
+entity alumno {
+* id_alumno <<PK>>
+--
+
+}
+entity profesor {
+* id_profesor <<PK>>
+--
+
+}
+entity usuario {
+* id_usuario <<PK>>
+--
+
+}
+entity grupo {
+* id_grupo <<PK>>
+--
+id_materia FK
+id_periodo FK
+}
+entity materia {
+* id_materia <<PK>>
+--
+
+}
+entity periodo_escolar {
+* id_periodo <<PK>>
+--
+
+}
+entity tipo_examen {
+* id_tipo <<PK>>
+--
+clave UNIQUE
+nombre
+descripcion
+estado
+fecha_alta
+registrado_por FK
+}
+entity version_requisitos {
+* id_version <<PK>>
+--
+id_tipo FK
+version
+asistencia_minima
+calificacion_aprobatoria
+oportunidades
+}
+entity acta {
+* id_acta <<PK>>
+--
+folio
+id_grupo FK
+id_profesor FK
+id_version FK
+estado
+fecha_cierre
+}
+entity calificacion {
+* id_calificacion <<PK>>
+--
+id_acta FK
+id_alumno FK
+valor_original
+es_np
+fecha_captura
+observaciones
+}
+entity asistencia {
+* id_asistencia <<PK>>
+--
+id_grupo FK
+id_alumno FK
+fecha
+asistio
+}
+entity solicitud_revision {
+* id_revision <<PK>>
+--
+id_calificacion FK
+motivo
+dictamen
+estado
+fecha
+}
+entity solicitud_rectificacion {
+* id_rectificacion <<PK>>
+--
+id_revision FK UNIQUE
+id_profesor FK
+motivo
+anterior
+propuesto
+decision
+resuelto_por FK
+fecha_resolucion
+}
+materia ||--o{ grupo
+periodo_escolar ||--o{ grupo
+usuario ||--o{ tipo_examen : registra
+tipo_examen ||--|{ version_requisitos
+version_requisitos ||--o{ acta
+grupo ||--o{ acta
+profesor ||--o{ acta
+acta ||--o{ calificacion
+alumno ||--o{ calificacion
+alumno ||--o{ asistencia
+grupo ||--o{ asistencia
+calificacion ||--o{ solicitud_revision
+solicitud_revision ||--o| solicitud_rectificacion
+profesor ||--o{ solicitud_rectificacion : solicita
+usuario |o--o{ solicitud_rectificacion : resuelve
+note bottom of solicitud_rectificacion : Anterior y propuesto representan un valor numérico o NP.
+@enduml
