@@ -1,5 +1,4 @@
 # Módulo Periodo
-
 > **Equipo 2: Módulo de Periodo**
 
 ## Resumen
