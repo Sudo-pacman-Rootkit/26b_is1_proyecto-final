@@ -89,7 +89,7 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 
 - [Módulo 1: Alumnos](./modulos/m1_alumnos.md)
 - 
-- [Módulo 2: Inscripciones](./modulos/modulo-inscripciones.md)
+- [Módulo 2: Inscripciones](modulos/m2_inscripciones.md)
 - 
 - [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
 

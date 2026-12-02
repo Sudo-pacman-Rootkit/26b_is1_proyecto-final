@@ -1,0 +1,26 @@
+@startuml
+title Diagrama de Actividad - UC04: Finalizar PeriodoEscolar
+skinparam shadowing false
+
+|Control Escolar|
+start
+:Seleccionar PeriodoEscolar ACTIVO;
+:Solicitar cierre definitivo del PeriodoEscolar;
+
+|Sistema (Módulo PeriodoEscolar)|
+:Verificar estado de VentanaCaptura y VentanaInscripcion;
+if (¿Hay ventanas o procesos abiertos?) then (Sí)
+  |Control Escolar|
+  :Bloquear cierre y mostrar ventanas pendientes;
+  stop
+else (No)
+  |Control Escolar|
+  :Confirmar cierre definitivo;
+  |Sistema (Módulo PeriodoEscolar)|
+  :Cambiar estatus del PeriodoEscolar a FINALIZADO;
+  :Archivar en historial académico;
+  |Control Escolar|
+  :Mostrar confirmación de PeriodoEscolar finalizado;
+  stop
+endif
+@enduml
