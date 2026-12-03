@@ -1,0 +1,36 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-10 · Definir datos académicos
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Gestor de asignaturas" as S
+database "Base de datos" as BD
+
+Coord -> UI: Capturar créditos, carácter,\nnúcleo y periodo
+UI -> C: Enviar datos académicos
+C -> S: Validar datos de la asignatura
+S -> S: Verificar campos y valores requeridos
+alt Datos válidos
+  S -> BD: Actualizar datos académicos
+  BD --> S: Confirmación
+  S --> C: Datos guardados
+  C --> UI: Mostrar confirmación
+else Datos inválidos
+  S --> C: Errores de validación
+  C --> UI: Solicitar correcciones
+end
+UI --> Coord: Mostrar resultado
+@enduml

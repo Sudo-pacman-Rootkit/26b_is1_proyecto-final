@@ -1,0 +1,47 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-02 · Consultar avance curricular
+actor Alumno
+boundary "Interfaz de trayectoria" as UI
+control "Controlador curricular" as C
+entity "Servicio curricular" as S
+database "Repositorio académico M4" as BD
+participant "Alumnos" as ALU
+participant "Inscripciones" as INS
+participant "Calificaciones" as CAL
+
+Alumno -> UI: Abrir avance curricular
+UI -> C: Consultar avance(idAlumno autenticado)
+C -> S: Calcular avance(idAlumno)
+S -> ALU: Obtener plan vigente(idAlumno)
+ALU --> S: idPlan o sin plan
+alt plan disponible
+  S -> BD: Obtener asignaturas y créditos del plan
+  BD --> S: AsignaturasPlan
+  S -> INS: Obtener inscripciones vigentes(idAlumno)
+  INS --> S: Inscripciones
+  S -> CAL: Obtener acreditaciones oficiales(idAlumno)
+  CAL --> S: Acreditaciones
+  loop por asignatura del plan
+    S -> S: Conciliar acreditación, inscripción y créditos
+  end
+  S --> C: Avance calculado
+  C --> UI: Mostrar avance y fecha de datos
+else falta plan o resultados oficiales
+  S --> C: Error de datos incompletos
+  C --> UI: Informar indisponibilidad
+end
+UI --> Alumno: Visualizar resultado
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-09 · Activar o desactivar asignatura
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Gestor de asignaturas" as S
+database "Base de datos" as BD
+
+Coord -> UI: Seleccionar asignatura y cambiar estado
+UI -> C: Solicitar cambio de estado
+C -> S: CambiarEstado(idAsignatura, estado)
+S -> BD: Consultar asignatura
+BD --> S: Registro actual
+S -> BD: Actualizar estado sin eliminar historial
+BD --> S: Confirmación
+S --> C: Estado actualizado
+C --> UI: Mostrar nuevo estado
+UI --> Coord: Confirmar activación o desactivación
+@enduml
