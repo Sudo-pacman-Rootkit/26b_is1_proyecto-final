@@ -68,20 +68,20 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
-Usa el nombre del módulo junto con su identificador cuando haya coincidencias o diferencias entre la ficha y sus diagramas. Los cambios de numeración requieren coordinación con los equipos afectados y deben actualizar sus referencias en el mismo PR.
+La clave de texto identifica de forma única a cada módulo. Usa su número observado y su clave en el nombre de archivo. Alumnos e Inicio de sesión conservan por ahora el número M1 y se distinguen por su clave. Calificaciones usa M6 en los diagramas nuevos y conserva la ruta vigente de su ficha hasta migrarla. Los cambios de numeración requieren coordinación con los equipos afectados y deben actualizar sus referencias en el mismo PR.
 
-| Identificador observado | Módulo | Documento |
-|---|---|---|
-| M1 | Alumnos | [m1_alumnos.md](../../../docs/modulos/m1_alumnos.md) |
-| M1 en la ficha | Inicio de sesión | [m1_inicioseción.md](../../../docs/modulos/m1_inicioseci%C3%B3n.md) |
-| M2 | Inscripciones | [modulo-inscripciones.md](../../../modulos/modulo-inscripciones.md) |
-| M3 | Profesores | [m3_profesores.md](../../../docs/modulos/m3_profesores.md) |
-| M4 | Asignaturas | [m4_asignaturas.md](../../../modulos/m4_asignaturas.md) |
-| M5 | Calendario de exámenes | [m5_calendarioExs.md](../../../modulos/m5_calendarioExs.md) |
-| M8 en la ficha | Aulas y grupos | [m8_Aulas.md](../../../modulos/m8_Aulas.md) |
-| M6 en diagramas, M8 en la ruta histórica | Registro de calificaciones | [m8_calificaciones.md](../../../modulos/m8_calificaciones.md) |
-| M9 | Catálogo de exámenes | [m9_catalogo_examenes.md](../../../docs/modulos/m9_catalogo_examenes.md) |
-| M10 | Periodos escolares | [m10_periodo.md](../../../modulos/m10_periodo.md) |
+| Clave de texto | Identificador observado | Módulo | Documento vigente |
+|---|---|---|---|
+| `alumnos` | M1 | Alumnos | [Ficha](../../../docs/modulos/m1_alumnos.md) |
+| `inicio-sesion` | M1 en la ficha | Inicio de sesión | [Ficha](../../../docs/modulos/m1_inicioseci%C3%B3n.md) |
+| `inscripciones` | M2 | Inscripciones | [Ficha](../../../modulos/m2_inscripciones.md) |
+| `profesores` | M3 | Profesores | [Ficha](../../../docs/modulos/m3_profesores.md) |
+| `asignaturas` | M4 | Asignaturas | [Ficha](../../../modulos/m4_asignaturas.md) |
+| `calendario-examenes` | M5 | Calendario de exámenes | [Ficha](../../../modulos/m5_calendarioExs.md) |
+| `calificaciones` | M6 en diagramas, M8 en la ruta histórica | Registro de calificaciones | [Ficha](../../../modulos/m8_calificaciones.md) |
+| `aulas-grupos` | M8 en la ficha | Aulas y grupos | [Ficha](../../../modulos/m8_Aulas.md) |
+| `catalogo-examenes` | M9 | Catálogo de exámenes | [Ficha](../../../docs/modulos/m9_catalogo_examenes.md) |
+| `periodos-escolares` | M10 | Periodos escolares | [Ficha](../../../modulos/m10_periodo.md) |
 
 La autenticación es transversal. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
 
@@ -100,6 +100,41 @@ La fuente .wsd debe ser la versión editable de referencia. El Markdown enlaza l
 
 ## 5. Nomenclatura y cantidad de diagramas
 
+**Estándar de trabajo del fork.** Usa las mismas convenciones en fichas, tablas de trazabilidad y diagramas de todos los módulos. En texto visible conserva los acentos del español.
+
+### Identificadores de requisitos y casos de uso
+
+| Elemento | Patrón | Ejemplo |
+|---|---|---|
+| Requisito funcional del módulo | `RF-<NN>` | `RF-01` |
+| Requisito no funcional del módulo | `RNF-<NN>` | `RNF-01` |
+| Caso de uso del módulo | `CU-<NN>` | `CU-03` |
+| Referencia entre módulos | `<clave-de-texto>/<ID>` | `calificaciones/CU-03` |
+| Referencia al README de nivel 0 | `sistema/<ID>` | `sistema/RF-03` |
+
+Cada serie empieza en 01 dentro de su ámbito. Usa al menos dos dígitos y conserva el número asignado al caso o requisito aunque cambie de posición en una tabla. Usa el sufijo `cu03` en el archivo que representa `CU-03`. En los títulos de casos de uso, escribe un verbo en infinitivo y su objeto, como «Cerrar acta».
+
+### Nombres de archivos
+
+| Alcance | Patrón sin extensión | Ejemplo |
+|---|---|---|
+| Documento principal nuevo o migrado | `m<N>-<modulo>` | `m1-inicio-sesion.md` |
+| Diagrama general | `n0-sistema-<tipo>` | [`n0-sistema-dcu.wsd`](nivel-0-contexto/n0-sistema-dcu.wsd) |
+| Diagrama de módulo | `n1-m<N>-<modulo>-<tipo>` | `n1-m1-inicio-sesion-dcl.wsd` |
+| Diagrama por caso de uso | `n1-m<N>-<modulo>-<tipo>-cu<NN>` | [`n1-m1-alumnos-dse-cu01.wsd`](nivel-1-modulos/n1-m1-alumnos-dse-cu01.wsd) |
+| Estados de un concepto | `n1-m<N>-<modulo>-des-<concepto>` | [`n1-m9-catalogo-examenes-des-tipo.wsd`](nivel-1-modulos/n1-m9-catalogo-examenes-des-tipo.wsd) |
+| Modelo de detalle compartido | `n2-m<N>-m<N>-<tema>` | [`n2-m6-m9-datos.wsd`](nivel-2-especiales/n2-m6-m9-datos.wsd) |
+
+Usa la clave de texto de la sección 3 en `<modulo>`. Para un modelo compartido cuyos números coincidan o puedan confundirse, agrega las claves de texto de los módulos correspondientes junto a sus números. Separa cada componente con guiones y usa el mismo nombre base en los archivos `.wsd` y `.png`.
+
+### Migración de nombres existentes
+
+1. Identifica el módulo, el número vigente y el caso o concepto que representa el archivo.
+2. Mapea las variantes `UC1`, `UC01`, `UC-01` o `CU01` a `CU-01` cuando se trate del mismo caso. Aplica la misma regla a las variantes de requisitos, como `RF01` o `RNF01`. Si dos entradas usan el mismo número con significados distintos, valida la equivalencia con el equipo responsable.
+3. En el mismo PR, actualiza la ficha, las referencias cruzadas, los títulos de diagramas y los enlaces a las fuentes e imágenes afectados por el renombre. Comprueba los destinos desde el archivo que contiene cada enlace.
+
+### Tipos y cantidad de diagramas
+
 El issue #82 define prefijos por nivel, módulo y tipo de diagrama. Estos ejemplos adaptan las extensiones a la regla más reciente del issue #83.
 
 | Tipo | Cantidad indicada por las fuentes | Ejemplo |
@@ -109,9 +144,9 @@ El issue #82 define prefijos por nivel, módulo y tipo de diagrama. Estos ejempl
 | DSE, secuencia | Uno por caso de uso | n1-m3-profesores-dse-cu01.wsd y n1-m3-profesores-dse-cu01.png |
 | DCO, componentes | Uno por módulo, según el árbol de #82 | n1-m3-profesores-dco.wsd y n1-m3-profesores-dco.png |
 | DCL, clases | Uno por módulo, según el árbol de #82 | n1-m3-profesores-dcl.wsd y n1-m3-profesores-dcl.png |
-| DES, tipo ejemplificado como des-<concepto> | El ejemplo de #82 indica al menos uno; confirmar expansión y alcance | n1-m3-profesores-des-perfil-docente.wsd y n1-m3-profesores-des-perfil-docente.png |
+| DES, estados de un concepto | El ejemplo de #82 indica al menos uno; confirmar expansión y alcance | n1-m3-profesores-des-perfil-docente.wsd y n1-m3-profesores-des-perfil-docente.png |
 
-Conservar la sigla DES del ejemplo de #82. Su significado y alcance están por confirmar.
+El fork usa DES para diagramas de estados. Queda por confirmar con el docente la cantidad exigida para la entrega.
 
 Entregar un DCO por módulo, siguiendo el árbol de #82. La plantilla `modulos/m0-NOMBRE_MODULO.template.md` aún indica uno por caso de uso. Aplicar este formato para la cantidad de DCO hasta que se actualice la plantilla.
 
@@ -259,7 +294,7 @@ Consulta el [índice de diagramas](README.md). El fork contiene fichas en `docs/
 | Tema | Pendiente |
 |---|---|
 | Migración de archivos existentes | Conciliar identificadores y actualizar las rutas al migrar cada módulo. Verificar sus enlaces y referencias cruzadas. |
-| Diagramas DES | Confirmar con el docente el significado, el alcance y la cantidad esperada. |
+| Diagramas DES | Confirmar con el docente la cantidad y el alcance exigidos para la entrega. |
 | Plantilla de módulo | Actualizar la cantidad de DCO a uno por módulo, conforme a #82. |
 | Coordinación del README y de la consolidación general | Definir con el grupo quién coordina esos cambios. |
 

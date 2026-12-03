@@ -229,23 +229,16 @@ Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de o
 
 # Nomenclaturas
 
-| Convención | Uso |
+Estas convenciones aplican a todos los módulos del Sistema de Control Escolar. El [Formato universal](./docs/architecture/diagrams/FORMATO_UNIVERSAL.md#5-nomenclatura-y-cantidad-de-diagramas) define los patrones, el [registro de módulos](./docs/architecture/diagrams/FORMATO_UNIVERSAL.md#3-identificadores-y-rutas-vigentes) y cómo migrar los nombres existentes.
+
+| Elemento | Convención común |
 | --- | --- |
-| `n0`, `n1`, `n2` | Nivel del modelo. `n0` corresponde al sistema completo, `n1` a un módulo y `n2` a modelos de detalle, que también pueden abarcar varios módulos. |
-| `m<N>` | Identificador de módulo en los nombres de diagramas. Por ejemplo, `m3` identifica Profesores. Usa el identificador del módulo que documentas. |
-| `RF-01`, `RNF-01` | Identificadores de requerimientos. En las referencias entre módulos, indica también el módulo al que pertenecen. |
-| `UC1`, `UC01`, `CU01`, `cu01` | Variantes de identificación de casos de uso. Cita el identificador tal como aparece en la ficha del módulo. En los nombres de los diagramas por caso se usa el sufijo `cu` seguido de dos dígitos. |
-| `.md`, `.wsd`, `.png` | Markdown para documentación, PlantUML para la fuente del diagrama e imagen PNG para su consulta. La fuente y la imagen de un diagrama comparten el nombre base. |
+| Identificadores en documentos | `RF-01` para un requisito funcional, `RNF-01` para uno no funcional y `CU-01` para un caso de uso. Cada serie se numera por módulo. |
+| Referencias entre módulos | Incluye la clave de texto del módulo y el identificador, como `alumnos/CU-01` o `inicio-sesion/CU-01`. |
+| Diagramas | Usa `n0` para el sistema, `n1` para un módulo y `n2` para vistas de detalle. El nombre incluye el ámbito, el tipo y, cuando corresponda, el caso (`cu01`) o el concepto. |
+| Archivos | Usa minúsculas, guiones y caracteres sin acentos en los nombres nuevos. Un diagrama comparte nombre base en su fuente `.wsd` y su imagen `.png`. Los documentos usan `.md`. |
+| Nombres visibles | Redacta los casos de uso con verbo en infinitivo y usa los términos del [modelo general de actores](#actores-del-sistema) en fichas y diagramas. |
 
-En los nombres de diagramas se usan minúsculas y guiones para separar nivel, ámbito y tipo de diagrama. Si el diagrama corresponde a un caso de uso o describe los estados de un objeto, agrega el identificador del caso o el nombre del objeto al final.
-
-| Archivo | Cómo se lee |
-| --- | --- |
-| [`n0-sistema-dcu.wsd`](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-dcu.wsd) | Casos de uso del sistema completo. |
-| [`n1-m3-profesores-dse-cu03.wsd`](./docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dse-cu03.wsd) | Secuencia del caso `UC3` en Profesores. |
-| [`n1-m3-profesores-des-alta.wsd`](./docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-des-alta.wsd) | Estados del proceso de alta en Profesores. |
-| [`n2-m6-m9-datos.wsd`](./docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd) | Modelo de datos compartido entre Calificaciones y Catálogo de exámenes. |
-
-Usa los nombres del [modelo general de actores](#actores-del-sistema) para los roles compartidos. Por ejemplo, escribe **Profesor** de forma consistente en fichas y diagramas. Conserva las especializaciones documentadas, como **Profesor aplicador**, cuando el modelo distinga el rol. Nombra los casos de uso con un verbo en infinitivo y su objeto, como **Registrar profesor**. Usa un mismo término para cada concepto compartido en casos de uso, diagramas y diccionario de datos.
+Las fichas y archivos existentes se migran por módulo. Durante la transición, `UC1`, `UC01`, `UC-01` y `CU01` equivalen a `CU-01` únicamente si identifican el mismo caso del mismo módulo.
 
 # Referencias bibliográficas
