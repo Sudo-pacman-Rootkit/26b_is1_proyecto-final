@@ -190,7 +190,7 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 ### 9.4 Actividad UC-04: Recuperar Contraseña
 ![Diagrama de Actividades - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Recuperar_Contraseña.png)
 
-[Fuente editable · Actividad Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_recuperar_contrasena.ws)
+[Fuente editable · Actividad Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_recuperar_contrasena.wsd)
 
 ---
 
