@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title Registro de calificaciones · Casos de uso
+left to right direction
+actor "Profesor" as A0
+actor "Alumno" as A1
+actor "Personal de control escolar" as A2
+rectangle "Registro de calificaciones" {
+usecase "UC01 · Capturar calificaciones" as U1
+usecase "UC02 · Registrar asistencia" as U2
+usecase "UC03 · Cerrar acta" as U3
+usecase "UC04 · Oficializar acta" as U4
+usecase "UC05 · Consultar calificaciones" as U5
+usecase "UC06 · Presentar Solicitud de\nrevisión" as U6
+usecase "UC07 · Validar Ventana de captura" as U7
+usecase "UC08 · Generar acta" as U8
+usecase "UC09 · Atender Solicitud de\nrevisión" as U9
+usecase "UC10 · Presentar Solicitud de\nrectificación" as U10
+usecase "UC11 · Resolver Solicitud de\nrectificación" as U11
+}
+A0 -- U1
+A0 -- U2
+A0 -- U3
+A2 -- U4
+A1 -- U5
+A1 -- U6
+A0 -- U9
+A0 -- U10
+A2 -- U11
+U1 ..> U7 : <<include>>
+U3 ..> U8 : <<include>>
+@enduml

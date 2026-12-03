@@ -1,327 +1,324 @@
-# Módulo Registro de Calificaciones
+# Módulo 6 · Registro de calificaciones
 
-> Equipo 6  
-> **Integrantes:** Luis Fernando Guerrero Pedroza; Tendzin Angello Diaz Estrada; Erick Daniel Rosales González; Gabriell Quetzalli Santana Reyes
+**Equipo 6** · Luis Fernando Guerrero Pedroza · Tendzin Angello Diaz Estrada · Erick Daniel Rosales González · Gabriell Quetzalli Santana Reyes
 
-## Resumen
-Permite a los profesores pasar lista, capturar calificaciones y cerrar el acta de cada grupo. Control Escolar oficializa las actas y los alumnos consultan sus calificaciones o piden una revisión.
+## Resumen y alcance
 
-## Objetivo y Alcance
-**Objetivo:** Registrar y consultar las calificaciones de cada alumno por grupo de forma ordenada y confiable.
+El Profesor registra asistencia y resultados del grupo, cierra el acta y atiende las revisiones del Alumno. El Personal de control escolar oficializa el acta y resuelve las rectificaciones. El módulo consulta la lista de inscritos, la Ventana de captura y los requisitos del tipo de examen.
 
-**Alcance:** Captura de calificaciones (parciales, ordinario, extraordinario y título de suficiencia, o NP), registro de asistencia, cierre y oficialización de actas, consulta de calificaciones y solicitud de revisión. Las fechas de examen las programa el Calendario de Exámenes y los requisitos de cada examen los define el Catálogo de Exámenes.
+Las fechas de exámenes y la asignación de espacios corresponden al Calendario de exámenes y a Aulas.
 
-## Requerimientos funcionales
-- **RF-01:** Capturar calificaciones por grupo, o marcar NP si el alumno no se presentó.
-- **RF-02:** Permitir la captura solo dentro de las fechas definidas por el módulo Periodos.
-- **RF-03:** Registrar la asistencia de cada clase y calcular el porcentaje de asistencia de cada alumno.
-- **RF-04:** Generar y cerrar el acta de calificaciones del grupo.
-- **RF-05:** Oficializar el acta y avisar al módulo Asignaturas qué materias se acreditaron.
-- **RF-06:** Consultar las calificaciones propias.
-- **RF-07:** Solicitar la revisión de una calificación oficial.
+## Actores y permisos
 
-### Relación entre requerimientos y casos de uso
-
-Indica qué caso de uso cumple cada requerimiento funcional.
-
-| Requerimiento | Caso de uso que lo cumple |
-|---|---|
-| RF-01 | CU-01 Capturar calificaciones |
-| RF-02 | CU-01 Capturar calificaciones (incluye CU-07 Validar fechas de captura) |
-| RF-03 | CU-02 Registrar asistencia |
-| RF-04 | CU-03 Cerrar acta (incluye CU-08 Generar acta) |
-| RF-05 | CU-04 Oficializar acta |
-| RF-06 | CU-05 Consultar calificaciones |
-| RF-07 | CU-06 Solicitar revisión |
-
-## Actores
-
-Un **actor** es quien usa el módulo desde fuera. Aquí se define quién es cada uno; lo que hace se ve en el diagrama de casos de uso.
-
-| Actor | ¿Quién es? | Rol en el diagrama de herencia |
+| Actor | A quién representa | Qué puede hacer |
 |---|---|---|
-| Profesor | Docente de la Facultad que tiene asignado al menos un grupo en el periodo actual (registrado en el módulo Profesores). | Profesor |
-| Personal de Control Escolar | Empleado del área de Control Escolar de la Facultad, responsable de los registros oficiales de los alumnos. | AdministradorEscolar |
-| Alumno | Estudiante de la Facultad inscrito en al menos un grupo del periodo actual (registrado en el módulo Alumnos). | Alumno |
+| Profesor | Persona que imparte una Materia al grupo asignado. | Capturar y cerrar para su grupo, atender revisiones y solicitar rectificación. |
+| Alumno | Persona inscrita en el grupo que consulta sus propios registros. | Consultar sus resultados y presentar una Solicitud de revisión. |
+| Personal de control escolar | Personal institucional que valida y registra actos académicos oficiales. | Oficializar el acta cerrada y autorizar o rechazar y registrar una rectificación. |
 
-## Diagrama de casos de uso
+## Requerimientos funcionales y trazabilidad
 
-Un **diagrama de casos de uso** muestra qué puede hacer cada actor en el módulo. Cada óvalo es un caso de uso; `<<include>>` indica un paso que siempre se ejecuta dentro de otro caso.
-
-Código fuente: [casos_uso.puml](../../modulos/resources/uml/m8_calificaciones/casos_uso.puml)
-
-![Diagrama de casos de uso de Registro de Calificaciones](../../modulos/resources/imgs/m8_calificaciones_casos_uso.png)
-
-| ID | Caso de uso | Actor | Descripción |
-|---|---|---|---|
-| CU-01 | Capturar calificaciones | Profesor | Captura la calificación o NP de cada alumno del grupo. |
-| CU-02 | Registrar asistencia | Profesor | Marca asistencia o falta en cada clase. |
-| CU-03 | Cerrar acta | Profesor | Genera el acta del grupo y la cierra. |
-| CU-04 | Oficializar acta | Personal de Control Escolar | Vuelve oficial un acta cerrada. |
-| CU-05 | Consultar calificaciones | Alumno | Muestra las calificaciones del alumno. |
-| CU-06 | Solicitar revisión | Alumno | Registra una solicitud de revisión que atiende el profesor de la materia. |
-
-CU-07 (Validar fechas de captura) y CU-08 (Generar acta) se incluyen dentro de CU-01 y CU-03.
-
-### Precondiciones y postcondiciones
-
-La **precondición** es lo que debe ser cierto antes de empezar el caso de uso; la **postcondición** es cómo queda el sistema cuando termina bien.
-
-| Caso | Precondición | Postcondición |
+| RF | Requerimiento | Casos |
 |---|---|---|
-| CU-01 | El profesor inició sesión, tiene asignado el grupo y el acta está *en captura*. | Las calificaciones (o NP) quedan guardadas. |
-| CU-02 | El profesor inició sesión y tiene asignado el grupo. | La asistencia queda guardada y se recalcula el porcentaje de cada alumno. |
-| CU-03 | El acta del grupo está *en captura*. | El acta queda *Cerrada* y ya no se puede editar. |
-| CU-04 | El acta está *Cerrada*. | El acta queda *Oficializada* y Asignaturas sabe qué materias se acreditaron. |
-| CU-05 | El alumno inició sesión. | Se muestran sus calificaciones; no se modifica nada. |
-| CU-06 | El alumno tiene una calificación *oficial* en esa materia. | La solicitud queda *Pendiente* con un folio y la atiende el profesor. |
+| RF-01 | Capturar la calificación numérica o NP por alumno inscrito y evaluación. | CU-01 |
+| RF-02 | Permitir capturas únicamente dentro de la Ventana de captura. | CU-01, CU-07 |
+| RF-03 | Registrar asistencia del grupo y calcular el porcentaje por alumno. | CU-02 |
+| RF-04 | Generar y cerrar el acta cuando todos los inscritos tengan resultado. | CU-03, CU-08 |
+| RF-05 | Oficializar el acta cerrada y comunicar las acreditaciones a Materias. | CU-04 |
+| RF-06 | Permitir al Alumno consultar sus resultados oficiales vigentes. | CU-05 |
+| RF-07 | Registrar una Solicitud de revisión sobre un resultado oficial propio. | CU-06 |
+| RF-08 | Permitir al Profesor del grupo dictaminar la revisión y comunicar el motivo. | CU-09 |
+| RF-09 | Permitir al Profesor presentar una Solicitud de rectificación con la evidencia de la revisión. | CU-10 |
+| RF-10 | Permitir al Personal de control escolar autorizar y registrar la corrección o rechazarla conservando su motivo. | CU-11 |
 
-## Diagramas de contexto
+## Casos de uso
 
-Los **diagramas de contexto** ubican al módulo dentro del sistema de Control Escolar. El nivel 1 muestra con qué actores y módulos intercambia información; el nivel 2 abre el módulo y muestra sus partes internas.
+Las asociaciones indican quién inicia cada operación. Una relación de inclusión identifica una operación obligatoria invocada desde el caso principal.
 
-### Nivel 1
+![Casos de uso de Registro de calificaciones](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dcu.png)
 
-Código fuente: [e6_m8_calificaciones_contexto_nivel1.uml](../architecture/diagrams/e6_m8_calificaciones_contexto_nivel1.uml)
+[Fuente editable · Casos de uso de Registro de calificaciones](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dcu.wsd)
 
-![Contexto nivel 1 de Registro de Calificaciones](../architecture/diagrams/e6_m8_calificaciones_contexto_nivel1.png)
+| ID | Operación | Actor o invocación | Condición de éxito | Resultado |
+|---|---|---|---|---|
+| CU-01 | Capturar calificaciones | Profesor | Inscrito, acta en captura, ventana abierta y valor válido | Captura confirmada |
+| CU-02 | Registrar asistencia | Profesor | Grupo asignado y fecha dentro del Periodo escolar | Asistencia actualizada |
+| CU-03 | Cerrar acta | Profesor | Acta en captura y todos tienen calificación o NP | Acta cerrada, disponible para oficializar |
+| CU-04 | Oficializar acta | Personal de control escolar | Acta cerrada y usuario autorizado | Resultados oficiales disponibles |
+| CU-05 | Consultar calificaciones | Alumno | Hay resultados oficiales para el alumno y periodo | Consulta de resultados propios |
+| CU-06 | Presentar Solicitud de revisión | Alumno | Calificación propia y oficializada | Folio de revisión disponible |
+| CU-07 | Validar Ventana de captura | Incluido por CU-01 | Fecha de captura dentro del intervalo autorizado | CU-01 puede continuar |
+| CU-08 | Generar acta | Incluido por CU-03 | Lista inscrita completa con resultado o NP | Detalle listo para cerrar en CU-03 |
+| CU-09 | Atender Solicitud de revisión | Profesor | Revisión pendiente del grupo asignado | Respuesta al Alumno y decisión registrada |
+| CU-10 | Presentar Solicitud de rectificación | Profesor | Dictamen favorable y sin rectificación pendiente para esa revisión | Solicitud de rectificación pendiente |
+| CU-11 | Resolver Solicitud de rectificación | Personal de control escolar | Solicitud pendiente y usuario autorizado | Alumno y Profesor pueden conocer el dictamen |
 
-### Nivel 2
+## Contexto y componentes
 
-Código fuente: [e6_m8_calificaciones_contexto_nivel2.uml](../architecture/diagrams/e6_m8_calificaciones_contexto_nivel2.uml)
 
-![Contexto nivel 2 de Registro de Calificaciones](../architecture/diagrams/e6_m8_calificaciones_contexto_nivel2.png)
+Actores y módulos que intercambian información.
 
-## Diagrama de componentes
+![Nivel 1 · Registro de calificaciones](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-contexto.png)
 
-Un **diagrama de componentes** muestra las piezas de software que participan en un caso de uso (pantalla, servicio, validaciones, base de datos) y con qué otros módulos se conectan. Hay uno por caso de uso. En gris aparecen los módulos de otros equipos.
+[Fuente editable · Nivel 1 · Registro de calificaciones](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-contexto.wsd)
 
-### CU-01 · Capturar calificaciones
+Distribución de responsabilidades dentro del módulo.
 
-Participan la pantalla de captura, el servicio de captura, el componente «Validación de fechas de captura», el Módulo Inscripciones (interfaz «Alumnos del grupo») y la base de datos.
+![Nivel 2 · Registro de calificaciones](../architecture/diagrams/nivel-2-especiales/n2-m6-calificaciones-componentes.png)
 
-Código fuente: [uc01_capturar_calificaciones_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc01_capturar_calificaciones_componentes.puml)
+[Fuente editable · Nivel 2 · Registro de calificaciones](../architecture/diagrams/nivel-2-especiales/n2-m6-calificaciones-componentes.wsd)
 
-![Diagrama de componentes de CU-01](../../modulos/resources/imgs/m8_calificaciones/uc01_capturar_calificaciones_componentes.png)
+## Secuencia, actividades y componentes por caso
 
-### CU-02 · Registrar asistencia
-
-Participan la pantalla de asistencia, el servicio de asistencia, el componente «Validación de fecha del periodo», el Módulo Inscripciones (interfaz «Alumnos del grupo») y la base de datos.
-
-Código fuente: [uc02_registrar_asistencia_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc02_registrar_asistencia_componentes.puml)
-
-![Diagrama de componentes de CU-02](../../modulos/resources/imgs/m8_calificaciones/uc02_registrar_asistencia_componentes.png)
-
-### CU-03 · Cerrar acta
-
-Participan la pantalla de actas, el servicio de actas, el componente «Generador de actas» y la base de datos.
-
-Código fuente: [uc03_cerrar_acta_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc03_cerrar_acta_componentes.puml)
-
-![Diagrama de componentes de CU-03](../../modulos/resources/imgs/m8_calificaciones/uc03_cerrar_acta_componentes.png)
-
-### CU-04 · Oficializar acta
-
-Participan la pantalla de actas, el servicio de actas, el Módulo Asignaturas (interfaz «Materias acreditadas») y la base de datos.
-
-Código fuente: [uc04_oficializar_acta_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc04_oficializar_acta_componentes.puml)
-
-![Diagrama de componentes de CU-04](../../modulos/resources/imgs/m8_calificaciones/uc04_oficializar_acta_componentes.png)
-
-### CU-05 · Consultar calificaciones
-
-Participan la pantalla de calificaciones, el servicio de consulta, el Módulo Alumnos (interfaz «Calificaciones del alumno») y la base de datos.
-
-Código fuente: [uc05_consultar_calificaciones_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc05_consultar_calificaciones_componentes.puml)
-
-![Diagrama de componentes de CU-05](../../modulos/resources/imgs/m8_calificaciones/uc05_consultar_calificaciones_componentes.png)
-
-### CU-06 · Solicitar revisión
-
-Participan la pantalla de revisión, el servicio de revisión y la base de datos.
-
-Código fuente: [uc06_solicitar_revision_componentes.puml](../../modulos/resources/uml/m8_calificaciones/uc06_solicitar_revision_componentes.puml)
-
-![Diagrama de componentes de CU-06](../../modulos/resources/imgs/m8_calificaciones/uc06_solicitar_revision_componentes.png)
-
-## Diagrama de secuencia
-
-Un **diagrama de secuencia** muestra, en orden y numerados, los mensajes que se mandan el actor y las partes del sistema durante un caso de uso. El bloque `alt` separa lo que pasa cuando la validación falla de lo que pasa cuando todo sale bien. Hay uno por caso de uso.
+La secuencia muestra quién envía cada mensaje. La actividad identifica la decisión que permite o bloquea la operación. Los componentes indican quién recibe la petición, qué consulta y dónde se conserva el resultado.
 
 ### CU-01 · Capturar calificaciones
 
-Lo inicia: **Profesor**. Validación: ¿Está dentro de las fechas de captura? Si no se cumple, el sistema responde «La captura está cerrada para esta evaluación» y no guarda nada.
+Para evaluación final, la captura también comprueba asistencia mínima y oportunidades con la versión de requisitos del acta. Si falla, conserva el resultado previo.
 
-Código fuente: [uc01_capturar_calificaciones_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc01_capturar_calificaciones_secuencia.puml)
+**Inicio.** Selecciona grupo y evaluación e indica calificación o NP. **Condición.** Inscrito, acta en captura, ventana abierta y valor válido. **Resultado.** Captura confirmada. Si la condición falla, el sistema debe rechazar la captura e indicar la condición incumplida.
 
-![Diagrama de secuencia de CU-01](../../modulos/resources/imgs/m8_calificaciones/uc01_capturar_calificaciones_secuencia.png)
+![Secuencia · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu01.png)
 
-### CU-02 · Registrar asistencia
+[Fuente editable · Secuencia · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu01.wsd)
 
-Lo inicia: **Profesor**. Validación: ¿La fecha está dentro del periodo? Si no se cumple, el sistema responde «La fecha no pertenece al periodo actual» y no guarda nada.
+![Actividades · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu01.png)
 
-Código fuente: [uc02_registrar_asistencia_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc02_registrar_asistencia_secuencia.puml)
+[Fuente editable · Actividades · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu01.wsd)
 
-![Diagrama de secuencia de CU-02](../../modulos/resources/imgs/m8_calificaciones/uc02_registrar_asistencia_secuencia.png)
+![Componentes · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu01.png)
 
-### CU-03 · Cerrar acta
-
-Lo inicia: **Profesor**. Validación: ¿Todos los alumnos tienen calificación? Si no se cumple, el sistema responde «Hay alumnos sin calificación» y no guarda nada.
-
-Código fuente: [uc03_cerrar_acta_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc03_cerrar_acta_secuencia.puml)
-
-![Diagrama de secuencia de CU-03](../../modulos/resources/imgs/m8_calificaciones/uc03_cerrar_acta_secuencia.png)
-
-### CU-04 · Oficializar acta
-
-Lo inicia: **Personal de Control Escolar**. Validación: ¿El acta está cerrada? Si no se cumple, el sistema responde «Solo se pueden oficializar actas cerradas» y no guarda nada.
-
-Código fuente: [uc04_oficializar_acta_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc04_oficializar_acta_secuencia.puml)
-
-![Diagrama de secuencia de CU-04](../../modulos/resources/imgs/m8_calificaciones/uc04_oficializar_acta_secuencia.png)
-
-### CU-05 · Consultar calificaciones
-
-Lo inicia: **Alumno**. Validación: ¿Hay calificaciones en ese periodo? Si no se cumple, el sistema responde «Aún no hay calificaciones en ese periodo» y no guarda nada.
-
-Código fuente: [uc05_consultar_calificaciones_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc05_consultar_calificaciones_secuencia.puml)
-
-![Diagrama de secuencia de CU-05](../../modulos/resources/imgs/m8_calificaciones/uc05_consultar_calificaciones_secuencia.png)
-
-### CU-06 · Solicitar revisión
-
-Lo inicia: **Alumno**. Validación: ¿La calificación ya es oficial? Si no se cumple, el sistema responde «Solo se puede pedir revisión de calificaciones oficiales» y no guarda nada.
-
-Código fuente: [uc06_solicitar_revision_secuencia.puml](../../modulos/resources/uml/m8_calificaciones/uc06_solicitar_revision_secuencia.puml)
-
-![Diagrama de secuencia de CU-06](../../modulos/resources/imgs/m8_calificaciones/uc06_solicitar_revision_secuencia.png)
-
-## Diagrama de actividades
-
-Un **diagrama de actividades** muestra el flujo de trabajo de un caso de uso, paso a paso, dividido en carriles: lo que hace el actor y lo que hace el sistema. El rombo es la decisión que puede cambiar el camino. Hay uno por caso de uso.
-
-### CU-01 · Capturar calificaciones
-
-Carriles: **Profesor** y el sistema. Decisión: ¿Está dentro de las fechas de captura? Si la respuesta es «no», el flujo termina con el aviso «La captura está cerrada para esta evaluación».
-
-Código fuente: [uc01_capturar_calificaciones_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc01_capturar_calificaciones_actividades.puml)
-
-![Diagrama de actividades de CU-01](../../modulos/resources/imgs/m8_calificaciones/uc01_capturar_calificaciones_actividades.png)
+[Fuente editable · Componentes · CU-01](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu01.wsd)
 
 ### CU-02 · Registrar asistencia
 
-Carriles: **Profesor** y el sistema. Decisión: ¿La fecha está dentro del periodo? Si la respuesta es «no», el flujo termina con el aviso «La fecha no pertenece al periodo actual».
+**Inicio.** Selecciona grupo, fecha y alumnos presentes. **Condición.** Grupo asignado y fecha dentro del Periodo escolar. **Resultado.** Asistencia actualizada. Si la condición falla, el sistema debe informar fecha o grupo no válido.
 
-Código fuente: [uc02_registrar_asistencia_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc02_registrar_asistencia_actividades.puml)
+![Secuencia · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu02.png)
 
-![Diagrama de actividades de CU-02](../../modulos/resources/imgs/m8_calificaciones/uc02_registrar_asistencia_actividades.png)
+[Fuente editable · Secuencia · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu02.wsd)
+
+![Actividades · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu02.png)
+
+[Fuente editable · Actividades · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu02.wsd)
+
+![Componentes · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu02.png)
+
+[Fuente editable · Componentes · CU-02](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu02.wsd)
 
 ### CU-03 · Cerrar acta
 
-Carriles: **Profesor** y el sistema. Decisión: ¿Todos los alumnos tienen calificación? Si la respuesta es «no», el flujo termina con el aviso «Hay alumnos sin calificación».
+**Inicio.** Solicita el cierre del acta de su grupo. **Condición.** Acta en captura y todos tienen calificación o NP. **Resultado.** Acta cerrada, disponible para oficializar. Si la condición falla, el sistema debe indicar resultados faltantes o estado incompatible.
 
-Código fuente: [uc03_cerrar_acta_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc03_cerrar_acta_actividades.puml)
+![Secuencia · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu03.png)
 
-![Diagrama de actividades de CU-03](../../modulos/resources/imgs/m8_calificaciones/uc03_cerrar_acta_actividades.png)
+[Fuente editable · Secuencia · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu03.wsd)
+
+![Actividades · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu03.png)
+
+[Fuente editable · Actividades · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu03.wsd)
+
+![Componentes · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu03.png)
+
+[Fuente editable · Componentes · CU-03](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu03.wsd)
 
 ### CU-04 · Oficializar acta
 
-Carriles: **Personal de Control Escolar** y el sistema. Decisión: ¿El acta está cerrada? Si la respuesta es «no», el flujo termina con el aviso «Solo se pueden oficializar actas cerradas».
+**Inicio.** Selecciona el acta cerrada. **Condición.** Acta cerrada y usuario autorizado. **Resultado.** Resultados oficiales disponibles. Si la condición falla, el sistema debe informar que el acta no se puede oficializar.
 
-Código fuente: [uc04_oficializar_acta_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc04_oficializar_acta_actividades.puml)
+![Secuencia · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu04.png)
 
-![Diagrama de actividades de CU-04](../../modulos/resources/imgs/m8_calificaciones/uc04_oficializar_acta_actividades.png)
+[Fuente editable · Secuencia · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu04.wsd)
+
+![Actividades · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu04.png)
+
+[Fuente editable · Actividades · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu04.wsd)
+
+![Componentes · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu04.png)
+
+[Fuente editable · Componentes · CU-04](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu04.wsd)
 
 ### CU-05 · Consultar calificaciones
 
-Carriles: **Alumno** y el sistema. Decisión: ¿Hay calificaciones en ese periodo? Si la respuesta es «no», el flujo termina con el aviso «Aún no hay calificaciones en ese periodo».
+**Inicio.** Selecciona un Periodo escolar. **Condición.** Hay resultados oficiales para el alumno y periodo. **Resultado.** Consulta de resultados propios. Si la condición falla, el sistema debe mostrar consulta vacía.
 
-Código fuente: [uc05_consultar_calificaciones_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc05_consultar_calificaciones_actividades.puml)
+![Secuencia · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu05.png)
 
-![Diagrama de actividades de CU-05](../../modulos/resources/imgs/m8_calificaciones/uc05_consultar_calificaciones_actividades.png)
+[Fuente editable · Secuencia · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu05.wsd)
 
-### CU-06 · Solicitar revisión
+![Actividades · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu05.png)
 
-Carriles: **Alumno** y el sistema. Decisión: ¿La calificación ya es oficial? Si la respuesta es «no», el flujo termina con el aviso «Solo se puede pedir revisión de calificaciones oficiales».
+[Fuente editable · Actividades · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu05.wsd)
 
-Código fuente: [uc06_solicitar_revision_actividades.puml](../../modulos/resources/uml/m8_calificaciones/uc06_solicitar_revision_actividades.puml)
+![Componentes · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu05.png)
 
-![Diagrama de actividades de CU-06](../../modulos/resources/imgs/m8_calificaciones/uc06_solicitar_revision_actividades.png)
+[Fuente editable · Componentes · CU-05](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu05.wsd)
 
-## Diagramas de estados
+### CU-06 · Presentar Solicitud de revisión
 
-Un **diagrama de estados** muestra por qué situaciones pasa un objeto durante su vida y qué evento lo hace cambiar de una a otra. Entre corchetes va la condición que se debe cumplir.
+**Inicio.** Selecciona una calificación oficial propia y explica el motivo. **Condición.** Calificación propia y oficializada. **Resultado.** Folio de revisión disponible. Si la condición falla, el sistema debe explicar por qué no procede la revisión.
 
-### Acta de calificaciones
+![Secuencia · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu06.png)
 
-El acta reúne las calificaciones de un grupo. Mientras está *en captura* el profesor puede editarla; al cerrarla ya no se modifica, y Control Escolar la vuelve oficial.
+[Fuente editable · Secuencia · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu06.wsd)
 
-Código fuente: [estados_acta.puml](../../modulos/resources/uml/m8_calificaciones/estados_acta.puml)
+![Actividades · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu06.png)
 
-![Estados del acta](../../modulos/resources/imgs/m8_calificaciones/estados_acta.png)
+[Fuente editable · Actividades · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu06.wsd)
+
+![Componentes · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu06.png)
+
+[Fuente editable · Componentes · CU-06](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu06.wsd)
+
+### CU-07 · Validar Ventana de captura
+
+**Inicio.** CU-01 solicita validar las fechas del grupo. **Condición.** Fecha de captura dentro del intervalo autorizado. **Resultado.** CU-01 puede continuar. Si la condición falla, el sistema debe devolver captura bloqueada a CU-01.
+
+![Secuencia · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu07.png)
+
+[Fuente editable · Secuencia · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu07.wsd)
+
+![Actividades · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu07.png)
+
+[Fuente editable · Actividades · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu07.wsd)
+
+![Componentes · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu07.png)
+
+[Fuente editable · Componentes · CU-07](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu07.wsd)
+
+### CU-08 · Generar acta
+
+**Inicio.** CU-03 solicita generar el acta para cierre. **Condición.** Lista inscrita completa con resultado o NP. **Resultado.** Detalle listo para cerrar en CU-03. Si la condición falla, el sistema debe devolver detalle de alumnos pendientes.
+
+![Secuencia · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu08.png)
+
+[Fuente editable · Secuencia · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu08.wsd)
+
+![Actividades · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu08.png)
+
+[Fuente editable · Actividades · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu08.wsd)
+
+![Componentes · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu08.png)
+
+[Fuente editable · Componentes · CU-08](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu08.wsd)
+
+### CU-09 · Atender Solicitud de revisión
+
+**Inicio.** Abre la solicitud de un alumno de su grupo. **Condición.** Revisión pendiente del grupo asignado. **Resultado.** Respuesta al Alumno y decisión registrada. Si la condición falla, el sistema debe denegar atención e indicar motivo.
+
+![Secuencia · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu09.png)
+
+[Fuente editable · Secuencia · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu09.wsd)
+
+![Actividades · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu09.png)
+
+[Fuente editable · Actividades · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu09.wsd)
+
+![Componentes · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu09.png)
+
+[Fuente editable · Componentes · CU-09](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu09.wsd)
+
+### CU-10 · Presentar Solicitud de rectificación
+
+**Inicio.** Envía la corrección justificada y referencia la revisión. **Condición.** Dictamen favorable y sin rectificación pendiente para esa revisión. **Resultado.** Solicitud de rectificación pendiente. Si la condición falla, el sistema debe devolver motivo y conservar resultado.
+
+![Secuencia · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu10.png)
+
+[Fuente editable · Secuencia · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu10.wsd)
+
+![Actividades · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu10.png)
+
+[Fuente editable · Actividades · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu10.wsd)
+
+![Componentes · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu10.png)
+
+[Fuente editable · Componentes · CU-10](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu10.wsd)
+
+### CU-11 · Resolver Solicitud de rectificación
+
+**Inicio.** Examina la solicitud, la evidencia y el resultado vigente. **Condición.** Solicitud pendiente y usuario autorizado. **Resultado.** Alumno y Profesor pueden conocer el dictamen. Si la condición falla, el sistema debe informar operación no disponible.
+
+![Secuencia · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu11.png)
+
+[Fuente editable · Secuencia · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu11.wsd)
+
+![Actividades · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu11.png)
+
+[Fuente editable · Actividades · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dac-cu11.wsd)
+
+![Componentes · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu11.png)
+
+[Fuente editable · Componentes · CU-11](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dco-cu11.wsd)
+
+## Estados
+
+### Acta
+
+El Profesor captura y cierra el acta. El Personal de control escolar la oficializa. Una rectificación posterior añade un asiento al historial y conserva el acta oficial.
+
+![Acta](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-acta.png)
+
+[Fuente editable · Acta](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-acta.wsd)
 
 ### Solicitud de revisión
 
-Es la petición del alumno para que se revise una calificación oficial (CU-06). Queda *pendiente* hasta que el profesor de la materia la abre y la responde.
+El Alumno inicia la revisión de una calificación oficial. El Profesor puede confirmar el resultado o justificar una rectificación. El dictamen de revisión por sí solo conserva el valor oficial.
 
-Código fuente: [estados_solicitud_revision.puml](../../modulos/resources/uml/m8_calificaciones/estados_solicitud_revision.puml)
+![Solicitud de revisión](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-revision.png)
 
-![Estados de la solicitud de revisión](../../modulos/resources/imgs/m8_calificaciones/estados_solicitud_revision.png)
+[Fuente editable · Solicitud de revisión](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-revision.wsd)
 
-## Diagrama de clases
+### Solicitud de rectificación
 
-Las clases de este módulo se incluyen en el [diagrama de clases del sistema](../../README.md#clases-del-sistema).
+Una solicitud del Profesor queda pendiente hasta la resolución del Personal de control escolar. Solo la autorización genera un asiento con el nuevo valor.
 
-## Dato, metadatos y reglas
+![Solicitud de rectificación](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-rectificacion.png)
 
-El **dato** es la información principal que maneja el módulo; los **metadatos** describen cada campo de ese dato (tipo, formato, si es obligatorio) y las **reglas** son las condiciones que siempre se deben cumplir.
+[Fuente editable · Solicitud de rectificación](../architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-des-rectificacion.wsd)
 
-### Dato
-**Calificación:** resultado que obtiene un alumno en una evaluación de un grupo. Puede ser un número o NP (no presentó). Las calificaciones de un grupo se juntan en un **acta**.
+## Datos, metadatos y reglas
 
-### Metadatos
+**Calificación.** Resultado que obtiene un alumno en una evaluación de su grupo, expresado como valor numérico o NP.
 
 | Campo | Descripción | Tipo | Formato o regla | Obligatorio |
 |---|---|---|---|---|
 | id_calificacion | Identificador interno | Entero | Autonumérico | Sí |
 | id_acta | Acta a la que pertenece | Entero | — | Sí |
 | id_alumno | Alumno calificado | Entero | — | Sí |
-| evaluacion | Parcial, ordinario, extraordinario o título | Texto | Clave del Catálogo (ej. EX-ORD) | Sí |
+| evaluacion (derivado del acta) | Parcial, ordinario, extraordinario o título | Texto | Clave del Catálogo (ej. EX-ORD) | Sí |
 | valor | Calificación | Decimal | De 0 a 10, hasta dos decimales | Si no es NP |
 | es_np | No se presentó | Sí / No | — | Sí |
-| porcentaje_asistencia | Asistencia del alumno | Decimal | De 0 a 100 | Sí |
-| estado | Situación | Texto | En captura, Cerrada u Oficializada (igual que su acta) | Sí |
+| porcentaje_asistencia (calculado) | Asistencia del alumno | Decimal | De 0 a 100 | Sí |
+| estado (derivado del acta) | Situación | Texto | En captura, Cerrada u Oficializada (igual que su acta) | Sí |
 | fecha_captura | Cuándo se capturó | Fecha | AAAA-MM-DD | Sí |
 | observaciones | Comentario del profesor | Texto | Hasta 250 caracteres | No |
 
-### Reglas
-1. Solo se califica a alumnos inscritos en el grupo.
-2. Solo se captura dentro de las fechas que marca el módulo Periodos.
-3. La calificación va de 0 a 10. Si es NP, no lleva valor y cuenta como no aprobada.
-4. Para el examen final, el alumno debe tener la asistencia mínima y las oportunidades que pide el Catálogo.
-5. Un acta cerrada ya no se edita y un acta oficializada no se borra.
 
-### Modelo entidad-relación
+El acta identifica grupo, Profesor responsable, Periodo escolar y evaluación. El tipo de examen pertenece al acta y cada calificación identifica al Alumno inscrito. La asistencia se registra por grupo, Alumno y fecha. NP significa «No presentó», deja vacío el valor numérico y cuenta como no acreditada.
 
-Las tablas de este módulo se describen en el modelo de datos compartido con Catálogo de exámenes.
+Solo se captura en la Ventana de captura y con el acta en captura. Para la evaluación final se consultan los requisitos del Catálogo de exámenes. Al cerrar, cada inscrito tiene un resultado. El registro original del acta oficializada se conserva. El resultado vigente incorpora la última rectificación autorizada. Cada rectificación identifica la revisión, valor anterior y propuesto (incluido NP), motivo, Profesor solicitante, responsable de resolución, fecha y decisión. Un rechazo conserva el resultado vigente.
 
-[Imagen del modelo de datos](../architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.png) · [Fuente PlantUML](../architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd)
+## Requerimientos no funcionales y comprobación
 
-## Glosario y Abreviaturas
-- **NP:** No presentó.
-- **Acta de calificaciones:** Documento con las calificaciones de un grupo.
-- **Oficializar:** Validación de Control Escolar que vuelve definitiva un acta.
-- **Revisión:** Solicitud del alumno para que se revise una calificación.
-- **Ordinario / extraordinario / título de suficiencia:** Tipos de examen definidos en el Catálogo.
+| ID | Propiedad | Comprobación |
+|---|---|---|
+| RNF-01 | Acceso por sesión, rol y grupo | Verificar que la captura y la oficialización requieran sesión y permisos. Una cuenta de Alumno solo puede consultar sus propios resultados. |
+| RNF-02 | Integridad de la lista de inscritos | Verificar que solo se capture para inscritos. Un cierre incompleto deja el acta en captura y señala los registros pendientes. |
+| RNF-03 | Legibilidad de la consulta de calificaciones | Verificar que el Alumno pueda distinguir materia, periodo y resultado oficial. |
+| RNF-04 | Trazabilidad de las rectificaciones | A partir de una corrección se recuperan el valor previo, el nuevo, el motivo y el responsable. |
 
-## Requerimientos No funcionales
-- **RNF-01:** Solo usuarios con sesión iniciada y con el rol correcto pueden capturar u oficializar.
-- **RNF-02:** Las calificaciones deben coincidir con los alumnos inscritos.
-- **RNF-03:** La consulta de calificaciones debe ser clara y fácil de leer.
+## Glosario
+
+**NP** significa «No presentó». **Oficializar** es registrar como oficial un acta cerrada mediante la validación de Control Escolar. **Ventana de captura** es el intervalo del Periodo escolar habilitado para registrar calificaciones. La **Solicitud de revisión** inicia con el Alumno. La **Solicitud de rectificación** inicia con el Profesor cuando su dictamen justifica corregir el resultado.
+
+## Modelos compartidos
+
+[Diagrama de clases del sistema](../architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.png) · [Fuente del diagrama de clases](../architecture/diagrams/nivel-0-contexto/n0-sistema-dcl.wsd) · [Modelo de datos de M6 y M9](../architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.png) · [Fuente del modelo de datos](../architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd)
 
 ## Relación con otros módulos
-- **Periodos:** da las fechas de captura.
-- **Inscripciones:** da la lista de alumnos de cada grupo.
-- **Catálogo de Exámenes:** da los requisitos de cada tipo de examen.
-- **Asignaturas:** recibe qué materias acreditó cada alumno.
-- **Alumnos:** muestra las calificaciones que guarda este módulo.
+
+- [Periodos escolares](m10-periodos-escolares.md) proporciona las fechas de captura.
+- [Inscripciones](m2-inscripciones.md) proporciona la lista de inscritos por grupo.
+- [Catálogo de exámenes](m9-catalogo-examenes.md) proporciona los requisitos por tipo de examen.
+- [Asignaturas](m4-asignaturas.md) recibe las acreditaciones de los alumnos.
+- [Alumnos](m1-alumnos.md) muestra las calificaciones que guarda este módulo.
