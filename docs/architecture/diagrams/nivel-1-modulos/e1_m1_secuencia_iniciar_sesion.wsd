@@ -1,0 +1,90 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-01: Iniciar Sesión
+
+actor "Usuario" as U
+boundary "VistaLogin" as UI
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> UI : Ingresa Correo y Contrasena en formulario login
+activate UI
+U -> UI : Clic en botón "Iniciar sesión"
+UI -> Ctrl : autenticar(Correo, Contrasena)
+activate Ctrl
+
+Ctrl -> BD : consultarUsuario(Correo)
+activate BD
+BD --> Ctrl : datosUsuario (ContrasenaHash, estadoCuenta, intentosFallidos)
+deactivate BD
+
+alt estadoCuenta == "Habilitada" y Contrasena válida
+    Ctrl -> BD : reiniciarIntentosFallidos(Correo)
+    activate BD
+    BD --> Ctrl : confirmación
+    deactivate BD
+
+    Ctrl -> BD : crearSesion(Correo, idSesion)
+    activate BD
+    BD --> Ctrl : instanciaSesion (Activa)
+    deactivate BD
+
+    Ctrl -> BD : registrarBitacora(Correo, "Login exitoso", true)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : accesoConcedido(idSesion, rol)
+    UI --> U : Redirige a VistaPanelPrincipal según rol
+else Credenciales incorrectas o cuenta bloqueada
+    Ctrl -> BD : incrementarIntentosFallidos(Correo)
+    activate BD
+    BD --> Ctrl : intentosActualizados
+    deactivate BD
+
+    opt intentosActualizados >= 3
+        Ctrl -> BD : actualizarEstadoCuenta(Correo, "Bloqueada")
+        activate BD
+        BD --> Ctrl : cuentaBloqueada
+        deactivate BD
+    end
+
+    Ctrl -> BD : registrarBitacora(Correo, "Login fallido", false)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : errorAutenticacion("Credenciales inválidas o cuenta bloqueada")
+    UI --> U : Muestra alerta de error en VistaLogin
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam component {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Componentes - UC-01: Iniciar Sesión
+
+package "Capa de Presentación (Frontend)" {
+    [VistaLogin] as VLogin
+    [VistaPanelPrincipal] as VPanel
+}
+
+package "Capa de Lógica de Negocio (Backend)" {
+    [ControladorAutenticacion] as CtrlAuth
+    [ServicioCifrado] as HashSvc
+    [GestorSesiones] as SesionSvc
+    [GestorBitacora] as LogSvc
+}
+
+package "Capa de Persistencia" {
+    database "BD_Escolar" as BD {
+        [Tabla Usuarios]
+        [Tabla Sesiones]
+        [Tabla BitacoraAcceso]
+    }
+}
+
+VLogin ..> CtrlAuth : envía credenciales (Correo, Contrasena)
+CtrlAuth ..> HashSvc : valida hash
+CtrlAuth ..> SesionSvc : genera token activo
+CtrlAuth ..> LogSvc : registra intento
+CtrlAuth ..> VPanel : redirige según rol
+
+CtrlAuth --> [Tabla Usuarios] : consulta / actualiza intentos
+SesionSvc --> [Tabla Sesiones] : inserta sesión
+LogSvc --> [Tabla BitacoraAcceso] : inserta evento
+@enduml

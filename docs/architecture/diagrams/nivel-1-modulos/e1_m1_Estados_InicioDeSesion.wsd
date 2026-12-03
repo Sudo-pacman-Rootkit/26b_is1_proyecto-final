@@ -1,0 +1,28 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam state {
+    BackgroundColor #E0F2FE
+    BorderColor #0369A1
+    FontColor #0C4A6E
+}
+
+title Diagrama de Estados - Sesión de Usuario
+
+[*] --> SinSesion : Usuario accede al portal
+SinSesion --> Autenticando : Enviar credenciales (Iniciar sesión)
+
+Autenticando --> SinSesion : Credenciales incorrectas
+Autenticando --> Activa : Credenciales correctas
+
+Activa --> Cerrada : Cerrar sesión
+Activa --> Expirada : Tiempo de inactividad agotado (15 min)
+
+Cerrada --> [*] : Destruir instancia de sesión
+Expirada --> [*] : Destruir instancia de sesión
+@enduml

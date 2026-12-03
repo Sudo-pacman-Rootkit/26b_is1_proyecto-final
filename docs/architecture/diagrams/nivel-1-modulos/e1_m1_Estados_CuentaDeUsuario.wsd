@@ -1,0 +1,34 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam state {
+    BackgroundColor #E0F2FE
+    BorderColor #0369A1
+    FontColor #0C4A6E
+}
+
+title Diagrama de Estados - Cuenta de Usuario
+
+[*] --> Habilitada : Cuenta dada de alta por Administrador Escolar
+
+state Habilitada {
+  [*] --> SinSesionActiva
+  SinSesionActiva --> ConSesionActiva : Iniciar sesión exitosa
+  ConSesionActiva --> SinSesionActiva : Cerrar sesión / Expirar
+}
+
+Habilitada --> Bloqueada : Superar 3 intentos fallidos
+Bloqueada --> Habilitada : Desbloquear cuenta
+
+Habilitada --> EnRecuperacion : Solicitar recuperación
+EnRecuperacion --> Habilitada : Cambiar contraseña
+
+Habilitada --> Deshabilitada : Desactivar cuenta (Baja)
+Deshabilitada --> Habilitada : Reactivar cuenta
+Deshabilitada --> [*]
+@enduml

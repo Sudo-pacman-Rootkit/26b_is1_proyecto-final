@@ -1,0 +1,74 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-03: Cambiar Contraseña
+
+actor "Usuario" as U
+boundary "VistaPerfilUsuario" as UI
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> UI : Ingresa contraseña actual y nueva en formulario
+activate UI
+U -> UI : Clic en botón "Actualizar contraseña"
+UI -> Ctrl : actualizarContrasena(Correo, contrasenaActual, nuevaContrasena)
+activate Ctrl
+
+Ctrl -> BD : consultarHashActual(Correo)
+activate BD
+BD --> Ctrl : contrasenaHash
+deactivate BD
+
+alt contrasenaActual coincide con contrasenaHash
+    Ctrl -> Ctrl : generarNuevoHash(nuevaContrasena)
+    Ctrl -> BD : actualizarContrasena(Correo, nuevoHash)
+    activate BD
+    BD --> Ctrl : actualizacionExitosa
+    deactivate BD
+
+    Ctrl -> BD : registrarBitacora(Correo, "Cambio de contraseña", true)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : cambioExitoso()
+    UI --> U : Muestra confirmación en VistaPerfilUsuario
+else contrasenaActual incorrecta
+    Ctrl -> BD : registrarBitacora(Correo, "Cambio de contraseña fallido", false)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : errorValidacion("La contraseña actual es incorrecta")
+    UI --> U : Muestra alerta de error en VistaPerfilUsuario
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

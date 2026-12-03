@@ -1,0 +1,58 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam activity {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+title Actividad - UC-01: Iniciar Sesión
+
+|Usuario|
+start
+:Acceder a VistaLogin;
+:Ingresar Correo y Contrasena;
+:Presionar botón "Iniciar sesión";
+
+|Sistema|
+:Consultar cuenta por Correo en BD_Escolar;
+if (¿Cuenta existe y está Habilitada?) then (Sí)
+    :Validar hash de Contrasena (<<include>>);
+    if (¿Contrasena correcta?) then (Sí)
+        :Reiniciar contador de intentos fallidos;
+        :Generar instancia de Sesion (Activa);
+        :Registrar evento exitoso en BitacoraAcceso;
+        |Usuario|
+        :Acceder a VistaPanelPrincipal según rol;
+        stop
+    else (No)
+        |Sistema|
+        :Incrementar intentos fallidos;
+        :Registrar intento fallido en BitacoraAcceso;
+        if (¿Intentos fallidos >= 3?) then (Sí)
+            :Cambiar estado de cuenta a "Bloqueada";
+            |Usuario|
+            :Visualizar aviso de cuenta bloqueada en VistaLogin;
+            stop
+        else (No)
+            |Usuario|
+            :Visualizar alerta de credenciales incorrectas;
+            stop
+        endif
+    endif
+else (No)
+    |Sistema|
+    :Registrar intento rechazado en BitacoraAcceso;
+    |Usuario|
+    :Visualizar mensaje de acceso denegado;
+    stop
+endif
+@enduml
