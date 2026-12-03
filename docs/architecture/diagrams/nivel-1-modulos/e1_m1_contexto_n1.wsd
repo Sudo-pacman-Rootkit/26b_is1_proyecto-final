@@ -1,0 +1,75 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam nodesep 55
+skinparam ranksep 65
+
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam rectangle {
+    BackgroundColor #E0F2FE
+    BorderColor #0284C7
+    FontColor #0C4A6E
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Contexto Nivel 1 - Módulo Inicio de Sesión
+
+' --- NIVEL SUPERIOR: ENTIDADES EXTERNAS ---
+actor "Usuario" as U
+rectangle "Servidor Correo SMTP" as SMTP
+rectangle "Módulos del Sistema Escolar" as Modulos
+
+' --- NIVEL CENTRAL: PROCESOS DEL MÓDULO ---
+package "Módulo Inicio de Sesión" {
+    rectangle "1.0 Autenticación y\nControl de Bloqueo" as P1
+    rectangle "2.0 Gestión y Expiración\nde Sesiones (15 min)" as P2
+    rectangle "3.0 Cambio y Recuperación\nde Contraseña" as P3
+    rectangle "4.0 Registro de Bitácora\ny Auditoría" as P4
+}
+
+' --- NIVEL INFERIOR: ALMACENES DE DATOS ---
+database "D1: Usuarios" as D1
+database "D2: Sesiones" as D2
+database "D3: TokensRecuperacion" as D3
+database "D4: BitacoraAcceso" as D4
+
+' --- CONEXIONES SUPERIORES (SIN CRUCES) ---
+U <--> P1 : Credenciales (Correo, Contrasena) /\nAcceso o aviso de bloqueo
+U <--> P2 : Solicitud de cierre /\nConfirmación de cierre
+U <--> P3 : Cambio o recuperación /\nConfirmación de actualización
+
+Modulos <--> P2 : Valida token vigente\ny rol de Usuario
+P3 --> SMTP : Envía código\nde recuperación
+
+' --- CONEXIONES INTERNAS ---
+P1 -> P2 : Crea sesión activa
+P1 --> P4 : Evento de acceso
+P2 --> P4 : Evento de cierre/expiración
+P3 --> P4 : Evento de credencial
+
+' --- CONEXIONES INFERIORES A BASES DE DATOS ---
+P1 <--> D1 : Verifica estado,\nhash e intentos
+P3 <--> D1 : Actualiza hash\nde contraseña
+P2 <--> D2 : Crea, valida o\ncierra sesión
+P3 <--> D3 : Genera y valida\ntoken temporal
+P4 --> D4 : Guarda registro\n(IP, fechaHora, éxito)
+@enduml
