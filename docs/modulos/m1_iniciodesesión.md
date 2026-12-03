@@ -218,6 +218,137 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 
 ---
 
+## 11. Diccionario de Datos
+
+A partir del análisis de los casos de uso (UC-01–UC-04), los requerimientos funcionales y no funcionales, y los diagramas de estados, se documentan las estructuras de datos utilizadas por el Módulo de Inicio de Sesión.
+
+### 1. Entidad: Usuarios
+
+**Descripción:** Información necesaria para identificar y autenticar a los usuarios del Sistema de Gestión Escolar.
+
+| Nombre del campo | Tipo de dato | Longitud / Precisión | Restricciones | Valor por defecto | Descripción y Regla de negocio |
+|---|---|---|---|---|---|
+| idUsuario | Identificador | — | Identificación del usuario | — | Identificador compartido con el Módulo de Alumnos. |
+| Correo | Cadena | — | Correo institucional registrado | — | Credencial utilizada para iniciar sesión y recuperar la contraseña (RF-01, RF-06). |
+| Contrasena | Hash | — | No almacenar en texto plano | — | Credencial utilizada para validar la identidad del usuario (RNF-01). |
+| rol | Categoría | — | Perfil asignado al usuario | — | Determina el panel correspondiente al usuario (UC-01). |
+| Estado de cuenta | Estado | — | Habilitada, Bloqueada, EnRecuperacion, Deshabilitada | Habilitada al ingresar al módulo | Determina la situación de acceso de la cuenta (RF-02, UC-04). |
+| intentosFallidos | Entero | — | Bloqueo al tercer intento fallido consecutivo | — | Contador que se reinicia después de una autenticación exitosa (RF-02, UC-01). |
+
+### 2. Entidad: Sesiones
+
+**Descripción:** Información utilizada para controlar las sesiones generadas después de una autenticación exitosa (RF-03, RF-04).
+
+| Nombre del campo | Tipo de dato | Longitud / Precisión | Restricciones | Valor por defecto | Descripción y Regla de negocio |
+|---|---|---|---|---|---|
+| idSesion | Identificador | — | Único | — | Identifica la sesión y se invalida al cerrarla (UC-02). |
+| Estado de sesión | Estado | — | Activa, Cerrada, Expirada | Activa al crearse | Estado de una sesión generada (RF-03, RF-04). |
+| Tiempo de inactividad | Tiempo | Minutos | Límite de 15 minutos | — | Determina la expiración automática (RF-03). |
+| Token de sesión | Token | — | Se invalida al cerrar sesión | — | Mantiene el acceso durante la sesión (RF-04). |
+
+### 3. Entidad: TokensRecuperacion
+
+**Descripción:** Información utilizada para recuperar la contraseña mediante correo institucional (RF-06).
+
+| Nombre del campo | Tipo de dato | Longitud / Precisión | Restricciones | Valor por defecto | Descripción y Regla de negocio |
+|---|---|---|---|---|---|
+| Token de recuperación | Código | — | Único y temporal | — | Código enviado al correo registrado (UC-04). |
+| Vigencia del token | Tiempo | — | Vigencia limitada | — | Se valida antes de restablecer la contraseña (UC-04). |
+
+### 4. Entidad: BitacoraAcceso
+
+**Descripción:** Registro histórico e inmutable de los eventos de autenticación (RF-07, RNF-03).
+
+| Nombre del campo | Tipo de dato | Longitud / Precisión | Restricciones | Valor por defecto | Descripción y Regla de negocio |
+|---|---|---|---|---|---|
+| idRegistro | Identificador | — | Único | — | Identificador del evento de auditoría. |
+| Fecha y hora | Temporal | — | Registro exacto | — | Momento en que ocurrió el evento. |
+| Dirección IP | Dirección de red | — | IP de origen | — | Permite la trazabilidad del evento. |
+| Tipo de evento | Categoría | — | Inicio de sesión, bloqueo, cierre, cambio o recuperación de contraseña | — | Clasifica la operación registrada. |
+| exito | Booleano | — | Verdadero o falso | — | Resultado de la operación. |
+
+> **Nota:** Los tipos de datos son conceptuales. Los guiones indican información no especificada en la documentación. Las denominaciones descriptivas no representan nombres físicos de columnas confirmados.
+
+### Criterios de Calidad de Datos
+
+* **Seguridad:** Almacenamiento de contraseñas mediante hash unidireccional, nunca en texto plano (RNF-01).
+* **Privacidad:** No revelar si un correo está registrado durante la recuperación de contraseña (RNF-02).
+* **Trazabilidad:** Registrar identificador único, fecha y hora, dirección IP, tipo de evento y resultado (RNF-03).
+* **Consistencia:** Bloqueo al tercer intento fallido consecutivo y expiración de sesión tras 15 minutos de inactividad (RF-02, RF-03).
+* **Validez:** Validar credenciales, contraseña actual y vigencia del token según las condiciones de cada caso de uso.
+
+---
+
+## 12. Autorización y Permisos del Módulo
+
+Todos los perfiles heredan de la clase base `Usuario` las operaciones de autenticación y gestión de sesiones, sujetas a las precondiciones de cada caso de uso.
+
+| Operación / Caso de Uso | Alumno | Profesor | Coordinador académico | Personal de control escolar | Administrador escolar | Directivo |
+|---|---|---|---|---|---|---|
+| UC-01: Iniciar sesión (RF-01) | Permitido | Permitido | Permitido | Permitido | Permitido | Permitido |
+| UC-02: Cerrar sesión (RF-04) | Permitido | Permitido | Permitido | Permitido | Permitido | Permitido |
+| UC-03: Cambiar contraseña (RF-05) | Permitido | Permitido | Permitido | Permitido | Permitido | Permitido |
+| UC-04: Recuperar contraseña (RF-06) | Permitido | Permitido | Permitido | Permitido | Permitido | Permitido |
+
+### Permisos según la autenticación
+
+| Operación / Caso de Uso | Usuario con sesión activa | Usuario sin sesión activa |
+|---|---|---|
+| UC-01: Iniciar sesión | Denegado según precondición | Permitido con cuenta habilitada y credenciales válidas. |
+| UC-02: Cerrar sesión | Permitido | Denegado |
+| UC-03: Cambiar contraseña | Permitido previa validación de la contraseña actual. | Denegado |
+| UC-04: Recuperar contraseña | No especificado | Permitido con cuenta habilitada y acceso al correo institucional registrado. |
+
+### Restricciones de acceso
+
+* Una cuenta bloqueada o deshabilitada no puede iniciar sesión.
+* Una sesión cerrada o expirada no permite acceder al sistema.
+* El cambio de contraseña requiere validar la contraseña actual.
+* La recuperación de contraseña requiere validar el token enviado al correo institucional.
+* El alta de cuentas, la asignación de roles y la reactivación administrativa corresponden a Gestión de Usuarios, operado por el Administrador escolar.
+
+Los permisos específicos de las operaciones académicas y administrativas corresponden a cada módulo del sistema.
+
+---
+
+## 13. Integración con Otros Módulos
+
+El Módulo de Inicio de Sesión proporciona la autenticación, identificación del usuario y gestión de sesiones necesarias para acceder a los módulos académicos y administrativos del Sistema de Gestión Escolar.
+
+### Dependencias del módulo
+
+| Módulo relacionado / Componente | Tipo de interacción | Datos intercambiados |
+|---|---|---|
+| Gestión de Usuarios | Dependencia funcional | Cuentas previamente registradas, credenciales, roles y estados de cuenta. |
+| BD_Escolar | Consulta / Actualización | Usuarios, Sesiones, TokensRecuperacion y BitacoraAcceso. |
+| ServicioCorreoSMTP | Envío | Correo institucional y token temporal de recuperación (UC-04). |
+
+### Integración con los demás módulos
+
+| Módulo relacionado | Tipo de interacción | Datos intercambiados |
+|---|---|---|
+| Alumnos (Equipo 1) | Herencia / Precondición | Usuario (idUsuario, correoInstitucional, activo), rol y sesión autenticada. |
+| Periodo escolar (Equipo 2) | Autorización por actor, pendiente de confirmar | Identidad y rol del usuario. |
+| Inscripciones (Equipo 2) | Autorización por actor, pendiente de confirmar | Identificación del Alumno y de los actores administrativos. |
+| Profesores (Equipo 3) | Identificación / Precondición | Identidad del Profesor autenticado y vínculo entre cuenta y perfil. |
+| Materias (Equipo 4) | Precondición | Sesión autenticada del usuario. |
+| Calendario de exámenes (Equipo 5) | Autenticación / Autorización | Identidad y rol activo del usuario. |
+| Asignación de aulas (Equipo 5) | Autorización por actor, pendiente de confirmar | Identidad y rol del usuario. |
+| Registro de calificaciones (Equipo 6) | Precondición / Autorización | Sesión iniciada y rol del usuario. |
+| Catálogo de exámenes (Equipo 6) | Precondición | Sesión iniciada del usuario. |
+
+### Consideraciones de integración
+
+* Inicio de Sesión depende de Gestión de Usuarios para disponer de cuentas previamente registradas. El equipo responsable está pendiente de confirmar.
+* El Módulo de Alumnos utiliza los atributos heredados de `Usuario`. Debe unificarse la nomenclatura de `Correo` y `correoInstitucional`, así como la relación de `activo` con los estados de cuenta.
+* El vínculo entre la cuenta de usuario y el perfil del Profesor deberá validarse entre los equipos 1 y 3.
+* Las dependencias de autenticación de Periodo escolar, Inscripciones y Asignación de aulas se identificaron a partir de sus actores y permisos, por lo que requieren confirmación con los equipos correspondientes.
+* Inicio de Sesión no requiere consultar los datos académicos de los demás módulos para validar las credenciales.
+
+Cada módulo es responsable de aplicar sus propias reglas de negocio y permisos específicos, mientras que Inicio de Sesión proporciona la autenticación y gestión de sesiones del usuario.
+
+---
+
 ## 11. Glosario de Términos
 
 * **Autenticación:** Proceso mediante el cual el sistema verifica que las credenciales (`Correo` y `Contrasena`) proporcionadas por un `Usuario` coinciden con un registro válido y habilitado en `BD_Escolar`.
