@@ -1,0 +1,58 @@
+@startuml n1-m5-calendario-examenes-dse-cu01
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+skinparam ParticipantBackgroundColor #DCEBFC
+skinparam ParticipantBorderColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #1F3246
+skinparam LifeLineBorderColor #7DAAD5
+skinparam SequenceGroupBackgroundColor #F4F8FD
+skinparam SequenceGroupBorderColor #DBA83F
+skinparam StateBackgroundColor #DCEBFC
+skinparam StateBorderColor #356BA0
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ComponentBackgroundColor #DCEBFC
+skinparam ComponentBorderColor #356BA0
+skinparam PackageBackgroundColor #F5F9FD
+skinparam PackageBorderColor #356BA0
+skinparam UsecaseBackgroundColor #DCEBFC
+skinparam UsecaseBorderColor #356BA0
+title UC1 - Definir periodos de exámenes - Secuencia
+autonumber
+actor "Administrador / Coordinador" as Admin
+boundary "Interfaz de administración" as UI
+control "Gestor de ventanas" as Gestor
+participant "Periodos Escolares" as Periodos
+participant "Catálogo de Exámenes" as Catalogo
+control "Validador de fechas" as Validador
+database "Repositorio Calendario" as BD
+Admin -> UI : Abrir configuración de ventanas
+UI -> Gestor : Solicitar datos iniciales
+Gestor -> Periodos : Consultar periodo vigente
+Periodos --> Gestor : Periodo y fechas permitidas
+Gestor -> Catalogo : Consultar tipos activos
+Catalogo --> Gestor : Tipos de examen
+Gestor --> UI : Mostrar opciones
+Admin -> UI : Capturar tipo y fechas
+UI -> Gestor : Guardar ventana
+Gestor -> Validador : Comprobar fechas y límites
+Validador --> Gestor : Resultado
+alt Fechas correctas
+ Gestor -> BD : Guardar ventana en Borrador
+ BD --> Gestor : Borrador creado
+ Admin -> UI : Solicitar validación de borrador
+ UI -> Gestor : Validar y confirmar ventana
+ Gestor -> BD : Registrar ventana Configurada
+ BD --> Gestor : Identificador
+ Gestor --> UI : Confirmar registro
+else Fechas incorrectas
+ Gestor --> UI : Explicar error y solicitar corrección
+end
+@enduml

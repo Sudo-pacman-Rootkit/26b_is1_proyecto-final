@@ -1,0 +1,29 @@
+@startuml n1-m5-calendario-examenes-dac-cu09
+title UC09 — Consultar lista de asistencia
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Profesor — Seleccionar uno de sus exámenes;
+:Sistema — Verificar asignación del profesor al examen;
+if (¿Profesor autorizado?) then (Sí)
+  :Inscripciones — Obtener alumnos inscritos al grupo;
+  :Catálogo de Exámenes — Obtener requisitos del tipo de examen;
+  if (¿Información de elegibilidad suficiente?) then (Sí)
+    :Sistema — Mostrar lista de inscritos y habilitados;
+  else (No)
+    :Sistema — Mostrar lista con elegibilidad por verificar;
+  endif
+else (No)
+  :Sistema — Denegar consulta de lista;
+endif
+stop
+@enduml

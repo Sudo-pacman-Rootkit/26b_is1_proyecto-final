@@ -1,0 +1,39 @@
+@startuml n1-m5-calendario-examenes-dac-cu04
+title UC04 — Modificar programación de examen
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador — Seleccionar examen y solicitar cambios;
+:Sistema — Consultar estado y datos de programación;
+if (¿Estado modificable y autorizado?) then (Sí)
+  :Administrador — Editar fecha, horario, aplicador o aula;
+  :Sistema — Ejecutar UC03, excluir el mismo examen al comparar;
+  if (¿Cambios sin conflictos?) then (Sí)
+    :Aulas y Grupos — Actualizar reserva o mantener la actual;
+    if (¿Reserva actualizada?) then (Sí)
+      :Sistema — Guardar programación;
+      if (¿Persistencia correcta?) then (Sí)
+        :Sistema — Confirmar cambios, republicar si procede;
+      else (No)
+        :Sistema — Conciliar o restaurar reserva anterior;
+      endif
+    else (No)
+      :Sistema — Informar rechazo de cambio de reserva;
+    endif
+  else (No)
+    :Sistema — Explicar conflictos y no guardar;
+  endif
+else (No)
+  :Sistema — Denegar modificación e informar motivo;
+endif
+stop
+@enduml

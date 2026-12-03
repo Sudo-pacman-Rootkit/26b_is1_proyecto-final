@@ -1,0 +1,29 @@
+@startuml n1-m5-calendario-examenes-dac-cu05
+title UC05 — Cancelar programación de examen
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador — Seleccionar examen y confirmar cancelación;
+:Sistema — Consultar registro, estado y reserva;
+if (¿Cancelable y autorizado?) then (Sí)
+  :Sistema — Registrar estado Cancelado;
+  :Aulas y Grupos — Solicitar liberar reserva;
+  if (¿Liberación confirmada?) then (Sí)
+    :Sistema — Mostrar cancelación completada;
+  else (No)
+    :Sistema — Marcar liberación pendiente de conciliación;
+  endif
+else (No)
+  :Sistema — Rechazar y explicar motivo;
+endif
+stop
+@enduml

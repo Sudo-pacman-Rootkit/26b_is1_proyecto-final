@@ -6,8 +6,8 @@ La administración registra datos básicos y consulta profesores por nombre o id
 
 | ID | Caso de uso, secuencia y actividades | Actor |
 |---|---|---|
-| UC1 | [Registrar profesor](uc1_registrar.md) | Administrador escolar |
-| UC2 | [Consultar profesores](uc2_consultar.md) | Administrador escolar |
+| CU-01 | [Registrar profesor](cu-01-registrar.md) | Administrador escolar |
+| CU-02 | [Consultar profesores](cu-02-consultar.md) | Administrador escolar |
 
 Cada caso enlaza su fuente UML y su imagen, e indica condiciones, resultados y alternativas. Las secuencias separan actor, vista, control, acceso compartido y registro como responsabilidades lógicas propuestas; no fijan una tecnología ni prueban software implementado. Muestran los resultados principales y no especifican todos los fallos de infraestructura previos a una modificación.
 
@@ -32,5 +32,5 @@ Validar obligatoriedad y formato de los datos, criterio de duplicados y consulta
 ## Fuentes
 
 - [PR #85. Correcciones de registro y consulta](https://github.com/wichis/26b_is1_proyecto-final/pull/85)
-- [Profesores en la base oficial](https://github.com/wichis/26b_is1_proyecto-final/blob/553104011ece92aeeeecfe54298173bfb88e102f/modulos/m3_profesores.md), con los seis casos UC1–UC6.
+- [Profesores en la base oficial](https://github.com/wichis/26b_is1_proyecto-final/blob/553104011ece92aeeeecfe54298173bfb88e102f/modulos/m3_profesores.md), con los seis casos CU-01–CU-06.
 - Modelos propios expresados en [PlantUML](https://plantuml.com/), con fuente e imagen. La aceptación académica y los acuerdos de E1/E3 siguen sujetos a revisión.

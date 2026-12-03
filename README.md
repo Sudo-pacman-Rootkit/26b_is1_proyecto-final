@@ -110,31 +110,31 @@ El sistema debe ofrecer las siguientes funciones dentro del alcance definido. El
 
 | ID | El sistema debe permitir | Referencia |
 | --- | --- | --- |
-| RF-01 | Iniciar y cerrar sesión con una cuenta institucional, cambiar la contraseña y solicitar su recuperación desde el correo registrado. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) |
-| RF-02 | Al personal autorizado, registrar alumnos con matrícula única, consultar y actualizar expedientes y gestionar cambios de estatus. Al alumno, consultar su expediente e historial académico y actualizar los datos de contacto y domicilio permitidos. | [Alumnos](./docs/modulos/m1_alumnos.md) |
-| RF-03 | Al administrador escolar, registrar, consultar, actualizar y dar de baja profesores. Al profesor, consultar su perfil y actualizar los campos autorizados. | [Profesores](./docs/modulos/m3_profesores.md) |
-| RF-04 | A Control Escolar, configurar los periodos escolares y sus ventanas operativas. Al alumno y al profesor, consultar las fechas de inscripción y captura que les correspondan. | [Periodos escolares](./modulos/m10_periodo.md) |
-| RF-05 | A Coordinación académica, administrar asignaturas, seriaciones y planes de estudio. Al alumno y al profesor, consultar la información curricular que les corresponda. | [Asignaturas y materias](./modulos/m4_asignaturas.md) |
-| RF-06 | Al alumno, consultar la oferta, seleccionar materias, confirmar su inscripción y consultar el horario resultante. La confirmación debe comprobar la ventana vigente y el cupo disponible. | [Inscripciones](./modulos/modulo-inscripciones.md) |
-| RF-07 | Al responsable autorizado, gestionar los cupos y los ajustes de inscripción. | [Inscripciones](./modulos/modulo-inscripciones.md) |
-| RF-08 | Al alumno y al profesor, consultar horarios y disponibilidad de aulas. Al profesor, solicitar espacios académicos. Al responsable autorizado, asignarlos previa validación de disponibilidad y aforo. | [Aulas y grupos](./modulos/m8_Aulas.md) |
-| RF-09 | Al responsable autorizado, programar y publicar exámenes tras validar traslapes y disponibilidad de aula. Al alumno, consultar sus exámenes publicados y, al profesor aplicador, consultar los que tiene asignados. | [Calendario de exámenes](./modulos/m5_calendarioExs.md) |
-| RF-10 | Al responsable autorizado, registrar, modificar o desactivar tipos de examen y configurar sus requisitos. Al alumno y al profesor, consultar los tipos activos y los requisitos vigentes. | [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md) |
-| RF-11 | Al profesor, registrar asistencia y calificaciones de sus grupos dentro de las ventanas aplicables y cerrar sus actas. A Control Escolar, oficializar las actas cerradas. | [Registro de calificaciones](./modulos/m8_calificaciones.md) |
-| RF-12 | Al alumno, consultar sus calificaciones y solicitar la revisión de una calificación oficial. | [Registro de calificaciones](./modulos/m8_calificaciones.md) |
+| RF-01 | Iniciar y cerrar sesión con una cuenta institucional, cambiar la contraseña y solicitar su recuperación desde el correo registrado. | [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) |
+| RF-02 | Al personal autorizado, registrar alumnos con matrícula única, consultar y actualizar expedientes y gestionar cambios de estatus. Al alumno, consultar su expediente e historial académico y actualizar los datos de contacto y domicilio permitidos. | [Alumnos](docs/modulos/m1-alumnos.md) |
+| RF-03 | Al administrador escolar, registrar, consultar, actualizar y dar de baja profesores. Al profesor, consultar su perfil y actualizar los campos autorizados. | [Profesores](docs/modulos/m3-profesores.md) |
+| RF-04 | A Control Escolar, configurar los periodos escolares y sus ventanas operativas. Al alumno y al profesor, consultar las fechas de inscripción y captura que les correspondan. | [Periodos escolares](docs/modulos/m10-periodos-escolares.md) |
+| RF-05 | A Coordinación académica, administrar asignaturas, seriaciones y planes de estudio. Al alumno y al profesor, consultar la información curricular que les corresponda. | [Asignaturas y materias](docs/modulos/m4-asignaturas.md) |
+| RF-06 | Al alumno, consultar la oferta, seleccionar materias, confirmar su inscripción y consultar el horario resultante. La confirmación debe comprobar la ventana vigente y el cupo disponible. | [Inscripciones](docs/modulos/m2-inscripciones.md) |
+| RF-07 | Al responsable autorizado, gestionar los cupos y los ajustes de inscripción. | [Inscripciones](docs/modulos/m2-inscripciones.md) |
+| RF-08 | Al alumno y al profesor, consultar horarios y disponibilidad de aulas. Al profesor, solicitar espacios académicos. Al responsable autorizado, asignarlos previa validación de disponibilidad y aforo. | [Aulas y grupos](docs/modulos/m8-aulas-grupos.md) |
+| RF-09 | Al responsable autorizado, programar y publicar exámenes tras validar traslapes y disponibilidad de aula. Al alumno, consultar sus exámenes publicados y, al profesor aplicador, consultar los que tiene asignados. | [Calendario de exámenes](docs/modulos/m5-calendario-examenes.md) |
+| RF-10 | Al responsable autorizado, registrar, modificar o desactivar tipos de examen y configurar sus requisitos. Al alumno y al profesor, consultar los tipos activos y los requisitos vigentes. | [Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) |
+| RF-11 | Al profesor, registrar asistencia y calificaciones de sus grupos dentro de las ventanas aplicables y cerrar sus actas. A Control Escolar, oficializar las actas cerradas. | [Registro de calificaciones](docs/modulos/m6-calificaciones.md) |
+| RF-12 | Al alumno, consultar sus calificaciones y solicitar la revisión de una calificación oficial. | [Registro de calificaciones](docs/modulos/m6-calificaciones.md) |
 
 ## 4.2 Requerimientos No Funcionales (RNF)
 
 | ID | Atributo | Requerimiento y criterio de verificación | Referencia |
 | --- | --- | --- | --- |
-| RNF-01 | Seguridad | Las operaciones protegidas requieren sesión válida y permiso sobre la operación y el registro. Verificar que una sesión expirada, un rol sin permiso y una consulta a un expediente ajeno sean rechazados. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) y [Autorización](#autenticación-y-autorización) |
-| RNF-02 | Protección de credenciales | Las contraseñas deben almacenarse como hashes unidireccionales. En recuperación, la respuesta visible debe ser la misma para un correo registrado y uno desconocido. Verificar el almacenamiento y comparar las respuestas de ambos casos. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) |
-| RNF-03 | Integridad | Las relaciones entre registros académicos deben conservarse al guardar cambios. Verificar que una calificación corresponda a un alumno inscrito en el grupo y que, con dos confirmaciones simultáneas para el último cupo, se registre como máximo una inscripción. | [Registro de calificaciones](./modulos/m8_calificaciones.md) e [Inscripciones](./modulos/modulo-inscripciones.md) |
-| RNF-04 | Trazabilidad y conservación | Los eventos de acceso deben dejar una entrada de bitácora con identificador, fecha y hora, tipo y resultado. Las bajas documentadas de alumnos y profesores deben conservar el historial previo. Verificar los registros consultables después de ejecutar los eventos y las bajas. | [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md), [Alumnos](./docs/modulos/m1_alumnos.md) y [Profesores](./docs/modulos/m3_profesores.md) |
-| RNF-05 | Usabilidad | Las operaciones de registro, actualización o baja del padrón docente deben informar el resultado. La consulta de periodos debe distinguir el periodo activo de los históricos. Verificar esos mensajes y estados con los roles que usan cada operación. | [Profesores](./docs/modulos/m3_profesores.md) y [Periodos escolares](./modulos/m10_periodo.md) |
-| RNF-06 | Rendimiento | Confirmar y guardar una inscripción debe tomar como máximo 2 segundos. Validar disponibilidad e idoneidad de un aula debe tomar menos de 5 segundos. Medir ambas operaciones con la carga y el entorno de prueba que acuerden los módulos responsables. | [Inscripciones](./modulos/modulo-inscripciones.md) y [Aulas y grupos](./modulos/m8_Aulas.md) |
-| RNF-07 | Disponibilidad | El servicio de inscripción debe estar disponible durante las ventanas oficiales habilitadas. Verificar el acceso y la confirmación de una inscripción autorizada dentro de la ventana. | [Inscripciones](./modulos/modulo-inscripciones.md) y [Periodos escolares](./modulos/m10_periodo.md) |
-| RNF-08 | Compatibilidad | El flujo de inscripción debe funcionar en versiones actuales de Chrome, Firefox y Edge. Verificar en cada navegador que el alumno pueda consultar la oferta, seleccionar materias y confirmar su inscripción. | [Inscripciones](./modulos/modulo-inscripciones.md) |
+| RNF-01 | Seguridad | Las operaciones protegidas requieren sesión válida y permiso sobre la operación y el registro. Verificar que una sesión expirada, un rol sin permiso y una consulta a un expediente ajeno sean rechazados. | [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) y [Autorización](#autenticación-y-autorización) |
+| RNF-02 | Protección de credenciales | Las contraseñas deben almacenarse como hashes unidireccionales. En recuperación, la respuesta visible debe ser la misma para un correo registrado y uno desconocido. Verificar el almacenamiento y comparar las respuestas de ambos casos. | [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) |
+| RNF-03 | Integridad | Las relaciones entre registros académicos deben conservarse al guardar cambios. Verificar que una calificación corresponda a un alumno inscrito en el grupo y que, con dos confirmaciones simultáneas para el último cupo, se registre como máximo una inscripción. | [Registro de calificaciones](docs/modulos/m6-calificaciones.md) e [Inscripciones](docs/modulos/m2-inscripciones.md) |
+| RNF-04 | Trazabilidad y conservación | Los eventos de acceso deben dejar una entrada de bitácora con identificador, fecha y hora, tipo y resultado. Las bajas documentadas de alumnos y profesores deben conservar el historial previo. Verificar los registros consultables después de ejecutar los eventos y las bajas. | [Inicio de sesión](docs/modulos/m1-inicio-sesion.md), [Alumnos](docs/modulos/m1-alumnos.md) y [Profesores](docs/modulos/m3-profesores.md) |
+| RNF-05 | Usabilidad | Las operaciones de registro, actualización o baja del padrón docente deben informar el resultado. La consulta de periodos debe distinguir el periodo activo de los históricos. Verificar esos mensajes y estados con los roles que usan cada operación. | [Profesores](docs/modulos/m3-profesores.md) y [Periodos escolares](docs/modulos/m10-periodos-escolares.md) |
+| RNF-06 | Rendimiento | Confirmar y guardar una inscripción debe tomar como máximo 2 segundos. Validar disponibilidad e idoneidad de un aula debe tomar menos de 5 segundos. Medir ambas operaciones con la carga y el entorno de prueba que acuerden los módulos responsables. | [Inscripciones](docs/modulos/m2-inscripciones.md) y [Aulas y grupos](docs/modulos/m8-aulas-grupos.md) |
+| RNF-07 | Disponibilidad | El servicio de inscripción debe estar disponible durante las ventanas oficiales habilitadas. Verificar el acceso y la confirmación de una inscripción autorizada dentro de la ventana. | [Inscripciones](docs/modulos/m2-inscripciones.md) y [Periodos escolares](docs/modulos/m10-periodos-escolares.md) |
+| RNF-08 | Compatibilidad | El flujo de inscripción debe funcionar en versiones actuales de Chrome, Firefox y Edge. Verificar en cada navegador que el alumno pueda consultar la oferta, seleccionar materias y confirmar su inscripción. | [Inscripciones](docs/modulos/m2-inscripciones.md) |
 
 Quedan por acordar la carga, el volumen de datos y el entorno para las pruebas de rendimiento, así como las metas globales de disponibilidad.
 
@@ -178,16 +178,17 @@ El modelo identifica los componentes lógicos y las principales dependencias ent
 
 # Índice de módulos
 
-- [Alumnos](./docs/modulos/m1_alumnos.md)
-- [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md)
-- [Inscripciones](./modulos/modulo-inscripciones.md)
-- [Periodos escolares](./modulos/m10_periodo.md)
-- [Profesores](./docs/modulos/m3_profesores.md)
-- [Asignaturas y materias](./modulos/m4_asignaturas.md)
-- [Calendario de exámenes](./modulos/m5_calendarioExs.md)
-- [Aulas y grupos](./modulos/m8_Aulas.md)
-- [Registro de calificaciones](./modulos/m8_calificaciones.md)
-- [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md)
+- [Alumnos](docs/modulos/m1-alumnos.md)
+- [Inicio de sesión](docs/modulos/m1-inicio-sesion.md)
+- [Inscripciones](docs/modulos/m2-inscripciones.md)
+- [Periodos escolares](docs/modulos/m10-periodos-escolares.md)
+- [Profesores](docs/modulos/m3-profesores.md)
+- [Asignaturas y materias](docs/modulos/m4-asignaturas.md)
+- [Calendario de exámenes](docs/modulos/m5-calendario-examenes.md)
+- [Aulas y grupos](docs/modulos/m8-aulas-grupos.md)
+- [Registro de calificaciones](docs/modulos/m6-calificaciones.md)
+- [Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md)
+- [Periodos escolares](docs/modulos/m10-periodos-escolares.md)
 
 ## Autenticación y autorización
 
@@ -195,16 +196,16 @@ Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de o
 
 | Módulo | Rol documentado | Operaciones y alcance |
 |---|---|---|
-| [Inicio de sesión](./docs/modulos/m1_inicioseci%C3%B3n.md) | Usuario con cuenta | Iniciar y cerrar sesión, cambiar o recuperar su contraseña. |
-| [Alumnos](./docs/modulos/m1_alumnos.md) | Control Escolar / Administrador, Alumno | Control Escolar administra expedientes y bajas. El alumno consulta su propio expediente, su historial y constancias, y edita sus datos de contacto y domicilio. |
-| [Inscripciones](./modulos/modulo-inscripciones.md) | Alumno, Administrador / Coordinador | El alumno consulta la oferta, selecciona materias y confirma la inscripción. El responsable administra ventanas, cupos y ajustes. |
-| [Periodos escolares](./modulos/m10_periodo.md) | Control Escolar, Profesor, Alumno | Control Escolar administra periodos y ventanas. El profesor consulta fechas de captura. El alumno consulta plazos de inscripción. |
-| [Profesores](./docs/modulos/m3_profesores.md) | Administrador escolar, Profesor | El administrador gestiona el padrón docente. Cada profesor consulta su perfil y solo puede actualizar los campos autorizados del perfil asociado a su sesión. |
-| [Asignaturas y materias](./modulos/m4_asignaturas.md) | Alumno, Profesor, Coordinación académica | El alumno consulta el plan y su avance. El profesor consulta información y temarios. Coordinación gestiona asignaturas, seriación y planes de estudio. |
-| [Calendario de exámenes](./modulos/m5_calendarioExs.md) | Administrador / Coordinador, Alumno, Profesor aplicador | El responsable programa y publica. El alumno consulta su calendario. El profesor aplicador consulta su calendario de aplicación y la lista de asistencia. |
-| [Aulas y grupos](./modulos/m8_Aulas.md) | Alumno, Profesor, Administrador / Coordinador | Alumno y profesor consultan disponibilidad y horarios. El profesor solicita espacio. El responsable administra y asigna los espacios. |
-| [Registro de calificaciones](./modulos/m8_calificaciones.md) | Profesor, Personal de Control Escolar, Alumno | El profesor captura calificaciones y asistencia y cierra actas de sus grupos. Control Escolar oficializa. El alumno consulta sus resultados y solicita revisión. |
-| [Catálogo de exámenes](./modulos/m9_catalogo_examenes.md) | Personal de Control Escolar, Profesor, Alumno | Profesor y alumno consultan los tipos activos y requisitos. El módulo asigna el alta y los cambios a Control Escolar. La responsabilidad debe conciliarse con Coordinación académica. |
+| [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) | Usuario con cuenta | Iniciar y cerrar sesión, cambiar o recuperar su contraseña. |
+| [Alumnos](docs/modulos/m1-alumnos.md) | Control Escolar / Administrador, Alumno | Control Escolar administra expedientes y bajas. El alumno consulta su propio expediente, su historial y constancias, y edita sus datos de contacto y domicilio. |
+| [Inscripciones](docs/modulos/m2-inscripciones.md) | Alumno, Administrador / Coordinador | El alumno consulta la oferta, selecciona materias y confirma la inscripción. El responsable administra ventanas, cupos y ajustes. |
+| [Periodos escolares](docs/modulos/m10-periodos-escolares.md) | Control Escolar, Profesor, Alumno | Control Escolar administra periodos y ventanas. El profesor consulta fechas de captura. El alumno consulta plazos de inscripción. |
+| [Profesores](docs/modulos/m3-profesores.md) | Administrador escolar, Profesor | El administrador gestiona el padrón docente. Cada profesor consulta su perfil y solo puede actualizar los campos autorizados del perfil asociado a su sesión. |
+| [Asignaturas y materias](docs/modulos/m4-asignaturas.md) | Alumno, Profesor, Coordinación académica | El alumno consulta el plan y su avance. El profesor consulta información y temarios. Coordinación gestiona asignaturas, seriación y planes de estudio. |
+| [Calendario de exámenes](docs/modulos/m5-calendario-examenes.md) | Administrador / Coordinador, Alumno, Profesor aplicador | El responsable programa y publica. El alumno consulta su calendario. El profesor aplicador consulta su calendario de aplicación y la lista de asistencia. |
+| [Aulas y grupos](docs/modulos/m8-aulas-grupos.md) | Alumno, Profesor, Administrador / Coordinador | Alumno y profesor consultan disponibilidad y horarios. El profesor solicita espacio. El responsable administra y asigna los espacios. |
+| [Registro de calificaciones](docs/modulos/m6-calificaciones.md) | Profesor, Personal de Control Escolar, Alumno | El profesor captura calificaciones y asistencia y cierra actas de sus grupos. Control Escolar oficializa. El alumno consulta sus resultados y solicita revisión. |
+| [Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) | Personal de Control Escolar, Profesor, Alumno | Profesor y alumno consultan los tipos activos y requisitos. El módulo asigna el alta y los cambios a Control Escolar. La responsabilidad debe conciliarse con Coordinación académica. |
 
 **Acuerdos pendientes**
 

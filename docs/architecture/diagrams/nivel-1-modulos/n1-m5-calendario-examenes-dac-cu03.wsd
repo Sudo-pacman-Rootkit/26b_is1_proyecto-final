@@ -1,0 +1,30 @@
+@startuml n1-m5-calendario-examenes-dac-cu03
+title UC03 — Validar conflictos de programación
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Gestor — Recibir propuesta de programación;
+:Sistema — Consultar horarios de exámenes vigentes;
+:Inscripciones — Obtener alumnos inscritos en el grupo;
+:Sistema — Comprobar traslapes de alumnos y aplicador;
+if (¿Existe traslape académico?) then (Sí)
+  :Sistema — Rechazar y describir coincidencias;
+else (No)
+  :Aulas y Grupos — Validar ocupación y capacidad del espacio;
+  if (¿Aula disponible y con aforo?) then (Sí)
+    :Sistema — Devolver validación satisfactoria;
+  else (No)
+    :Sistema — Rechazar e indicar causa de aula;
+  endif
+endif
+stop
+@enduml

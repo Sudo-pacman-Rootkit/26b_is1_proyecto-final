@@ -1,0 +1,25 @@
+@startuml n1-m5-calendario-examenes-dco-cu06
+title UC6 - Publicar calendario de exámenes - Componentes
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor #E8F2FF
+skinparam componentBorderColor #326DAB
+skinparam actorBorderColor #326DAB
+skinparam ArrowColor #326DAB
+skinparam databaseBackgroundColor #FFF3CD
+skinparam databaseBorderColor #D0A83D
+actor "Administrador / Coordinador" as N0
+package "Calendario de Exámenes" {
+  component "Gestor de publicación" as N1
+  component "Interfaz de administración" as N2
+  database "Repositorio Calendario" as N3
+  component "Validador de publicación" as N4
+}
+N0 --> N2 : Solicita publicar
+N2 --> N1 : Envía solicitud
+N1 --> N3 : Consulta programaciones
+N1 --> N4 : Verifica estados
+N1 --> N3 : Marca publicados
+@enduml

@@ -1,0 +1,26 @@
+@startuml n1-m5-calendario-examenes-dac-cu06
+title UC06 — Publicar calendario de exámenes
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador — Seleccionar programaciones para publicación;
+:Sistema — Consultar exámenes y reservas;
+:Sistema — Validar estado Programado y datos completos;
+if (¿Todos los registros publicables?) then (Sí)
+  :Sistema — Cambiar estado a Publicado y guardar fecha;
+  :Sistema — Habilitar consulta para usuarios autorizados;
+  :Sistema — Confirmar publicación;
+else (No)
+  :Sistema — Mostrar lista de problemas sin publicar;
+endif
+stop
+@enduml

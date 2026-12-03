@@ -1,0 +1,24 @@
+@startuml n1-m5-calendario-examenes-dac-cu08
+title UC08 — Consultar calendario del aplicador
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Profesor — Abrir calendario de aplicación;
+:Sistema — Verificar identidad y rol;
+:Sistema — Buscar exámenes Publicados con el aplicador;
+if (¿Tiene exámenes asignados?) then (Sí)
+  :Sistema — Mostrar grupo, materia, fecha, hora y aula;
+else (No)
+  :Sistema — Informar que no hay exámenes;
+endif
+stop
+@enduml
