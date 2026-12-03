@@ -1,0 +1,46 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title M4 · Componentes de Asignaturas
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam roundcorner 8
+actor Alumno
+actor Profesor
+actor "Coordinador académico" as Coordinador
+component "Interfaz web" as UI
+component "API REST M4" as API
+component "Servicio curricular" as CUR
+component "Servicio de asignaturas" as ASI
+component "Servicio de seriación" as SER
+component "Servicio de temarios" as TEM
+component "Repositorio académico" as REPO
+database "Datos académicos" as DB
+component "Alumnos" as ALU
+component "Inscripciones" as INS
+component "Calificaciones" as CAL
+component "Periodos escolares" as PER
+Alumno --> UI
+Profesor --> UI
+Coordinador --> UI
+UI --> API
+API --> CUR
+API --> ASI
+API --> SER
+API --> TEM
+CUR --> REPO
+ASI --> REPO
+SER --> REPO
+TEM --> REPO
+REPO --> DB
+CUR ..> ALU
+CUR ..> INS
+CUR ..> CAL
+CUR ..> PER
+@enduml
