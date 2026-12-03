@@ -111,6 +111,8 @@ Cada ficha documenta su flujo, resultado y alternativas. Incluye fuentes `.wsd` 
 
 Contexto y acuerdos por bloque
 
+La [propuesta de acuerdos](profesores/acuerdos.md) reúne las reglas y escenarios que requieren validación sobre cuenta, perfil, duplicados y baja lógica.
+
 - [Bloque A. Registro y consulta](profesores/bloque_a.md)
 - [Bloque B. Modificación y baja lógica](profesores/bloque_b.md)
 - [Bloque C. Consulta y actualización del perfil propio](profesores/bloque_c.md)
