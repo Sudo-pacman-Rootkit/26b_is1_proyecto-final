@@ -1,0 +1,68 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-05 · Buscar y filtrar asignaturas — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Actor autorizado|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Actor autorizado|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel del módulo;
+|Actor autorizado|
+:Seleccionar "Buscar asignaturas";
+:Ingresar clave o nombre y ajustar filtros;
+|Sistema (Asignaturas/Materias)|
+:Validar ámbito de consulta;
+if (¿Acceso autorizado?) then (sí)
+  :Filtrar por semestre, área, núcleo,
+carácter u otros criterios disponibles;
+  if (¿Hay coincidencias?) then (sí)
+    :Mostrar asignaturas encontradas;
+  else (no)
+    :Mostrar lista vacía y permitir nuevos filtros;
+  endif
+else (no)
+  :Informar que la consulta no está autorizada;
+endif
+stop
+
+@enduml
