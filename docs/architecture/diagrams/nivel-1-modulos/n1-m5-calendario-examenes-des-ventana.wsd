@@ -1,0 +1,43 @@
+@startuml n1-m5-calendario-examenes-des-ventana
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+skinparam ParticipantBackgroundColor #DCEBFC
+skinparam ParticipantBorderColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #1F3246
+skinparam LifeLineBorderColor #7DAAD5
+skinparam SequenceGroupBackgroundColor #F4F8FD
+skinparam SequenceGroupBorderColor #DBA83F
+skinparam StateBackgroundColor #DCEBFC
+skinparam StateBorderColor #356BA0
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ComponentBackgroundColor #DCEBFC
+skinparam ComponentBorderColor #356BA0
+skinparam PackageBackgroundColor #F5F9FD
+skinparam PackageBorderColor #356BA0
+skinparam UsecaseBackgroundColor #DCEBFC
+skinparam UsecaseBorderColor #356BA0
+title Estados de VentanaEvaluacion
+[*] --> Borrador : Crear ventana
+Borrador --> Borrador : Editar fechas
+Borrador --> Configurada : Validar fechas y guardar configuración
+Configurada --> Borrador : Devolver a edición
+Configurada --> Habilitada : Autorizar y alcanzar fecha de inicio
+Habilitada --> Finalizada : Concluir intervalo de evaluación
+Finalizada --> [*]
+note right of Borrador
+ Las fechas pueden guardarse
+ sin habilitar la ventana.
+end note
+note right of Configurada
+ Validada y lista;
+ aún no está habilitada.
+end note
+@enduml

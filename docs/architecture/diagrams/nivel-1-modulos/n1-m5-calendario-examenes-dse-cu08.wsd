@@ -1,0 +1,42 @@
+@startuml n1-m5-calendario-examenes-dse-cu08
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+skinparam ParticipantBackgroundColor #DCEBFC
+skinparam ParticipantBorderColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #1F3246
+skinparam LifeLineBorderColor #7DAAD5
+skinparam SequenceGroupBackgroundColor #F4F8FD
+skinparam SequenceGroupBorderColor #DBA83F
+skinparam StateBackgroundColor #DCEBFC
+skinparam StateBorderColor #356BA0
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ComponentBackgroundColor #DCEBFC
+skinparam ComponentBorderColor #356BA0
+skinparam PackageBackgroundColor #F5F9FD
+skinparam PackageBorderColor #356BA0
+skinparam UsecaseBackgroundColor #DCEBFC
+skinparam UsecaseBorderColor #356BA0
+title UC8 - Consultar calendario de aplicación de exámenes - Secuencia
+autonumber
+actor "Profesor / Aplicador" as Profesor
+boundary "Interfaz de consulta" as UI
+control "Servicio de consulta" as Consulta
+database "Repositorio Calendario" as BD
+Profesor -> UI : Abrir calendario de aplicación
+UI -> Consulta : Consultar agenda del profesor autenticado
+Consulta -> BD : Buscar exámenes publicados con profesor responsable
+BD --> Consulta : Programaciones asignadas
+alt Hay exámenes
+ Consulta --> UI : Mostrar grupos, asignaturas, fechas y aulas
+else Sin exámenes
+ Consulta --> UI : Mostrar agenda vacía
+end
+@enduml

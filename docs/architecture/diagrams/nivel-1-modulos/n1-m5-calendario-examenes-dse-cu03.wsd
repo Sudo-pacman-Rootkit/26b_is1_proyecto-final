@@ -1,0 +1,47 @@
+@startuml n1-m5-calendario-examenes-dse-cu03
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+skinparam ParticipantBackgroundColor #DCEBFC
+skinparam ParticipantBorderColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #1F3246
+skinparam LifeLineBorderColor #7DAAD5
+skinparam SequenceGroupBackgroundColor #F4F8FD
+skinparam SequenceGroupBorderColor #DBA83F
+skinparam StateBackgroundColor #DCEBFC
+skinparam StateBorderColor #356BA0
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ComponentBackgroundColor #DCEBFC
+skinparam ComponentBorderColor #356BA0
+skinparam PackageBackgroundColor #F5F9FD
+skinparam PackageBorderColor #356BA0
+skinparam UsecaseBackgroundColor #DCEBFC
+skinparam UsecaseBorderColor #356BA0
+title UC3 - Validar conflictos de programación - Secuencia
+autonumber
+control "Gestor de programación" as Gestor
+control "Validador de conflictos" as Validador
+database "Repositorio Calendario" as BD
+participant "Inscripciones" as Inscripciones
+participant "Aulas y Grupos" as Aulas
+Gestor -> Validador : Validar propuesta y excluir registro editado si aplica
+Validador -> BD : Consultar programaciones vigentes solapadas
+BD --> Validador : Exámenes coincidentes
+Validador -> Inscripciones : Consultar alumnos del grupo
+Inscripciones --> Validador : Lista de alumnos
+Validador -> Aulas : Comprobar disponibilidad y aforo
+Aulas --> Validador : Disponible / conflicto
+Validador -> Validador : Comparar intervalos de alumnos y aplicadores
+alt Existe conflicto
+ Validador --> Gestor : Rechazar y detallar coincidencias
+else Sin conflictos
+ Validador --> Gestor : Programación académicamente viable
+end
+@enduml

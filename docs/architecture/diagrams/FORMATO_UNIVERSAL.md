@@ -31,9 +31,9 @@ docs/
 │       ├── nivel-1-modulos/
 │       └── nivel-2-especiales/
 └── modulos/
-    ├── m1_alumnos.md
-    ├── m9_catalogo_examenes.md
-    ├── m3_profesores.md
+    ├── m1-alumnos.md
+    ├── m9-catalogo-examenes.md
+    ├── m3-profesores.md
     └── ...
 ~~~
 
@@ -68,20 +68,20 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
-La clave de texto identifica de forma única a cada módulo. Usa su número observado y su clave en el nombre de archivo. Alumnos e Inicio de sesión conservan por ahora el número M1 y se distinguen por su clave. Calificaciones usa M6 en los diagramas nuevos y conserva la ruta vigente de su ficha hasta migrarla. Los cambios de numeración requieren coordinación con los equipos afectados y deben actualizar sus referencias en el mismo PR.
+La clave de texto identifica de forma única a cada módulo. Usa su número observado y su clave en el nombre de archivo. Alumnos e Inicio de sesión conservan por ahora el número M1 y se distinguen por su clave. Calificaciones usa M6 en la ficha vigente y en los diagramas que siguen este formato. Los cambios de numeración requieren coordinación con los equipos afectados y deben actualizar sus referencias en el mismo PR.
 
 | Clave de texto | Identificador observado | Módulo | Documento vigente |
 |---|---|---|---|
-| `alumnos` | M1 | Alumnos | [Ficha](../../../docs/modulos/m1_alumnos.md) |
-| `inicio-sesion` | M1 en la ficha | Inicio de sesión | [Ficha](../../../docs/modulos/m1_inicioseci%C3%B3n.md) |
-| `inscripciones` | M2 | Inscripciones | [Ficha](../../../modulos/m2_inscripciones.md) |
-| `profesores` | M3 | Profesores | [Ficha](../../../docs/modulos/m3_profesores.md) |
-| `asignaturas` | M4 | Asignaturas | [Ficha](../../../modulos/m4_asignaturas.md) |
-| `calendario-examenes` | M5 | Calendario de exámenes | [Ficha](../../../modulos/m5_calendarioExs.md) |
-| `calificaciones` | M6 en diagramas, M8 en la ruta histórica | Registro de calificaciones | [Ficha](../../../modulos/m8_calificaciones.md) |
-| `aulas-grupos` | M8 en la ficha | Aulas y grupos | [Ficha](../../../modulos/m8_Aulas.md) |
-| `catalogo-examenes` | M9 | Catálogo de exámenes | [Ficha](../../../docs/modulos/m9_catalogo_examenes.md) |
-| `periodos-escolares` | M10 | Periodos escolares | [Ficha](../../../modulos/m10_periodo.md) |
+| `alumnos` | M1 | Alumnos | [Ficha](../../modulos/m1-alumnos.md) |
+| `inicio-sesion` | M1 en la ficha | Inicio de sesión | [Ficha](../../modulos/m1-inicio-sesion.md) |
+| `inscripciones` | M2 | Inscripciones | [Ficha](../../modulos/m2-inscripciones.md) |
+| `profesores` | M3 | Profesores | [Ficha](../../modulos/m3-profesores.md) |
+| `asignaturas` | M4 | Asignaturas | [Ficha](../../modulos/m4-asignaturas.md) |
+| `calendario-examenes` | M5 | Calendario de exámenes | [Ficha](../../modulos/m5-calendario-examenes.md) |
+| `calificaciones` | M6 | Registro de calificaciones | [Ficha](../../modulos/m6-calificaciones.md) |
+| `aulas-grupos` | M8 en la ficha | Aulas y grupos | [Ficha](../../modulos/m8-aulas-grupos.md) |
+| `catalogo-examenes` | M9 | Catálogo de exámenes | [Ficha](../../modulos/m9-catalogo-examenes.md) |
+| `periodos-escolares` | M10 | Periodos escolares | [Ficha](../../modulos/m10-periodos-escolares.md) |
 
 La autenticación es transversal. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
 
@@ -166,7 +166,7 @@ Mantener criterios comunes de títulos, énfasis, código, imágenes y estructur
 - Usar rutas relativas dentro del repositorio.
 - Mostrar el enlace a la fuente .wsd y la imagen .png del mismo diagrama.
 
-Ejemplo desde docs/modulos/m3_profesores.md:
+Ejemplo desde docs/modulos/m3-profesores.md:
 
 ~~~markdown
 ### Diagrama de casos de uso
@@ -287,13 +287,13 @@ Cuando una decisión compartida cambie un actor, dato, permiso o término, revis
 
 ## 11. Aplicación al árbol actual
 
-Consulta el [índice de diagramas](README.md). El fork contiene fichas en `docs/modulos/`, rutas heredadas en `modulos/` y fuentes anteriores `.uml` y `.puml`. Si migras un módulo, actualiza sus enlaces junto con el cambio de archivos.
+Consulta el [índice de diagramas](README.md). Las fichas principales están en `docs/modulos/`. En `modulos/` todavía hay materiales históricos. Si migras un archivo, actualiza sus enlaces en el mismo cambio.
 
 ## 12. Pendientes de aplicación
 
 | Tema | Pendiente |
 |---|---|
-| Migración de archivos existentes | Conciliar identificadores y actualizar las rutas al migrar cada módulo. Verificar sus enlaces y referencias cruzadas. |
+| Diagramas y referencias heredadas | Conciliar las dos series de Asignaturas, incorporar las fuentes PlantUML faltantes y revisar con cada módulo las variantes históricas. |
 | Diagramas DES | Confirmar con el docente la cantidad y el alcance exigidos para la entrega. |
 | Plantilla de módulo | Actualizar la cantidad de DCO a uno por módulo, conforme a #82. |
 | Coordinación del README y de la consolidación general | Definir con el grupo quién coordina esos cambios. |

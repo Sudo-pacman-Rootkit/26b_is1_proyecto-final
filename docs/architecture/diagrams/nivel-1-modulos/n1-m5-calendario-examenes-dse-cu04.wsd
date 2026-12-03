@@ -1,0 +1,69 @@
+@startuml n1-m5-calendario-examenes-dse-cu04
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+skinparam ParticipantBackgroundColor #DCEBFC
+skinparam ParticipantBorderColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #1F3246
+skinparam LifeLineBorderColor #7DAAD5
+skinparam SequenceGroupBackgroundColor #F4F8FD
+skinparam SequenceGroupBorderColor #DBA83F
+skinparam StateBackgroundColor #DCEBFC
+skinparam StateBorderColor #356BA0
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ComponentBackgroundColor #DCEBFC
+skinparam ComponentBorderColor #356BA0
+skinparam PackageBackgroundColor #F5F9FD
+skinparam PackageBorderColor #356BA0
+skinparam UsecaseBackgroundColor #DCEBFC
+skinparam UsecaseBorderColor #356BA0
+title UC4 - Modificar programación de examen - Secuencia
+autonumber
+actor "Administrador / Coordinador" as Admin
+boundary "Interfaz de programación" as UI
+control "Gestor de programación" as Gestor
+database "Repositorio Calendario" as BD
+control "Validador de conflictos" as Validador
+participant "Inscripciones" as Inscripciones
+participant "Aulas y Grupos" as Aulas
+Admin -> UI : Seleccionar examen y proponer cambios
+UI -> Gestor : Solicitar modificación
+Gestor -> BD : Obtener examen y reserva actuales
+BD --> Gestor : Datos y estado
+alt Examen modificable
+ Gestor -> Validador : Validar cambios (UC3, excluyendo examen actual)
+ Validador -> Inscripciones : Consultar alumnos del grupo
+ Inscripciones --> Validador : Inscritos
+ Validador -> Aulas : Verificar nueva disponibilidad y aforo
+ Aulas --> Validador : Resultado
+ Validador --> Gestor : Viable / conflictos
+ alt Viable
+  Gestor -> Aulas : Solicitar cambio de reserva
+  alt Reserva actualizada
+   Aulas --> Gestor : Confirmación
+   Gestor -> BD : Actualizar programación y referencia de reserva
+   alt Actualización exitosa
+    BD --> Gestor : Confirmación
+    Gestor --> UI : Cambio guardado
+   else Error de persistencia
+    Gestor -> Aulas : Solicitar restauración de reserva anterior
+    Gestor --> UI : No se completó el cambio
+   end
+  else Reserva rechazada
+   Aulas --> Gestor : Motivo
+   Gestor --> UI : Informar rechazo
+  end
+ else Conflictos
+  Gestor --> UI : Mostrar causas
+ end
+else Estado no permite modificación
+ Gestor --> UI : Denegar y explicar
+end
+@enduml

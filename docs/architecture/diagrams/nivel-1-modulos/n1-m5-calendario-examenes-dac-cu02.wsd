@@ -1,0 +1,39 @@
+@startuml n1-m5-calendario-examenes-dac-cu02
+title UC02 — Asignar fecha, horario y aula
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador — Seleccionar examen o registrar evaluación;
+:Administrador — Indicar asignatura, grupo, tipo, fecha, horas y aplicador;
+:Sistema — Comprobar referencias académicas y ventana;
+if (¿Datos completos y válidos?) then (Sí)
+  :Sistema — Ejecutar UC03 Validar conflictos;
+  if (¿Sin conflictos?) then (Sí)
+    :Sistema — Solicitar reserva en Aulas y Grupos;
+    if (¿Reserva confirmada?) then (Sí)
+      :Sistema — Guardar examen Programado y referencia de reserva;
+      if (¿Guardado correcto?) then (Sí)
+        :Sistema — Confirmar programación;
+      else (No)
+        :Sistema — Solicitar liberar reserva y notificar error;
+      endif
+    else (No)
+      :Sistema — Informar indisponibilidad de espacio;
+    endif
+  else (No)
+    :Sistema — Mostrar conflictos y solicitar corrección;
+  endif
+else (No)
+  :Sistema — Informar campos o datos inválidos;
+endif
+stop
+@enduml
