@@ -1,0 +1,62 @@
+@startuml UC04_Componentes_Registrar_Infraestructura
+title Diagrama de Componentes - UC04: Registrar infraestructura
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores" {
+    [Navegador Web / App Móvil\n(Administrador / Gestor Infraestructura)] as FrontEnd
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Infraestructura\n(infraSvc1)] as InfraSvc
+    
+    database "Base de Datos de\nInfraestructura" as DB
+    database "Caché de Horarios" as Cache
+}
+
+interface "API REST Infraestructura\n(POST/PUT/DELETE /recintos)" as API_Infra
+InfraSvc -up- API_Infra
+
+FrontEnd ..> API_Infra : HTTP/S (Alta, edición o baja de recintos)
+
+InfraSvc --> DB : Persiste número, edificio, tipo y estado
+InfraSvc --> Cache : Invalida catálogo de recintos activos
+
+note right of InfraSvc
+  Gestiona aulas teóricas (AUL-TEO)
+  y auditorios (AUD-CEN) (RF-01).
+end note
+
+@enduml

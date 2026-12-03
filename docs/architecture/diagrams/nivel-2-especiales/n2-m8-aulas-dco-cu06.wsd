@@ -1,0 +1,86 @@
+@startuml UC06_Componentes_Asignar_Espacios
+title Diagrama de Componentes - UC06: Asignar y coordinar espacios
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam queue {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores / Módulos" {
+    [Navegador Web / App Móvil\n(Administrador / Coordinador)] as FrontEnd
+    [Módulo de Inscripciones] as ModInscripciones
+    [Módulo Calendario de Exámenes] as ModExamenes
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Asignación y Reservas\n(reserSvc1)] as ReserSvc
+    [Validador de Disponibilidad y Aforo\n(validSvc1)] as ValidSvc
+    [Servicio de Infraestructura\n(infraSvc1)] as InfraSvc
+
+    interface "IValidacion (UC07)" as IVal
+    interface "IInfraestructura" as IInf
+
+    ValidSvc -up- IVal
+    InfraSvc -up- IInf
+
+    ReserSvc ..> IVal : <<include>>
+    ReserSvc ..> IInf : <<use>>
+
+    database "Base de Datos de\nInfraestructura" as DB
+    database "Caché de Horarios" as Cache
+    queue "Cola de Eventos" as Queue
+    [Servicio de Notificaciones] as NotifSvc
+}
+
+interface "API REST Asignaciones\n(POST /asignaciones)" as API_Asig
+ReserSvc -up- API_Asig
+
+FrontEnd ..> API_Asig : HTTP/S (Asignar grupo/evento a aula)
+ModInscripciones ..> API_Asig : HTTP/REST (Confirmación clase)
+ModExamenes ..> API_Asig : HTTP/REST (Confirmación examen)
+
+ReserSvc --> DB : Guarda asignación y bloquea horario
+ReserSvc --> Cache : Actualiza cuadrícula de ocupación
+ReserSvc --> Queue : Publica evento de asignación confirmada
+Queue --> NotifSvc : Notifica a docente, alumnos y módulos
+
+note right of ValidSvc
+  Incluye validación obligatoria
+  de traslapes y aforo (UC07).
+end note
+
+@enduml

@@ -1,0 +1,102 @@
+@startuml n2_m8_aulas_der
+title Módulo 8 - Modelo entidad-relación
+
+' Estilo del DER del Módulo 5
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #326DAB
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+skinparam entityBackgroundColor #E8F2FF
+skinparam entityBorderColor #326DAB
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageBorderColor #326DAB
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+hide circle
+
+top to bottom direction
+
+package "Identificadores de otros módulos (NO duplicar tablas)" {
+  entity "USUARIO" as USU <<externo>>
+  entity "ACTIVIDAD_ACADEMICA" as ACT <<externo>>
+}
+
+package "Datos propios del módulo 8" {
+  entity "ESPACIO" as ESP {
+    * id_espacio : UUID <<PK>>
+    --
+    * identificador : String <<UNIQUE>>
+    * edificio : String
+    * tipo : TipoEspacio
+    * capacidad_maxima : Integer
+    * estado : EstadoEspacio
+  }
+
+  entity "RECURSO" as REC {
+    * id_recurso : UUID <<PK>>
+    --
+    * nombre : String
+    descripcion : String (opcional)
+  }
+
+  entity "ESPACIO_RECURSO" as ER {
+    * id_espacio : UUID <<PK, FK>>
+    * id_recurso : UUID <<PK, FK>>
+    --
+    * cantidad_disponible : Integer
+  }
+
+  entity "RESERVA_ESPACIO" as RES {
+    * id_reserva : UUID <<PK>>
+    --
+    * id_solicitante : UUID <<REF externa>>
+    id_responsable : UUID (REF externa, opcional)
+    id_actividad : UUID (REF externa, opcional)
+    id_espacio : UUID (FK, opcional hasta asignar)
+    * tipo_actividad : TipoActividad
+    * fecha : Date
+    * hora_inicio : Time
+    * hora_fin : Time
+    * asistentes_previstos : Integer
+    * estado : EstadoReserva
+  }
+
+  entity "RESERVA_RECURSO" as RR {
+    * id_reserva : UUID <<PK, FK>>
+    * id_recurso : UUID <<PK, FK>>
+    --
+    * cantidad_requerida : Integer
+  }
+}
+
+USU ||--o{ RES : solicitante
+USU |o--o{ RES : responsable
+ACT |o--o{ RES : actividad vinculada
+ESP ||--o{ ER : dispone
+REC ||--o{ ER : recurso
+ESP |o--o{ RES : espacio asignado
+RES ||--o{ RR : solicita recursos
+REC ||--o{ RR : requerido
+
+note bottom of RES
+  Solicitud y asignación comparten un registro.
+  id_espacio es opcional mientras no se confirme.
+  Antes de asignar: validar traslape y aforo.
+  Una cancelación libera el horario sin borrar historial.
+end note
+
+note bottom of ER
+  La cantidad disponible no puede ser negativa.
+  El recurso solicitado no puede superar la cantidad
+  disponible en el espacio al confirmar la reserva.
+end note
+
+note bottom of ACT
+  USUARIO y ACTIVIDAD_ACADEMICA son referencias lógicas.
+  No se duplican tablas de otros módulos.
+end note
+@enduml

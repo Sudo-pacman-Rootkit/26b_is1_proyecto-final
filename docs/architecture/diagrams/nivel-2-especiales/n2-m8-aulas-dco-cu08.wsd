@@ -1,0 +1,76 @@
+@startuml UC08_Componentes_Modificar_Cancelar_Asignacion
+title Diagrama de Componentes - UC08: Modificar o cancelar asignación de espacio
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam queue {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores" {
+    [Navegador Web / App Móvil\n(Administrador / Coordinador)] as FrontEnd
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Asignación y Reservas\n(reserSvc1)] as ReserSvc
+    [Validador de Disponibilidad y Aforo\n(validSvc1)] as ValidSvc
+
+    interface "IValidacion\n(Solo si modifica)" as IVal
+    ValidSvc -up- IVal
+    ReserSvc ..> IVal : <<use>>
+
+    database "Base de Datos de\nInfraestructura" as DB
+    database "Caché de Horarios" as Cache
+    queue "Cola de Eventos" as Queue
+    [Servicio de Notificaciones] as NotifSvc
+}
+
+interface "API REST Gestión Reservas\n(PUT/DELETE /asignaciones/{id})" as API_Mod
+ReserSvc -up- API_Mod
+
+FrontEnd ..> API_Mod : HTTP/S (Reasignar horario/aula o liberar)
+
+ReserSvc --> DB : Actualiza parámetros o libera bloque
+ReserSvc --> Cache : Libera / actualiza disponibilidad en caché
+ReserSvc --> Queue : Publica evento de cambio o cancelación
+Queue --> NotifSvc : Notifica reubicación o cancelación
+
+note right of ReserSvc
+  Si se cancela, libera el aula
+  inmediatamente sin revalidar.
+end note
+
+@enduml
