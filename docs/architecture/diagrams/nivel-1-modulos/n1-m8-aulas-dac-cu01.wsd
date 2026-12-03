@@ -1,0 +1,33 @@
+@startuml n1_m8_aulas_dac_cu01
+title UC01 — Consultar aulas y recursos disponibles
+
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+start
+:Usuario (Alumno, Profesor o Administrador) — Abrir catálogo de espacios;
+:Sistema — Verificar identidad y permisos de consulta;
+if (¿Acceso autorizado?) then (Sí)
+  :Usuario — Indicar filtros opcionales\n(tipo, edificio, capacidad y recursos);
+  :Sistema — Consultar catálogo de espacios activos\ny recursos registrados;
+  if (¿Se encontraron espacios?) then (Sí)
+    :Sistema — Mostrar espacios con ubicación,\ncapacidad, estado y equipamiento;
+    :Usuario — Seleccionar espacio para ver detalles;
+    :Sistema — Mostrar ficha y recursos disponibles;
+  else (No)
+    :Sistema — Informar que no hay coincidencias\ny permitir ajustar filtros;
+  endif
+else (No)
+  :Sistema — Informar acceso no autorizado;
+endif
+stop
+@enduml

@@ -1,0 +1,57 @@
+@startuml Modulo8_Aulas_Estados
+title Diagrama de Estados - Ciclo de Vida de una Asignación / Reserva de Aula
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #F8F9FA
+    BorderColor #343A40
+    ArrowColor #212529
+}
+
+[*] --> Solicitada : Nueva solicitud de espacio\n(Profesor, Coordinador o Módulo Externo)
+
+state Solicitada {
+    Solicitada : **entry /** Registrar datos (fecha, bloque, aforo, recursos)
+}
+
+Solicitada --> ValidandoDisponibilidad : Iniciar verificación automática (UC7)
+
+state ValidandoDisponibilidad as "Validando Disponibilidad y Aforo" {
+    ValidandoDisponibilidad : **do /** Verificar traslapes de horario (RF-03)
+    ValidandoDisponibilidad : **do /** Verificar capacidad máxima / aforo (RF-04)
+}
+
+ValidandoDisponibilidad --> Rechazada : [Conflicto de horario O sobrecupo]
+ValidandoDisponibilidad --> Asignada : [Aula libre Y aforo válido (< 5s)]
+
+state Rechazada {
+    Rechazada : **entry /** Notificar motivo de rechazo\n(empalme o falta de cupo)
+}
+Rechazada --> [*]
+
+state Asignada {
+    Asignada : **entry /** Bloquear bloque horario en BD\n**entry /** Actualizar caché y publicar evento
+}
+
+Asignada --> ValidandoDisponibilidad : Modificar parámetros (UC8)\n[Cambio de horario, aula o grupo]
+Asignada --> Cancelada : Cancelar asignación (UC8)\n[Liberar aula]
+Asignada --> Activa : Llega fecha y hora de inicio
+
+state Activa {
+    Activa : **entry /** Espacio en uso\n(Clase regular, examen o evento)
+}
+
+Activa --> Cancelada : Suspensión extraordinaria /\nLiberación anticipada
+Activa --> Completada : Finaliza el bloque horario
+
+state Cancelada {
+    Cancelada : **entry /** Liberar bloque horario en BD\n**entry /** Notificar liberación de espacio
+}
+Cancelada --> [*]
+
+state Completada {
+    Completada : **entry /** Registrar historial de uso\n**entry /** Liberar aula para futuras asignaciones
+}
+Completada --> [*]
+
+@enduml

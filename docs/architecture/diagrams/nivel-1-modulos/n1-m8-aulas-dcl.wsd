@@ -1,0 +1,185 @@
+@startuml n1_m8_aulas_dcl
+
+title Diagrama de clases - Asignación de Aulas
+
+' Diseño visual igual al Módulo 5
+skinparam shadowing false
+skinparam backgroundColor White
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #356BA0
+skinparam DefaultFontColor #1F3246
+skinparam BorderColor #356BA0
+
+skinparam ClassBackgroundColor #DCEBFC
+skinparam ClassBorderColor #356BA0
+skinparam ClassFontColor #1F3246
+skinparam ClassHeaderBackgroundColor #C6DDF5
+
+skinparam NoteBackgroundColor #FFF0BD
+skinparam NoteBorderColor #DBA83F
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam padding 3
+
+left to right direction
+
+' ============================================
+' ENTIDADES PRINCIPALES
+' ============================================
+
+class Espacio {
+  +idEspacio: UUID
+  +clave: String
+  +nombre: String
+  +edificio: String
+  +tipo: TipoEspacio
+  +capacidadMaxima: int
+  +estado: EstadoEspacio
+  --
+  +registrar(): void
+  +actualizar(): void
+  +darDeBaja(): void
+}
+
+class Recurso {
+  +idRecurso: UUID
+  +nombre: String
+  +descripcion: String
+}
+
+class RecursoEspacio {
+  +cantidad: int
+}
+
+class ReservaEspacio {
+  +idReserva: UUID
+  +fecha: Date
+  +horaInicio: Time
+  +horaFin: Time
+  +asistentesPrevistos: int
+  +estado: EstadoReserva
+  --
+  +solicitar(): void
+  +asignar(): void
+  +modificar(): void
+  +cancelar(): void
+  +activar(): void
+  +completar(): void
+}
+
+' ============================================
+' SERVICIOS DEL MODULO
+' ============================================
+
+class GestorInfraestructura {
+  +registrarEspacio(datos): Resultado
+  +actualizarRecursos(id, datos): Resultado
+}
+
+class ServicioConsulta {
+  +consultarEspacios(filtro): Lista
+  +consultarHorarios(espacio, fecha): Lista
+}
+
+class GestorReservas {
+  +solicitarEspacio(datos): Resultado
+  +asignarEspacio(id, espacio): Resultado
+  +modificarReserva(id, datos): Resultado
+  +cancelarReserva(id): Resultado
+}
+
+class ValidadorDisponibilidad {
+  +verificarTraslapes(espacio, intervalo): boolean
+  +verificarAforo(espacio, asistentes): boolean
+}
+
+' ============================================
+' REFERENCIAS EXTERNAS
+' ============================================
+
+class ReferenciaUsuario <<externo>> {
+  +idUsuario: UUID
+}
+
+class ReferenciaActividad <<externo>> {
+  +idActividad: UUID
+  +tipoActividad: String
+}
+
+' ============================================
+' ENUMERACIONES
+' ============================================
+
+enum TipoEspacio {
+  Aula
+  Auditorio
+  Laboratorio
+  Otro
+}
+
+enum EstadoEspacio {
+  Disponible
+  NoDisponible
+  Inactivo
+}
+
+enum EstadoReserva {
+  Solicitada
+  ValidandoDisponibilidad
+  Rechazada
+  Asignada
+  Activa
+  Cancelada
+  Completada
+}
+
+' ============================================
+' RELACIONES
+' ============================================
+
+Espacio "1" o-- "0..*" RecursoEspacio : dispone
+Recurso "1" -- "0..*" RecursoEspacio : catalogado en
+
+ReservaEspacio "0..*" --> "0..1" Espacio : espacio asignado
+
+GestorInfraestructura ..> Espacio : administra
+GestorInfraestructura ..> RecursoEspacio : actualiza
+
+ServicioConsulta ..> Espacio : consulta
+ServicioConsulta ..> ReservaEspacio : consulta
+
+GestorReservas ..> ReservaEspacio : administra
+GestorReservas ..> ValidadorDisponibilidad : utiliza
+
+Espacio --> TipoEspacio
+Espacio --> EstadoEspacio
+ReservaEspacio --> EstadoReserva
+
+ReservaEspacio --> ReferenciaUsuario : solicitante
+ReservaEspacio --> ReferenciaActividad : actividad
+
+' ============================================
+' NOTAS
+' ============================================
+
+note bottom of ReservaEspacio
+  En Solicitada o Rechazada puede no existir
+  un espacio asignado definitivo.
+
+  En Asignada y Activa debe existir
+  un espacio y horario válidos.
+
+  Los estados reflejan el diagrama
+  de ciclo de vida de la reserva.
+end note
+
+note bottom of ReferenciaUsuario
+  Referencias a información de otros módulos.
+  No se duplican sus entidades completas.
+end note
+
+@enduml

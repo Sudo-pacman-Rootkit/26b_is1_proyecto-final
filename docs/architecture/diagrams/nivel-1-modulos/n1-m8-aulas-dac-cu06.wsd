@@ -1,0 +1,37 @@
+@startuml n1_m8_aulas_dac_cu06
+title UC06 — Asignar y coordinar espacios
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador / Coordinador — Seleccionar solicitud o actividad;
+:Administrador / Coordinador — Proponer aula, fecha y horario;
+:Sistema — Comprobar datos y estado de la solicitud;
+if (¿Propuesta válida?) then (Sí)
+  :Sistema — Ejecutar UC07 Validar disponibilidad y aforo;
+  if (¿Aula libre y aforo permitido?) then (Sí)
+    :Sistema — Guardar asignación y bloquear horario;
+    if (¿Asignación guardada?) then (Sí)
+      :Sistema — Actualizar ocupación y publicar evento;
+      :Sistema — Confirmar aula y horario al coordinador;
+    else (No)
+      :Sistema — Informar error de guardado;
+      :Sistema — Mantener solicitud sin asignación confirmada;
+    endif
+  else (No)
+    :Sistema — Informar empalme o sobrecupo;
+    :Sistema — Solicitar otra aula o un nuevo horario;
+  endif
+else (No)
+  :Sistema — Informar datos incompletos o inválidos;
+endif
+stop
+@enduml
