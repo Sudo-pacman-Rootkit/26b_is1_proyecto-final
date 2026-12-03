@@ -60,12 +60,12 @@ skinparam ranksep 35
 actor "Administrador\nescolar" as Admin
 actor "Profesor" as Prof
 rectangle "Módulo Profesores" {
- usecase "UC1\nRegistrar profesor" as UC1
- usecase "UC2\nConsultar profesores" as UC2
- usecase "UC3\nModificar datos\ndel profesor" as UC3
- usecase "UC4\nDar de baja profesor" as UC4
- usecase "UC5\nConsultar perfil propio" as UC5
- usecase "UC6\nActualizar datos\npersonales" as UC6
+ usecase "CU-01\nRegistrar profesor" as UC1
+ usecase "CU-02\nConsultar profesores" as UC2
+ usecase "CU-03\nModificar datos\ndel profesor" as UC3
+ usecase "CU-04\nDar de baja profesor" as UC4
+ usecase "CU-05\nConsultar perfil propio" as UC5
+ usecase "CU-06\nActualizar datos\npersonales" as UC6
 }
 Admin -- UC1
 Admin -- UC2
