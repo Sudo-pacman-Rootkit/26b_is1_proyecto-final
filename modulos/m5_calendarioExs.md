@@ -11,19 +11,20 @@
 2. [Objetivo y alcance](#2-objetivo-y-alcance)
 3. [Requerimientos funcionales](#3-requerimientos-funcionales)
 4. [Actores y tabla de permisos](#4-actores-y-tabla-de-permisos)
-5. [Diagrama de casos de uso](#5-diagrama-de-casos-de-uso)
-6. [Diagramas de contexto](#6-diagramas-de-contexto)
-7. [Diagramas de componentes](#7-diagramas-de-componentes)
+5. [Diagramas de contexto](#5-diagramas-de-contexto)
+6. [Diagrama de casos de uso](#6-diagrama-de-casos-de-uso)
+7. [Diagramas de actividades](#7-diagramas-de-actividades)
 8. [Diagramas de secuencia](#8-diagramas-de-secuencia)
-9. [Diagramas de estados](#9-diagramas-de-estados)
-10. [Diagramas de actividades](#10-diagramas-de-actividades)
-11. [Diagrama de clases](#11-diagrama-de-clases)
+9. [Diagramas de componentes](#9-diagramas-de-componentes)
+10. [Diagrama de clases](#10-diagrama-de-clases)
+11. [Diagramas de estados](#11-diagramas-de-estados)
 12. [Modelo entidad-relación](#12-modelo-entidad-relación)
 13. [Datos, metadatos y reglas](#13-datos-metadatos-y-reglas)
 14. [Relación con otros módulos](#14-relación-con-otros-módulos)
 15. [Coherencia del diseño](#15-coherencia-del-diseño)
 16. [Glosario y abreviaturas](#16-glosario-y-abreviaturas)
 17. [Requerimientos no funcionales](#17-requerimientos-no-funcionales)
+
 
 ## 1. Resumen
 El **Módulo de Calendario de Exámenes** es la base para la planificación, organización y publicación de las evaluaciones académicas dentro del sistema de control escolar universitario. Su objetivo principal es automatizar y gestionar la programación de los diferentes tipos de evaluaciones (parciales, ordinarios, extraordinarios y título de suficiencia), garantizando la disponibilidad de aulas, evitando el traslape de horarios para alumnos y docentes, y facilitando la consulta centralizada en tiempo real.
@@ -80,29 +81,10 @@ Comprende la definición de periodos de evaluación, asignación de fechas, hora
 
 Las operaciones requieren autenticación y la comprobación del rol y del registro al que se accede. La matriz es específica del Módulo 5; el README general debe contener la matriz de **roles frente a módulos** del sistema completo.
 
-## 5. Diagrama de casos de uso
 
-El diagrama presenta nueve casos de uso del Calendario de Exámenes. El Administrador / Coordinador configura ventanas de evaluación, programa, modifica, cancela y publica. El alumno consulta su calendario personal, mientras que el profesor o aplicador consulta su calendario de exámenes y las listas de asistencia.
-
-![Diagrama de casos de uso del Módulo 5. Calendario de Exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcu.png)
-
-**Código fuente UML:** [casos_uso.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcu.wsd)
-
-### Descripción
-- **UC1. Definir ventanas de evaluación:** Permite al Administrador / Coordinador establecer y gestionar las fechas habilitadas para cada tipo de examen dentro del periodo escolar vigente; no administra la creación del periodo escolar.
-- **UC2. Asignar fecha, horario y aula:** Permite al Administrador / Coordinador programar un examen seleccionando asignatura, grupo, tipo de evaluación, profesor o aplicador, fecha, hora y aula. Incluye la validación de conflictos (UC3).
-- **UC3. Validar conflictos de programación (`<<include>>`):** Comprueba traslapes de alumnos y profesores, además de la disponibilidad y el aforo del aula. Se ejecuta desde UC2 y UC4; no requiere un actor humano propio.
-- **UC4. Modificar programación de examen:** Permite actualizar una programación existente previa comprobación de permisos, estado y conflictos (UC3), coordinando los cambios de reserva con Aulas y Grupos.
-- **UC5. Cancelar programación de examen:** Permite cancelar un examen vigente, conservar su historial y liberar la reserva de espacio asociada. No incluye la validación de traslapes de UC3.
-- **UC6. Publicar calendario de exámenes:** Permite al Administrador / Coordinador hacer visibles las programaciones válidas y autorizadas para los usuarios que correspondan.
-- **UC7. Consultar calendario personal de exámenes:** Permite al alumno visualizar las evaluaciones publicadas de las asignaturas y grupos en los que está inscrito.
-- **UC8. Consultar calendario de aplicación de exámenes:** Permite al profesor o aplicador visualizar los exámenes publicados en los que participa como responsable.
-- **UC9. Consultar lista de asistencia:** Permite al profesor o aplicador consultar los alumnos asociados a uno de sus exámenes y su habilitación, cuando la información necesaria esté disponible.
-
-
-## 6. Diagramas de contexto
+## 5. Diagramas de contexto
 ![ Diagramas de Contexto (Nivel 0 y Nivel 1) Módulo 5. Calendario de Exámenes](../docs/architecture/diagrams/nivel-0-contexto/n0-m5-sistema-contexto.png)
-**Código fuente UML:** [m5_CalendarioExs_contexto.wsd](../docs/architecture/diagrams/nivel-0-contexto/n0-m5-sistema-contexto.wsd)
+**Código fuente UML:** [n0-m5-sistema-contexto.wsd](../docs/architecture/diagrams/nivel-0-contexto/n0-m5-sistema-contexto.wsd)
 
 
 ### Descripción
@@ -135,88 +117,110 @@ El diagrama presenta nueve casos de uso del Calendario de Exámenes. El Administ
 * **Cola de Mensajes & Notificaciones:** Asincroniza la entrega de eventos hacia el Servicio de Notificaciones.
 
 
-## 7. Diagramas de componentes
-Uno por cada caso de uso
+## 6. Diagrama de casos de uso
+
+El diagrama presenta nueve casos de uso del Calendario de Exámenes. El Administrador / Coordinador configura ventanas de evaluación, programa, modifica, cancela y publica. El alumno consulta su calendario personal, mientras que el profesor o aplicador consulta su calendario de exámenes y las listas de asistencia.
+
+![Diagrama de casos de uso del Módulo 5. Calendario de Exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcu.png)
+
+**Código fuente UML:** [n1-m5-calendario-dcu.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcu.wsd)
+
+### Descripción
+- **UC1. Definir ventanas de evaluación:** Permite al Administrador / Coordinador establecer y gestionar las fechas habilitadas para cada tipo de examen dentro del periodo escolar vigente; no administra la creación del periodo escolar.
+- **UC2. Asignar fecha, horario y aula:** Permite al Administrador / Coordinador programar un examen seleccionando asignatura, grupo, tipo de evaluación, profesor o aplicador, fecha, hora y aula. Incluye la validación de conflictos (UC3).
+- **UC3. Validar conflictos de programación (`<<include>>`):** Comprueba traslapes de alumnos y profesores, además de la disponibilidad y el aforo del aula. Se ejecuta desde UC2 y UC4; no requiere un actor humano propio.
+- **UC4. Modificar programación de examen:** Permite actualizar una programación existente previa comprobación de permisos, estado y conflictos (UC3), coordinando los cambios de reserva con Aulas y Grupos.
+- **UC5. Cancelar programación de examen:** Permite cancelar un examen vigente, conservar su historial y liberar la reserva de espacio asociada. No incluye la validación de traslapes de UC3.
+- **UC6. Publicar calendario de exámenes:** Permite al Administrador / Coordinador hacer visibles las programaciones válidas y autorizadas para los usuarios que correspondan.
+- **UC7. Consultar calendario personal de exámenes:** Permite al alumno visualizar las evaluaciones publicadas de las asignaturas y grupos en los que está inscrito.
+- **UC8. Consultar calendario de aplicación de exámenes:** Permite al profesor o aplicador visualizar los exámenes publicados en los que participa como responsable.
+- **UC9. Consultar lista de asistencia:** Permite al profesor o aplicador consultar los alumnos asociados a uno de sus exámenes y su habilitación, cuando la información necesaria esté disponible.
+
+
+## 7. Diagramas de actividades
+
+Los siguientes diagramas describen el flujo de trabajo y los caminos alternativos de los **nueve casos de uso**. Los actores y los servicios son conceptuales: el proyecto documenta el diseño, no una implementación operativa. Los diagramas de contexto existentes no se modifican.
 
 ### UC01. Definir ventanas de evaluación
 
-**Descripción:** Muestra la interfaz de administración, el gestor de ventanas y sus dependencias de Periodos Escolares y Catálogo de Exámenes para registrar fechas válidas.
+**Descripción:** El Administrador / Coordinador consulta el periodo escolar y los tipos de examen. Puede guardar la ventana como borrador o validarla; solo una ventana autorizada y dentro del intervalo previsto pasa a habilitada.
 
-![Diagrama de componentes UC01 - Definir ventanas de evaluación](../docs/architecture/diagrams/nivel-2-especiales/n1-m5-calendario-dco-cu01.png)
+![Diagrama de actividades UC01 - Definir ventanas de evaluación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu01.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu01.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu01.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu01.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu01.wsd)
 
 
 ### UC02. Asignar fecha, horario y aula
 
-**Descripción:** Describe los componentes que consultan asignaturas, inscripciones, profesores y aulas para programar el examen, previa validación de conflictos.
+**Descripción:** El Administrador / Coordinador selecciona la evaluación, el grupo, el aplicador y el espacio. El sistema utiliza UC03, reserva el aula con el módulo responsable y registra el examen; si falla el registro, se solicita liberar la reserva.
 
-![Diagrama de componentes UC02 - Asignar fecha, horario y aula](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu02.png)
+![Diagrama de actividades UC02 - Asignar fecha, horario y aula](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu02.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu02.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu02.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu02.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu02.wsd)
 
 
 ### UC03. Validar conflictos de programación
 
-**Descripción:** Representa las dependencias del validador para comprobar solapamientos de alumnos y profesores, así como disponibilidad y aforo de aulas.
+**Descripción:** Este proceso interno es incluido por UC02 y UC04. Compara exámenes vigentes de alumnos y aplicadores, consulta inscritos y pide a Aulas y Grupos validar disponibilidad y aforo.
 
-![Diagrama de componentes UC03 - Validar conflictos de programación](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu03.png)
+![Diagrama de actividades UC03 - Validar conflictos de programación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu03.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu03.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu03.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu03.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu03.wsd)
 
 
 ### UC04. Modificar programación de examen
 
-**Descripción:** Expone cómo el gestor recupera un examen, valida el cambio y coordina la actualización de su reserva de aula.
+**Descripción:** El Administrador / Coordinador consulta el registro actual, propone cambios y vuelve a validar conflictos. La actualización de la reserva y la de la programación se coordinan para evitar inconsistencias.
 
-![Diagrama de componentes UC04 - Modificar programación de examen](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu04.png)
+![Diagrama de actividades UC04 - Modificar programación de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu04.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu04.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu04.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu04.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu04.wsd)
 
 
 ### UC05. Cancelar programación de examen
 
-**Descripción:** Identifica los componentes que registran la cancelación y solicitan liberar la reserva correspondiente, conservando historial.
+**Descripción:** El Administrador / Coordinador cancela un examen aún vigente. El examen permanece registrado con estado Cancelado y se solicita liberar la reserva del aula; si falla la liberación se informa para su conciliación, sin validar traslapes nuevos.
 
-![Diagrama de componentes UC05 - Cancelar programación de examen](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu05.png)
+![Diagrama de actividades UC05 - Cancelar programación de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu05.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu05.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu05.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu05.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu05.wsd)
 
 
 ### UC06. Publicar calendario de exámenes
 
-**Descripción:** Muestra el proceso de revisión y publicación de exámenes programados mediante el gestor y el repositorio.
+**Descripción:** La coordinación selecciona exámenes programados. El sistema comprueba sus datos y la reserva, cambia su estado a Publicado y habilita la consulta para alumnos y aplicadores autorizados.
 
-![Diagrama de componentes UC06 - Publicar calendario de exámenes](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu06.png)
+![Diagrama de actividades UC06 - Publicar calendario de exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu06.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu06.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu06.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu06.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu06.wsd)
 
 
-### UC07. Consultar calendario personal
+### UC07. Consultar calendario personal de exámenes
 
-**Descripción:** Presenta los componentes que consultan la carga inscrita del alumno y filtran sus exámenes publicados.
+**Descripción:** El alumno autenticado obtiene únicamente los exámenes publicados vinculados a los grupos en los que está inscrito. El resultado puede ser una agenda vacía.
 
-![Diagrama de componentes UC07 - Consultar calendario personal](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu07.png)
+![Diagrama de actividades UC07 - Consultar calendario personal de exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu07.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu07.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu07.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu07.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu07.wsd)
 
 
 ### UC08. Consultar calendario del aplicador
 
-**Descripción:** Identifica la interfaz y el servicio que recuperan los exámenes publicados asignados al profesor o aplicador.
+**Descripción:** El profesor o aplicador consulta exclusivamente las evaluaciones publicadas que tiene asignadas. La agenda incluye grupo, asignatura, fecha, horario y aula.
 
-![Diagrama de componentes UC08 - Consultar calendario del aplicador](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu08.png)
+![Diagrama de actividades UC08 - Consultar calendario del aplicador](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu08.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu08.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu08.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu08.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu08.wsd)
 
 
 ### UC09. Consultar lista de asistencia
 
-**Descripción:** Expone la consulta de exámenes asignados y de alumnos inscritos, así como la verificación de requisitos de presentación.
+**Descripción:** El profesor selecciona un examen asignado. El sistema verifica autorización, consulta los inscritos y los criterios vigentes de elegibilidad; muestra la lista sin registrar asistencia ni calificaciones.
 
-![Diagrama de componentes UC09 - Consultar lista de asistencia](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu09.png)
+![Diagrama de actividades UC09 - Consultar lista de asistencia](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu09.png)
 
-**Código fuente UML:** [n2-m5-calendario-dco-cu09.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu09.wsd)
+**Código fuente UML:** [n1-m5-calendario-dac-cu09.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu09.wsd)
+
 
 ## 8. Diagramas de secuencia 
 Uno por caso de uso
@@ -302,114 +306,91 @@ Uno por caso de uso
 **Código fuente UML:** [n1-m5-calendario-dse-cu09.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dse-cu09.wsd)
 
 
-## 9. Diagramas de estados
-
-### Estado de ExamenProgramado
-
-## Descripción
-Incluye **Sin programar**, para una evaluación prevista aún sin fecha ni aula. Las transiciones posteriores contemplan programación, publicación, aplicación y cancelación.
-
-![Estados de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-examen.png)
-
-**Código fuente UML:** [n1-m5-calendario-des-examen.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-examen.wsd)
-
-
-### Estado de VentanaEvaluacion
-
-## Descripción 
-Distingue **Borrador** de **Configurada**. Guardar fechas no equivale a habilitar una ventana; se requiere autorización y que llegue la fecha de inicio.
-
-![Estados de ventana de evaluación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-ventana.png)
-
-**Código fuente UML:** [n1-m5-calendario-des-ventana.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-ventana.wsd)
-
-
-## 10. Diagramas de actividades
-
-Los siguientes diagramas describen el flujo de trabajo y los caminos alternativos de los **nueve casos de uso**. Los actores y los servicios son conceptuales: el proyecto documenta el diseño, no una implementación operativa. Los diagramas de contexto existentes no se modifican.
+## 9. Diagramas de componentes
+Uno por cada caso de uso
 
 ### UC01. Definir ventanas de evaluación
 
-**Descripción:** El Administrador / Coordinador consulta el periodo escolar y los tipos de examen. Puede guardar la ventana como borrador o validarla; solo una ventana autorizada y dentro del intervalo previsto pasa a habilitada.
+**Descripción:** Muestra la interfaz de administración, el gestor de ventanas y sus dependencias de Periodos Escolares y Catálogo de Exámenes para registrar fechas válidas.
 
-![Diagrama de actividades UC01 - Definir ventanas de evaluación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu01.png)
+![Diagrama de componentes UC01 - Definir ventanas de evaluación](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu01.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu01.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu01.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu01.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu01.wsd)
 
 
 ### UC02. Asignar fecha, horario y aula
 
-**Descripción:** El Administrador / Coordinador selecciona la evaluación, el grupo, el aplicador y el espacio. El sistema utiliza UC03, reserva el aula con el módulo responsable y registra el examen; si falla el registro, se solicita liberar la reserva.
+**Descripción:** Describe los componentes que consultan asignaturas, inscripciones, profesores y aulas para programar el examen, previa validación de conflictos.
 
-![Diagrama de actividades UC02 - Asignar fecha, horario y aula](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu02.png)
+![Diagrama de componentes UC02 - Asignar fecha, horario y aula](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu02.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu02.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu02.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu02.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu02.wsd)
 
 
 ### UC03. Validar conflictos de programación
 
-**Descripción:** Este proceso interno es incluido por UC02 y UC04. Compara exámenes vigentes de alumnos y aplicadores, consulta inscritos y pide a Aulas y Grupos validar disponibilidad y aforo.
+**Descripción:** Representa las dependencias del validador para comprobar solapamientos de alumnos y profesores, así como disponibilidad y aforo de aulas.
 
-![Diagrama de actividades UC03 - Validar conflictos de programación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu03.png)
+![Diagrama de componentes UC03 - Validar conflictos de programación](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu03.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu03.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu03.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu03.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu03.wsd)
 
 
 ### UC04. Modificar programación de examen
 
-**Descripción:** El Administrador / Coordinador consulta el registro actual, propone cambios y vuelve a validar conflictos. La actualización de la reserva y la de la programación se coordinan para evitar inconsistencias.
+**Descripción:** Expone cómo el gestor recupera un examen, valida el cambio y coordina la actualización de su reserva de aula.
 
-![Diagrama de actividades UC04 - Modificar programación de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu04.png)
+![Diagrama de componentes UC04 - Modificar programación de examen](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu04.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu04.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu04.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu04.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu04.wsd)
 
 
 ### UC05. Cancelar programación de examen
 
-**Descripción:** El Administrador / Coordinador cancela un examen aún vigente. El examen permanece registrado con estado Cancelado y se solicita liberar la reserva del aula; si falla la liberación se informa para su conciliación, sin validar traslapes nuevos.
+**Descripción:** Identifica los componentes que registran la cancelación y solicitan liberar la reserva correspondiente, conservando historial.
 
-![Diagrama de actividades UC05 - Cancelar programación de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu05.png)
+![Diagrama de componentes UC05 - Cancelar programación de examen](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu05.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu05.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu05.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu05.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu05.wsd)
 
 
 ### UC06. Publicar calendario de exámenes
 
-**Descripción:** La coordinación selecciona exámenes programados. El sistema comprueba sus datos y la reserva, cambia su estado a Publicado y habilita la consulta para alumnos y aplicadores autorizados.
+**Descripción:** Muestra el proceso de revisión y publicación de exámenes programados mediante el gestor y el repositorio.
 
-![Diagrama de actividades UC06 - Publicar calendario de exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu06.png)
+![Diagrama de componentes UC06 - Publicar calendario de exámenes](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu06.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu06.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu06.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu06.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu06.wsd)
 
 
-### UC07. Consultar calendario personal de exámenes
+### UC07. Consultar calendario personal
 
-**Descripción:** El alumno autenticado obtiene únicamente los exámenes publicados vinculados a los grupos en los que está inscrito. El resultado puede ser una agenda vacía.
+**Descripción:** Presenta los componentes que consultan la carga inscrita del alumno y filtran sus exámenes publicados.
 
-![Diagrama de actividades UC07 - Consultar calendario personal de exámenes](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu07.png)
+![Diagrama de componentes UC07 - Consultar calendario personal](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu07.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu07.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu07.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu07.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu07.wsd)
 
 
 ### UC08. Consultar calendario del aplicador
 
-**Descripción:** El profesor o aplicador consulta exclusivamente las evaluaciones publicadas que tiene asignadas. La agenda incluye grupo, asignatura, fecha, horario y aula.
+**Descripción:** Identifica la interfaz y el servicio que recuperan los exámenes publicados asignados al profesor o aplicador.
 
-![Diagrama de actividades UC08 - Consultar calendario del aplicador](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu08.png)
+![Diagrama de componentes UC08 - Consultar calendario del aplicador](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu08.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu08.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu08.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu08.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu08.wsd)
 
 
 ### UC09. Consultar lista de asistencia
 
-**Descripción:** El profesor selecciona un examen asignado. El sistema verifica autorización, consulta los inscritos y los criterios vigentes de elegibilidad; muestra la lista sin registrar asistencia ni calificaciones.
+**Descripción:** Expone la consulta de exámenes asignados y de alumnos inscritos, así como la verificación de requisitos de presentación.
 
-![Diagrama de actividades UC09 - Consultar lista de asistencia](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu09.png)
+![Diagrama de componentes UC09 - Consultar lista de asistencia](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu09.png)
 
-**Código fuente UML:** [n1-m5-calendario-dac-cu09.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dac-cu09.wsd)
+**Código fuente UML:** [n2-m5-calendario-dco-cu09.wsd](../docs/architecture/diagrams/nivel-2-especiales/n2-m5-calendario-dco-cu09.wsd)
 
 
-## 11. Diagrama de clases
+## 10. Diagrama de clases
 
 Representa **VentanaEvaluacion** y **ExamenProgramado** como clases persistentes del módulo; **GestorProgramacion**, **ValidadorConflictos** y **ServicioConsulta** describen responsabilidades de coordinación. Los catálogos externos se incluyen solo como referencias de integración.
 
@@ -420,6 +401,28 @@ Representa **VentanaEvaluacion** y **ExamenProgramado** como clases persistentes
 ![Clases del módulo calendario](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcl.png)
 
 **Código fuente UML:** [n1-m5-calendario-dcl.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-dcl.wsd)
+
+
+## 11. Diagramas de estados
+
+### Estado de ExamenProgramado
+
+#### Descripción
+Incluye **Sin programar**, para una evaluación prevista aún sin fecha ni aula. Las transiciones posteriores contemplan programación, publicación, aplicación y cancelación.
+
+![Estados de examen](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-examen.png)
+
+**Código fuente UML:** [n1-m5-calendario-des-examen.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-examen.wsd)
+
+
+### Estado de VentanaEvaluacion
+
+#### Descripción 
+Distingue **Borrador** de **Configurada**. Guardar fechas no equivale a habilitar una ventana; se requiere autorización y que llegue la fecha de inicio.
+
+![Estados de ventana de evaluación](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-ventana.png)
+
+**Código fuente UML:** [n1-m5-calendario-des-ventana.wsd](../docs/architecture/diagrams/nivel-1-modulos/n1-m5-calendario-des-ventana.wsd)
 
 
 ## 12. Modelo entidad-relación
