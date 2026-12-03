@@ -95,7 +95,7 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 - 
 - [Módulo 2: Inscripciones](modulos/m2_inscripciones.md)
 - 
-- [Módulo 4: Asignaturas/Materias](./modulos/m4_asignaturas.md)
+- [Módulo 4: Asignaturas/Materias](./docs/modulos/m4_asignaturas.md)
 - [Módulo 5: Calendario de Exámenes](./modulos/m5_calendarioExs.md)
 -
 -
