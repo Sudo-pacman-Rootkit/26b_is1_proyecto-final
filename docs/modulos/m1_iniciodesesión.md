@@ -45,9 +45,9 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 ## 4. Casos de Uso del Módulo
 
 ### Diagrama de Casos de Uso
-![Diagrama de Casos de Uso - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_CasosDeUso.png)
+![Diagrama de Casos de Uso - Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_CasosDeUso.png)
 
-[Fuente editable · Casos de uso de Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_iniciodesion_casos_uso.wsd)
+[Fuente editable · Casos de uso de Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_iniciodesion_casos_uso.wsd)
 
 ---
 
@@ -107,14 +107,14 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 ## 5. Diagramas de Contexto
 
 ### Diagrama de Contexto Nivel 0
-![Diagrama de Contexto Nivel 0 - Inicio de Sesión](../docs/architecture/diagrams/nivel-0-contexto/e1_m1_Contexto_N0.png)
+![Diagrama de Contexto Nivel 0 - Inicio de Sesión](../architecture/diagrams/nivel-0-contexto/e1_m1_Contexto_N0.png)
 
-[Fuente editable · Contexto Nivel 0 de Inicio de Sesión](../docs/architecture/diagrams/nivel-0-contexto/e1_m1_contexto_n0.wsd‎)
+[Fuente editable · Contexto Nivel 0 de Inicio de Sesión](../architecture/diagrams/nivel-0-contexto/e1_m1_contexto_n0.wsd)
 
 ### Diagrama de Contexto Nivel 1
-![Diagrama de Contexto Nivel 1 - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Contexto_N1.png)
+![Diagrama de Contexto Nivel 1 - Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Contexto_N1.png)
 
-[Fuente editable · Contexto Nivel 1 de Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_contexto_n1.wsd)
+[Fuente editable · Contexto Nivel 1 de Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_contexto_n1.wsd)
 
 ---
 
@@ -122,9 +122,9 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 
 Modela la estructura estática del módulo, incluyendo los atributos y métodos de `Usuario`, la gestión de instancias en `Sesion`, la lógica central en `ControladorAutenticacion` y el historial de auditoría en `BitacoraAcceso`.
 
-![Diagrama de Clases - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Clases_Inicio_Sesion.png)
+![Diagrama de Clases - Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Clases_Inicio_Sesion.png)
 
-[Fuente editable · Diagrama de Clases de Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_clases_inicio_sesion.wsd)
+[Fuente editable · Diagrama de Clases de Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_clases_inicio_sesion.wsd)
 
 ---
 
@@ -133,88 +133,88 @@ Modela la estructura estática del módulo, incluyendo los atributos y métodos 
 ### 7.1 Estados de la Cuenta de Usuario
 Modela el ciclo de vida de la cuenta dentro del alcance del módulo, iniciando en estado `Habilitada` (con los subestados `SinSesionActiva` y `ConSesionActiva`) y contemplando las transiciones hacia `Bloqueada`, `EnRecuperacion` y `Deshabilitada`.
 
-![Diagrama de Estados - Cuenta de Usuario](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Estados1_CuentaDeUsuario.png)
+![Diagrama de Estados - Cuenta de Usuario](../architecture/diagrams/nivel-1-modulos/e1_m1_Estados1_CuentaDeUsuario.png)
 
-[Fuente editable · Estados de la Cuenta de Usuario](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Estados_CuentaDeUsuario.wsd)
+[Fuente editable · Estados de la Cuenta de Usuario](../architecture/diagrams/nivel-1-modulos/e1_m1_Estados_CuentaDeUsuario.wsd)
 
 ### 7.2 Estados de la Sesión de Usuario
 Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, pasando por `Autenticando` y `Activa`, hasta su finalización en `Cerrada` o `Expirada`.
 
-![Diagrama de Estados - Sesión de Usuario](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Estados_InicioDeSesion.png)
+![Diagrama de Estados - Sesión de Usuario](../architecture/diagrams/nivel-1-modulos/e1_m1_Estados_InicioDeSesion.png)
 
-[Fuente editable · Estados de la Sesión de Usuario](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Estados_InicioDeSesion.wsd)
+[Fuente editable · Estados de la Sesión de Usuario](../architecture/diagrams/nivel-1-modulos/e1_m1_Estados_InicioDeSesion.wsd)
 
 ---
 
 ## 8. Diagramas de Secuencia
 
 ### 8.1 Secuencia UC-01: Iniciar Sesión
-![Diagrama de Secuencia - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Iniciar_Sesion.png)
+![Diagrama de Secuencia - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Iniciar_Sesion.png)
 
-[Fuente editable · Secuencia Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_iniciar_sesion.wsd)
+[Fuente editable · Secuencia Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_iniciar_sesion.wsd)
 
 ### 8.2 Secuencia UC-02: Cerrar Sesión
-![Diagrama de Secuencia - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Cerrar_Sesion.png)
+![Diagrama de Secuencia - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Cerrar_Sesion.png)
 
-[Fuente editable · Secuencia Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_cerrar_sesion.wsd)
+[Fuente editable · Secuencia Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_cerrar_sesion.wsd)
 
 ### 8.3 Secuencia UC-03: Cambiar Contraseña
-![Diagrama de Secuencia - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Cambiar_Contraseña.png)
+![Diagrama de Secuencia - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Cambiar_Contraseña.png)
 
-[Fuente editable · Secuencia Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_cambiar_contrasena.wsd)
+[Fuente editable · Secuencia Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_cambiar_contrasena.wsd)
 
 ### 8.4 Secuencia UC-04: Recuperar Contraseña
-![Diagrama de Secuencia - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Recuperar_Contraseña.png)
+![Diagrama de Secuencia - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Secuencia_Recuperar_Contraseña.png)
 
-[Fuente editable · Secuencia Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_recuperar_contrasena.wsd)
+[Fuente editable · Secuencia Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_secuencia_recuperar_contrasena.wsd)
 
 ---
 
 ## 9. Diagramas de Actividades
 
 ### 9.1 Actividad UC-01: Iniciar Sesión
-![Diagrama de Actividades - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Iniciar_Sesion.png)
+![Diagrama de Actividades - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Iniciar_Sesion.png)
 
-[Fuente editable · Actividad Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_actividad_iniciar_sesion.wsd)
+[Fuente editable · Actividad Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_iniciar_sesion.wsd)
 
 ### 9.2 Actividad UC-02: Cerrar Sesión
-![Diagrama de Actividades - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Cerrar_Sesion.png)
+![Diagrama de Actividades - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Cerrar_Sesion.png)
 
-[Fuente editable · Actividad Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_actividad_cerrar_sesion.wsd)
+[Fuente editable · Actividad Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_cerrar_sesion.wsd)
 
 ### 9.3 Actividad UC-03: Cambiar Contraseña
-![Diagrama de Actividades - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Cambiar_Contraseña.png)
+![Diagrama de Actividades - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Cambiar_Contraseña.png)
 
-[Fuente editable · Actividad Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_actividad_cambiar_contrasena.wsd)
+[Fuente editable · Actividad Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_cambiar_contrasena.wsd)
 
 ### 9.4 Actividad UC-04: Recuperar Contraseña
-![Diagrama de Actividades - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Recuperar_Contraseña.png)
+![Diagrama de Actividades - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Recuperar_Contraseña.png)
 
-[Fuente editable · Actividad Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Actividad_Recuperar_Contraseña.png)
+[Fuente editable · Actividad Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_actividad_recuperar_contrasena.ws)
 
 ---
 
 ## 10. Diagramas de Componentes
 
 ### 10.1 Componentes UC-01: Iniciar Sesión
-![Diagrama de Componentes - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Iniciar_Sesion.png)
+![Diagrama de Componentes - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Iniciar_Sesion.png)
 
-[Fuente editable · Componentes Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_componentes_iniciar_sesion.wsd)
+[Fuente editable · Componentes Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_componentes_iniciar_sesion.wsd)
 
 ### 10.2 Componentes UC-02: Cerrar Sesión
-![Diagrama de Componentes - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Cerrar_Sesion.png)
+![Diagrama de Componentes - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Cerrar_Sesion.png)
 
-[Fuente editable · Componentes Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_componentes_cerrar_sesion.wsd)
+[Fuente editable · Componentes Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/e1_m1_componentes_cerrar_sesion.wsd)
 
 ### 10.3 Componentes UC-03: Cambiar Contraseña
-![Diagrama de Componentes - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Cambiar_Contraseña.png)
+![Diagrama de Componentes - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Cambiar_Contraseña.png)
 
-[Fuente editable · Componentes Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_componentes_cambiar_contrasena.wsd)
+[Fuente editable · Componentes Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_componentes_cambiar_contrasena.wsd)
 
 ### 10.4 Componentes UC-04: Recuperar Contraseña
-![Diagrama de Componentes - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Recuperar_Contraseña.png)
+![Diagrama de Componentes - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_Componentes_Recuperar_Contraseña.png)
 
-[Fuente editable · Componentes Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/e1_m1_componentes_recuperar_contrasena.wsd)
+[Fuente editable · Componentes Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/e1_m1_componentes_recuperar_contrasena.wsd)
 
 ---
 
