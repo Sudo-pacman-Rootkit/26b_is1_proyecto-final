@@ -68,6 +68,8 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
+Para numerar el índice, usa el número explícito de las clases. Solo cuando falte, infiérelo por orden de incorporación y márcalo como inferido. Con ese criterio, Periodos escolares es Módulo 7 e Inicio de sesión es Módulo 10.
+
 La clave de texto identifica de forma única a cada módulo. La tabla registra los identificadores que aparecen en las fichas o rutas del repositorio. Para consultar las asignaciones de clase, revisa el [índice general del SCE](../../../README.md#índice-de-módulos). Los cambios de numeración requieren coordinación con los equipos afectados y una actualización conjunta de las referencias.
 
 | Clave de texto | Identificador en el repositorio | Módulo | Documento vigente |
