@@ -1,0 +1,12 @@
+@startuml
+title M4 · Estados de la asignatura
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+Activa --> Inactiva : desactivar (CU-09)
+Inactiva --> Activa : activar (CU-09)
+note right of Inactiva
+  Se conserva la asignatura y su clave.
+end note
+@enduml

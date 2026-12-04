@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #355C7D
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+
+actor Alumno
+actor Profesor
+actor "Administrador / Coordinador" as Admin
+
+rectangle "MÓDULO DE ASIGNACIÓN DE AULAS" {
+  usecase "Consultar aulas y recursos\ndisponibles" as CU01
+  usecase "Consultar horarios y\nasignaciones de espacios" as CU02
+  usecase "Solicitar espacio para clases,\nexámenes o eventos" as CU03
+  usecase "Registrar infraestructura\n(aulas y auditorios)" as CU04
+  usecase "Gestionar capacidad y\nrecursos disponibles" as CU05
+  usecase "Asignar y coordinar\nespacios" as CU06
+  usecase "Validar disponibilidad\n(sin sobrecupos ni empalmes)" as CU07
+  usecase "Modificar o cancelar\nasignación de espacio" as CU08
+
+  CU06 ..> CU07 : <<include>>
+  note right of CU08
+  Al modificar se vuelven a validar
+  la disponibilidad y el aforo.
+end note
+}
+
+Alumno --> CU01
+Alumno --> CU02
+Profesor --> CU01
+Profesor --> CU02
+Profesor --> CU03
+Admin --> CU01
+Admin --> CU02
+Admin --> CU03
+Admin --> CU04
+Admin --> CU05
+Admin --> CU06
+Admin --> CU08
+@enduml
