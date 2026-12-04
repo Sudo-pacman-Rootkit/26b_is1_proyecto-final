@@ -243,7 +243,11 @@ El Menú comprueba la sesión, consulta los permisos actuales y devuelve la vist
 
 # Diagramas de estados
 
-Las opciones de navegación se calculan a partir de la configuración y de los permisos vigentes. No tienen un ciclo de vida persistente administrado por el Menú. Los cambios de pantalla y el regreso al menú principal se muestran en los diagramas de actividades.
+El diagrama muestra los estados de la vista de navegación de `Menu`: menú principal, opciones de un módulo, funcionalidad abierta y redirección cuando expira la sesión. Si se deniega el acceso, la vista permanece y muestra un aviso. Son cambios de pantalla, no estados persistentes ni nuevas entidades del modelo.
+
+**Código fuente:** [Estados de la vista de Menú](../architecture/diagrams/nivel-1-modulos/n1-menu-des-vista.wsd)
+
+![Estados de la vista de Menú](../architecture/diagrams/nivel-1-modulos/n1-menu-des-vista.png)
 
 # Diagrama de clases
 
