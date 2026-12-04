@@ -111,7 +111,7 @@ Cada ficha documenta su flujo, resultado y alternativas. Incluye fuentes `.wsd` 
 
 Contexto y acuerdos por bloque
 
-La [propuesta de acuerdos](profesores/acuerdos.md) reúne las reglas y escenarios que requieren validación sobre cuenta, perfil, duplicados y baja lógica.
+Las [reglas de Profesores](profesores/acuerdos.md#duplicados-y-baja-lógica) detallan el criterio de unicidad y las condiciones de baja.
 
 - [Bloque A. Registro y consulta](profesores/bloque_a.md)
 - [Bloque B. Modificación y baja lógica](profesores/bloque_b.md)
@@ -189,10 +189,10 @@ El dato principal es el registro de Profesor. Esta tabla describe los datos del 
 | Nombre y apellidos | Identificación y consulta de profesores | Acordar formato y obligatoriedad. |
 | Correo y teléfono | Datos de contacto del registro | El docente edita su teléfono de contacto. El correo institucional se gestiona desde la cuenta. La unicidad de correo e identificador se comprueba en las operaciones que modifican esos datos. |
 | Especialidad | Dato descriptivo del docente | Acordar catálogo u origen del dato, si aplica. |
-| Estado del registro | Distinguir registro activo y baja lógica | La baja conserva el historial. Acordar los efectos sobre referencias externas y las operaciones posteriores permitidas. |
+| Estado del registro | Distinguir registro activo y baja lógica | La baja conserva el historial. Consultar las reglas de baja y conservación del historial. |
 | Vínculo de cuenta con el registro | Resolver el perfil propio desde la sesión | Validar la relación con el equipo de acceso compartido. |
 
-Los elementos marcados con (*) en alcance y requisitos requieren validación. Los tiempos de respuesta, los horarios de disponibilidad y el criterio exacto de duplicidad necesitan confirmación.
+Los elementos marcados con (*) en alcance y requisitos requieren validación. Los tiempos de respuesta y los horarios de disponibilidad necesitan confirmación.
 
 ## Referencias de las aportaciones
 

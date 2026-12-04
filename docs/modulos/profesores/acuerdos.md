@@ -16,18 +16,19 @@ La propuesta toma como base la gestión de sesiones y credenciales de [Inicio de
 
 ## Duplicados y baja lógica
 
-| Tema | Regla propuesta | Quién valida |
-|---|---|---|
-| Identificación de duplicados | En CU-01 y CU-03 se rechaza una coincidencia con el identificador docente o con el correo institucional registrado por otro docente, incluidos registros dados de baja. Se quitan espacios de los extremos del correo y se aplica el mismo criterio de comparación que E1. Al modificar se excluye el registro actual. Si no se puede verificar la unicidad, se detiene el guardado. El nombre y el teléfono sirven para búsqueda o contacto. | E3 y E1. Confirmar la clave institucional, si existe, y cómo se autoriza la reasignación de un correo. |
-| Datos del alta | Propuesta inicial: nombre, al menos un apellido y correo institucional obligatorios. El sistema genera el identificador interno. El teléfono se valida cuando se captura. La obligatoriedad de especialidad queda pendiente de confirmar junto con la existencia de un catálogo. | E3. Confirmar obligatoriedad, formatos y longitudes con el registro institucional. |
-| Consulta y edición tras la baja | Control Escolar puede localizar y abrir el registro dado de baja mediante un filtro explícito. El registro queda en modo de consulta para CU-02 y fuera de la edición ordinaria de CU-03 y CU-06. Una baja repetida informa el estado actual y conserva el historial. | E3. Confirmar si las correcciones históricas requieren un flujo administrativo separado. |
-| Asignaciones vigentes | CU-04 consulta con los módulos responsables si quedan grupos o exámenes vigentes o futuros, o actas y revisiones pendientes. Si hay trabajo por atender o falla la consulta, se conserva el estado activo y se informa a Control Escolar. El equipo propietario resuelve el pendiente conforme a sus reglas. Para confirmar una baja o una nueva asignación, se vuelve a comprobar el estado correspondiente al guardar. Después de la baja se conservan las referencias históricas y se impiden nuevas asignaciones. | E3, E5 y E6. E5 valida grupos y exámenes. E6 valida actas y revisiones pendientes. Consultar a E4 si la oferta de asignaturas también mantiene referencias docentes. |
+**Reglas de diseño de Profesores.** Los módulos vinculados conservan la responsabilidad sobre sus asignaciones y trámites.
 
-El criterio de duplicados deriva de RF-02. La baja y la conservación del historial derivan de RF-05 y RNF-05. Las reglas sobre asignaciones requieren revisar [Aulas y grupos](../m8-aulas-grupos.md), [Calendario de exámenes](../m5-calendario-examenes.md), [Calificaciones](../m6-calificaciones.md) y [Asignaturas](../m4-asignaturas.md).
+| Regla | Comportamiento |
+|---|---|
+| Duplicados en CU-01 y CU-03 | Rechazar si otro registro, incluso dado de baja, usa el mismo identificador docente o correo institucional. Para comparar el correo, quitar espacios de los extremos y usar minúsculas. En CU-03 excluir el registro que se está editando. Si falla la consulta de unicidad, detener el guardado. |
+| Datos del alta | El módulo genera un identificador interno único e inmutable. Nombre, al menos un apellido y correo institucional son obligatorios. Teléfono y especialidad son opcionales. |
+| Baja en CU-04 | El administrador consulta impedimentos en Aulas y grupos, Calendario de exámenes y Calificaciones. Un grupo o examen vigente o futuro, un acta o revisión sin resolver, o una comprobación inconclusa detienen la baja. Se conserva el estado activo y se informa el impedimento. Cada módulo resuelve sus pendientes. |
+| Resultado de la baja | Al confirmar, comprobar otra vez los impedimentos. La baja conserva el registro, su vínculo y sus referencias históricas. Bloquea el perfil docente y las nuevas asignaciones. Las asignaciones vuelven a comprobar que el profesor esté activo al guardar. Una baja repetida informa el estado existente. |
+| Consulta posterior | El administrador puede consultar registros dados de baja con un filtro explícito. CU-03 y CU-06 solo permiten editar registros activos. |
 
 ## Escenarios para validar
 
-| Escenario | Resultado esperado si se aprueba la propuesta |
+| Escenario | Resultado esperado |
 |---|---|
 | Un profesor activo cambia su teléfono con una sesión válida. | Se actualiza el teléfono del perfil asociado. |
 | La sesión intenta consultar otro registro o cambiar el correo institucional. | Se rechaza la operación sin modificar datos. |

@@ -26,7 +26,7 @@ El flujo separa la solicitud del actor y las acciones del módulo. Cada rombo fo
 
 ## Acuerdos que afectan este caso
 
-Los campos permitidos, formatos y criterios de duplicidad deben acordarse con los responsables de los datos. La consulta de duplicados debe excluir al profesor actual, pero los atributos concretos siguen pendientes. Las reglas para permitir modificaciones después de la baja requieren acuerdo; CU-03 no reactiva un registro ni cambia su estado. Esta propuesta no fija longitudes, algoritmos de identificación, tiempos de respuesta ni tecnología de almacenamiento.
+La edición exige un registro activo y verifica duplicados por identificador o correo institucional, excluyendo el registro actual. Consulta las [reglas de duplicados y baja lógica](acuerdos.md#duplicados-y-baja-lógica).
 
 Las asignaciones a grupos, materias y horarios corresponden a los módulos relacionados; no se agregan a esta operación.
 

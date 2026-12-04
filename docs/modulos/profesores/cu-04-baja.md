@@ -26,7 +26,7 @@ El flujo separa la solicitud del actor y las acciones del módulo. Cada rombo fo
 
 ## Acuerdos que afectan este caso
 
-La baja se representa como un cambio de estado y no elimina el registro ni el historial. El comportamiento de las asignaciones y referencias de otros módulos tras la baja requiere coordinación con sus responsables. Esta propuesta no define borrado físico, política de retención, longitudes, identificadores, tiempos de respuesta ni tecnología de almacenamiento.
+El administrador comprueba asignaciones y trámites antes de confirmar la baja. Si existe un impedimento o falla la comprobación, se conserva el estado activo. Consulta las [reglas de duplicados y baja lógica](acuerdos.md#duplicados-y-baja-lógica).
 
 Las asignaciones a grupos, materias y horarios corresponden a los módulos relacionados; no se agregan a esta operación.
 
