@@ -173,9 +173,9 @@ Ejemplo desde docs/modulos/m3-profesores.md:
 ~~~markdown
 ### Diagrama de casos de uso
 
-Fuente: [n1-m3-profesores-dcu.wsd](../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dcu.wsd)
+Fuente: [n1-m3-profesores-dcu.wsd](nivel-1-modulos/n1-m3-profesores-dcu.wsd)
 
-![Diagrama de casos de uso del módulo Profesores](../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dcu.png)
+![Diagrama de casos de uso del módulo Profesores](nivel-1-modulos/n1-m3-profesores-dcu.png)
 
 El diagrama presenta los actores y objetivos que atienden dentro del módulo.
 ~~~
