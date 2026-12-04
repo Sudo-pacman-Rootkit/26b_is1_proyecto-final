@@ -24,7 +24,7 @@ La encuesta de experiencia estudiantil reunió testimonios sobre el uso del Sist
 | --- | --- |
 | ¿Qué integrante invitó a responder? | Selección de la persona que compartió el QR o el enlace. Se omiten los nombres de la lista en esta copia. |
 | ¿Qué semestre cursas? | Del 1.º al 10.º semestre, u «Otro». |
-| ¿Qué carrera estudias y en que plantel la cursas? | Respuesta abierta. |
+| ¿Qué carrera estudias y en qué plantel la cursas? | Respuesta abierta. |
 | Nombre | Respuesta abierta. |
 | Edad (número) | Respuesta numérica. |
 
@@ -59,7 +59,7 @@ La encuesta de experiencia estudiantil reunió testimonios sobre el uso del Sist
 | Exámenes | Se mencionó el uso de canales alternos para consultar fechas. También se pidió mayor claridad sobre los salones. |
 | Trámites escolares | Experiencias distintas al consultar el estado de un trámite y solicitudes para realizar más gestiones en línea. |
 
-## Cómo se interpretaron las respuestas
+## ¿Cómo se interpretaron las respuestas?
 
 La unidad de análisis es un envío del formulario. La lectura cualitativa identifica necesidades que conviene contrastar con los responsables de cada módulo. Las experiencias recogidas no estiman la frecuencia de los problemas en toda la comunidad universitaria ni permiten determinar por sí solas sus causas técnicas. Algunas preguntas mencionaban ejemplos que pudieron orientar las respuestas.
 
