@@ -36,7 +36,7 @@ El estado En proceso agrupa Borrador y En validación. La solicitud puede cancel
 
 ## Acuerdos que afectan este caso
 
-Las reglas exactas de formato, campos y duplicados deben acordarse con los responsables de los datos. El aviso por recarga y el tratamiento de borradores requieren coordinación con los demás módulos. Esta propuesta no fija longitudes, algoritmos de identificación, tiempos de respuesta ni una tecnología de almacenamiento.
+El alta valida los datos obligatorios y rechaza duplicados según las reglas del padrón. Consulta las [reglas de duplicados y baja lógica](acuerdos.md#duplicados-y-baja-lógica).
 
 Las asignaciones a grupos, materias y horarios corresponden a los módulos relacionados; no se agregan a esta operación.
 

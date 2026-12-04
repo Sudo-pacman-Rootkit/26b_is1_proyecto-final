@@ -26,7 +26,7 @@ El flujo separa la solicitud del actor y las acciones del módulo. Cada rombo fo
 
 ## Acuerdos que afectan este caso
 
-Las reglas exactas de formato, campos y duplicados deben acordarse con los responsables de los datos. Los fallos de lectura previos a una modificación y las reglas particulares de registros dados de baja requieren el detalle de implementación y no se confunden con una ausencia real de registro. Esta propuesta no fija longitudes, algoritmos de identificación, tiempos de respuesta ni una tecnología de almacenamiento.
+El administrador consulta registros dados de baja mediante un filtro explícito. Consulta las [reglas de duplicados y baja lógica](acuerdos.md#duplicados-y-baja-lógica).
 
 Las asignaciones a grupos, materias y horarios corresponden a los módulos relacionados; no se agregan a esta operación.
 
