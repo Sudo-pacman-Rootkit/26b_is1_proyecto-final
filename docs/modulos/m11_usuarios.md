@@ -5,7 +5,7 @@
 # Tabla de contenido
 
 - [Resumen](#resumen)
-- [Definición del concepto principal](#definición-del-concepto-principal)
+- [Definición de un usuario](#definición-de-un-usuario)
 - [Datos y metadatos](#datos-y-metadatos)
 - [Objetivo y alcance](#objetivo-y-alcance)
 - [Requerimientos funcionales](#requerimientos-funcionales)
@@ -27,7 +27,7 @@
 
 El módulo de Usuarios administra las cuentas, los roles y los permisos que determinan el acceso al Sistema de Control Escolar. Proporciona las autorizaciones que consulta el Menú y conserva los datos comunes de cada usuario.
 
-# Definición del concepto principal
+# Definición de un usuario
 
 Un **usuario** es una persona identificada en el sistema. Su **cuenta** reúne sus datos comunes y su estado de acceso; no se crea una segunda entidad `CuentaUsuario`. Un **rol** agrupa permisos. Un **permiso** indica qué acción se permite en un **módulo** o función: lectura (R), escritura (W) o acceso y ejecución (X). El **tipo de acceso** expresa esa acción; no equivale a un rol.
 
@@ -112,7 +112,7 @@ Alumno, Profesor y los demás perfiles son **usuarios administrados**. No recibe
 | Permiso | Significado | Regla de uso |
 |---|---|---|
 | R — Lectura | Consultar información. | Requiere también acceso X al módulo. |
-| W — Escritura | Registrar o modificar información. | Requiere X y la validación del módulo dueño. |
+| W — Escritura | Registrar o modificar información. | Requiere X y la validación del módulo correspondiente. |
 | X — Acceso o ejecución | Abrir un módulo o una función. | No concede todas sus operaciones. |
 
 | Permiso | Ejemplo en Asignaturas/Materias |
@@ -149,11 +149,11 @@ La vista general separa la gestión de cuentas, la autorización y el acceso a d
 
 ![Componentes de Usuarios](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco.png)
 
-Cada vista muestra los componentes necesarios para el caso de uso.
+Cada diagrama identifica la interfaz, los servicios y las dependencias que participan en el caso de uso.
 
 ## CU-01: Consultar usuarios
 
-Muestra la interfaz, el servicio y las dependencias que participan en la consulta del listado de cuentas.
+La interfaz solicita al servicio el listado de cuentas guardado en el repositorio.
 
 **Código fuente:** [Diagrama de componentes CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu01.wsd)
 
@@ -161,7 +161,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la consult
 
 ## CU-02: Buscar y filtrar usuarios
 
-Muestra la interfaz, el servicio y las dependencias que participan en la búsqueda de usuarios por criterios.
+La interfaz envía los filtros y el servicio busca entre las cuentas autorizadas.
 
 **Código fuente:** [Diagrama de componentes CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu02.wsd)
 
@@ -169,7 +169,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la búsque
 
 ## CU-03: Registrar usuario
 
-Muestra la interfaz, el servicio y las dependencias que participan en el registro de una cuenta y su rol inicial.
+El controlador entrega los datos al servicio, que registra la cuenta y su rol inicial.
 
 **Código fuente:** [Diagrama de componentes CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu03.wsd)
 
@@ -177,7 +177,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en el registr
 
 ## CU-04: Modificar usuario
 
-Muestra la interfaz, el servicio y las dependencias que participan en la modificación de los datos comunes.
+El servicio recibe los cambios de datos comunes y consulta el repositorio.
 
 **Código fuente:** [Diagrama de componentes CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu04.wsd)
 
@@ -185,7 +185,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la modific
 
 ## CU-05: Activar o desactivar usuario
 
-Muestra la interfaz, el servicio y las dependencias que participan en la activación o desactivación de una cuenta.
+La interfaz solicita el cambio de estado y el servicio conserva la cuenta y su historial.
 
 **Código fuente:** [Diagrama de componentes CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu05.wsd)
 
@@ -193,7 +193,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la activac
 
 ## CU-06: Consultar roles y permisos
 
-Muestra la interfaz, el servicio y las dependencias que participan en la consulta de roles y permisos propios.
+El servicio de autorizaciones obtiene los roles y permisos de la cuenta identificada.
 
 **Código fuente:** [Diagrama de componentes CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu06.wsd)
 
@@ -201,7 +201,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la consult
 
 ## CU-07: Asignar o modificar roles
 
-Muestra la interfaz, el servicio y las dependencias que participan en la asignación de un rol a una cuenta.
+El servicio de autorizaciones relaciona una cuenta con un rol activo.
 
 **Código fuente:** [Diagrama de componentes CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu07.wsd)
 
@@ -209,7 +209,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la asignac
 
 ## CU-08: Asignar o modificar permisos
 
-Muestra la interfaz, el servicio y las dependencias que participan en la configuración de permisos de un rol.
+El servicio recibe los permisos elegidos para un rol y consulta sus datos.
 
 **Código fuente:** [Diagrama de componentes CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu08.wsd)
 
@@ -217,7 +217,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la configu
 
 ## CU-09: Retirar roles o permisos
 
-Muestra la interfaz, el servicio y las dependencias que participan en el retiro de un rol o permiso.
+El servicio localiza el vínculo entre cuenta y rol, o entre rol y permiso.
 
 **Código fuente:** [Diagrama de componentes CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu09.wsd)
 
@@ -225,7 +225,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en el retiro 
 
 ## CU-10: Consultar módulos autorizados
 
-Muestra la interfaz, el servicio y las dependencias que participan en la consulta de módulos autorizados.
+El servicio reúne los módulos permitidos por los roles activos del usuario.
 
 **Código fuente:** [Diagrama de componentes CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu10.wsd)
 
@@ -233,11 +233,11 @@ Muestra la interfaz, el servicio y las dependencias que participan en la consult
 
 # Diagramas de actividades
 
-Los flujos comienzan en el menú principal con una sesión válida.
+Cada diagrama de actividades sigue los pasos del actor y las validaciones del sistema desde el menú principal.
 
 ## CU-01: Consultar usuarios
 
-Ordena los pasos de la consulta del listado de cuentas y la validación de el permiso de lectura y el ámbito del administrador.
+El administrador abre el listado; el sistema comprueba su ámbito y muestra las cuentas.
 
 **Código fuente:** [Diagrama de actividades CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu01.wsd)
 
@@ -245,7 +245,7 @@ Ordena los pasos de la consulta del listado de cuentas y la validación de el pe
 
 ## CU-02: Buscar y filtrar usuarios
 
-Ordena los pasos de la búsqueda de usuarios por criterios y la validación de los filtros y el ámbito de consulta.
+El administrador introduce filtros; el sistema los valida y muestra las coincidencias.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu02.wsd)
 
@@ -253,7 +253,7 @@ Ordena los pasos de la búsqueda de usuarios por criterios y la validación de l
 
 ## CU-03: Registrar usuario
 
-Ordena los pasos de el registro de una cuenta y su rol inicial y la validación de el correo único y el rol autorizado.
+El administrador captura los datos; el sistema valida el correo y registra la cuenta con su rol.
 
 **Código fuente:** [Diagrama de actividades CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu03.wsd)
 
@@ -261,7 +261,7 @@ Ordena los pasos de el registro de una cuenta y su rol inicial y la validación 
 
 ## CU-04: Modificar usuario
 
-Ordena los pasos de la modificación de los datos comunes y la validación de la cuenta y los datos capturados.
+El administrador edita datos comunes; el sistema comprueba la cuenta antes de guardarlos.
 
 **Código fuente:** [Diagrama de actividades CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu04.wsd)
 
@@ -269,7 +269,7 @@ Ordena los pasos de la modificación de los datos comunes y la validación de la
 
 ## CU-05: Activar o desactivar usuario
 
-Ordena los pasos de la activación o desactivación de una cuenta y la validación de la autorización y la conservación del historial.
+El administrador pide activar o desactivar; el sistema valida el cambio y conserva el historial.
 
 **Código fuente:** [Diagrama de actividades CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu05.wsd)
 
@@ -277,7 +277,7 @@ Ordena los pasos de la activación o desactivación de una cuenta y la validaci�
 
 ## CU-06: Consultar roles y permisos
 
-Ordena los pasos de la consulta de roles y permisos propios y la validación de la identidad y el alcance de la consulta.
+El usuario solicita sus permisos; el sistema confirma su identidad antes de mostrarlos.
 
 **Código fuente:** [Diagrama de actividades CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu06.wsd)
 
@@ -285,7 +285,7 @@ Ordena los pasos de la consulta de roles y permisos propios y la validación de 
 
 ## CU-07: Asignar o modificar roles
 
-Ordena los pasos de la asignación de un rol a una cuenta y la validación de la cuenta, el rol y la ausencia de duplicados.
+El administrador elige una cuenta y un rol; el sistema evita asignaciones duplicadas.
 
 **Código fuente:** [Diagrama de actividades CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu07.wsd)
 
@@ -293,7 +293,7 @@ Ordena los pasos de la asignación de un rol a una cuenta y la validación de la
 
 ## CU-08: Asignar o modificar permisos
 
-Ordena los pasos de la configuración de permisos de un rol y la validación de el módulo y el tipo R, W o X.
+El administrador selecciona rol y permiso; el sistema valida el módulo y el tipo R, W o X.
 
 **Código fuente:** [Diagrama de actividades CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu08.wsd)
 
@@ -301,7 +301,7 @@ Ordena los pasos de la configuración de permisos de un rol y la validación de 
 
 ## CU-09: Retirar roles o permisos
 
-Ordena los pasos de el retiro de un rol o permiso y la validación de la existencia del vínculo y la autorización.
+El administrador selecciona un vínculo; el sistema comprueba que existe antes de retirarlo.
 
 **Código fuente:** [Diagrama de actividades CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu09.wsd)
 
@@ -309,7 +309,7 @@ Ordena los pasos de el retiro de un rol o permiso y la validación de la existen
 
 ## CU-10: Consultar módulos autorizados
 
-Ordena los pasos de la consulta de módulos autorizados y la validación de la sesión y el permiso X efectivo.
+El usuario abre sus módulos; el sistema valida la sesión y consulta sus permisos X.
 
 **Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu10.wsd)
 
@@ -317,11 +317,11 @@ Ordena los pasos de la consulta de módulos autorizados y la validación de la s
 
 # Diagramas de secuencia
 
-Las secuencias muestran las consultas y las respuestas, incluidos los resultados alternativos.
+Cada diagrama de secuencia muestra las solicitudes y respuestas entre los componentes, incluidos los resultados alternativos.
 
 ## CU-01: Consultar usuarios
 
-Sigue las solicitudes y respuestas entre componentes durante la consulta del listado de cuentas.
+La interfaz pide el listado al servicio y devuelve las cuentas permitidas al administrador.
 
 **Código fuente:** [Diagrama de secuencia CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu01.wsd)
 
@@ -329,7 +329,7 @@ Sigue las solicitudes y respuestas entre componentes durante la consulta del lis
 
 ## CU-02: Buscar y filtrar usuarios
 
-Sigue las solicitudes y respuestas entre componentes durante la búsqueda de usuarios por criterios.
+La interfaz envía los criterios; el servicio consulta el repositorio y responde.
 
 **Código fuente:** [Diagrama de secuencia CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu02.wsd)
 
@@ -337,7 +337,7 @@ Sigue las solicitudes y respuestas entre componentes durante la búsqueda de usu
 
 ## CU-03: Registrar usuario
 
-Sigue las solicitudes y respuestas entre componentes durante el registro de una cuenta y su rol inicial.
+El servicio recibe la solicitud de alta, registra la cuenta y devuelve su identificador.
 
 **Código fuente:** [Diagrama de secuencia CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu03.wsd)
 
@@ -345,7 +345,7 @@ Sigue las solicitudes y respuestas entre componentes durante el registro de una 
 
 ## CU-04: Modificar usuario
 
-Sigue las solicitudes y respuestas entre componentes durante la modificación de los datos comunes.
+El servicio recibe los cambios, actualiza los datos y confirma el resultado.
 
 **Código fuente:** [Diagrama de secuencia CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu04.wsd)
 
@@ -353,7 +353,7 @@ Sigue las solicitudes y respuestas entre componentes durante la modificación de
 
 ## CU-05: Activar o desactivar usuario
 
-Sigue las solicitudes y respuestas entre componentes durante la activación o desactivación de una cuenta.
+El servicio solicita el cambio de estado y devuelve el estado confirmado o un error.
 
 **Código fuente:** [Diagrama de secuencia CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu05.wsd)
 
@@ -361,7 +361,7 @@ Sigue las solicitudes y respuestas entre componentes durante la activación o de
 
 ## CU-06: Consultar roles y permisos
 
-Sigue las solicitudes y respuestas entre componentes durante la consulta de roles y permisos propios.
+El servicio consulta los roles del usuario y devuelve sus permisos efectivos.
 
 **Código fuente:** [Diagrama de secuencia CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu06.wsd)
 
@@ -369,7 +369,7 @@ Sigue las solicitudes y respuestas entre componentes durante la consulta de role
 
 ## CU-07: Asignar o modificar roles
 
-Sigue las solicitudes y respuestas entre componentes durante la asignación de un rol a una cuenta.
+El servicio comprueba el rol, registra la asignación y devuelve los roles actualizados.
 
 **Código fuente:** [Diagrama de secuencia CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu07.wsd)
 
@@ -377,7 +377,7 @@ Sigue las solicitudes y respuestas entre componentes durante la asignación de u
 
 ## CU-08: Asignar o modificar permisos
 
-Sigue las solicitudes y respuestas entre componentes durante la configuración de permisos de un rol.
+El servicio verifica módulo y tipo, guarda el permiso y devuelve la nueva configuración.
 
 **Código fuente:** [Diagrama de secuencia CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu08.wsd)
 
@@ -385,7 +385,7 @@ Sigue las solicitudes y respuestas entre componentes durante la configuración d
 
 ## CU-09: Retirar roles o permisos
 
-Sigue las solicitudes y respuestas entre componentes durante el retiro de un rol o permiso.
+El servicio comprueba el vínculo, lo retira y comunica las autorizaciones resultantes.
 
 **Código fuente:** [Diagrama de secuencia CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu09.wsd)
 
@@ -393,7 +393,7 @@ Sigue las solicitudes y respuestas entre componentes durante el retiro de un rol
 
 ## CU-10: Consultar módulos autorizados
 
-Sigue las solicitudes y respuestas entre componentes durante la consulta de módulos autorizados.
+El servicio calcula los módulos con permiso X y entrega la lista a la interfaz.
 
 **Código fuente:** [Diagrama de secuencia CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu10.wsd)
 
@@ -471,6 +471,8 @@ Los datos de las tablas son ficticios. `M4` identifica al módulo numerado de As
 |---|---|---|---|
 | 400 | M4 | Cadena vacía | X |
 | 401 | M4 | CU-01 | R |
+
+La tabla muestra solo algunos permisos del rol Alumno; las demás consultas requieren los permisos que les correspondan.
 
 **UsuarioRol**
 
