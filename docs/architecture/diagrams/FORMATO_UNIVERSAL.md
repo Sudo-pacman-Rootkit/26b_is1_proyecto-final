@@ -68,12 +68,12 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
-La clave de texto identifica de forma única a cada módulo. Usa su número observado y su clave en el nombre de archivo. Alumnos e Inicio de sesión conservan por ahora el número M1 y se distinguen por su clave. Calificaciones usa M6 en la ficha vigente y en los diagramas que siguen este formato. Los cambios de numeración requieren coordinación con los equipos afectados y deben actualizar sus referencias en el mismo PR.
+La clave de texto identifica de forma única a cada módulo. La tabla registra los identificadores que aparecen en las fichas o rutas del repositorio. Para consultar las asignaciones de clase, revisa el [índice general del SCE](../../../README.md#índice-de-módulos). Los cambios de numeración requieren coordinación con los equipos afectados y una actualización conjunta de las referencias.
 
-| Clave de texto | Identificador observado | Módulo | Documento vigente |
+| Clave de texto | Identificador en el repositorio | Módulo | Documento vigente |
 |---|---|---|---|
 | `alumnos` | M1 | Alumnos | [Ficha](../../modulos/m1-alumnos.md) |
-| `inicio-sesion` | M1 en la ficha | Inicio de sesión | [Ficha](../../modulos/m1-inicio-sesion.md) |
+| `inicio-sesion` | `m1` en el nombre heredado | Inicio de sesión | [Ficha](../../modulos/m1-inicio-sesion.md) |
 | `inscripciones` | M2 | Inscripciones | [Ficha](../../modulos/m2-inscripciones.md) |
 | `profesores` | M3 | Profesores | [Ficha](../../modulos/m3-profesores.md) |
 | `asignaturas` | M4 | Asignaturas | [Ficha](../../modulos/m4-asignaturas.md) |
@@ -81,9 +81,9 @@ La clave de texto identifica de forma única a cada módulo. Usa su número obse
 | `calificaciones` | M6 | Registro de calificaciones | [Ficha](../../modulos/m6-calificaciones.md) |
 | `aulas-grupos` | M8 en la ficha | Aulas y grupos | [Ficha](../../modulos/m8-aulas-grupos.md) |
 | `catalogo-examenes` | M9 | Catálogo de exámenes | [Ficha](../../modulos/m9-catalogo-examenes.md) |
-| `periodos-escolares` | M10 | Periodos escolares | [Ficha](../../modulos/m10-periodos-escolares.md) |
+| `periodos-escolares` | M10 en la ruta | Periodos escolares | [Ficha](../../modulos/m10-periodos-escolares.md) |
 
-La autenticación es transversal. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
+La clase 20 asignó Inicio de sesión al Equipo 1 como módulo transversal. El prefijo heredado `m1` conserva la ruta de su ficha. El índice general reserva el nombre Módulo 1 para Alumnos, según la clase 15. Periodos escolares corresponde al Equipo 2 y su ruta usa M10. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
 
 ## 4. Extensiones permitidas
 
