@@ -115,6 +115,14 @@ Alumno, Profesor y los demás perfiles son **usuarios administrados**. No recibe
 | W — Escritura | Registrar o modificar información. | Requiere X y la validación del módulo dueño. |
 | X — Acceso o ejecución | Abrir un módulo o una función. | No concede todas sus operaciones. |
 
+| Permiso | Ejemplo en Asignaturas/Materias |
+|---|---|
+| R — Lectura | Consultar el mapa curricular. |
+| W — Escritura | Registrar o modificar una asignatura, si el rol está autorizado. |
+| X — Acceso o ejecución | Abrir el módulo de Asignaturas/Materias. |
+
+Tener X permite entrar al módulo, pero no concede automáticamente R ni W para sus funciones.
+
 Los demás módulos se registran mediante una clave compartida. Cada equipo define los permisos de sus funciones; Usuarios conserva las asignaciones por rol sin inventar autorizaciones ajenas.
 
 # Diagrama de contexto
@@ -145,7 +153,7 @@ Cada vista muestra los componentes necesarios para el caso de uso.
 
 ## CU-01: Consultar usuarios
 
-El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
+Muestra la interfaz, el servicio y las dependencias que participan en la consulta del listado de cuentas.
 
 **Código fuente:** [Diagrama de componentes CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu01.wsd)
 
@@ -153,7 +161,7 @@ El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
 
 ## CU-02: Buscar y filtrar usuarios
 
-El administrador busca cuentas por criterios válidos sin consultar datos ajenos a su ámbito.
+Muestra la interfaz, el servicio y las dependencias que participan en la búsqueda de usuarios por criterios.
 
 **Código fuente:** [Diagrama de componentes CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu02.wsd)
 
@@ -161,7 +169,7 @@ El administrador busca cuentas por criterios válidos sin consultar datos ajenos
 
 ## CU-03: Registrar usuario
 
-El administrador registra una cuenta y le asigna un rol permitido; Inicio de Sesión administra la credencial.
+Muestra la interfaz, el servicio y las dependencias que participan en el registro de una cuenta y su rol inicial.
 
 **Código fuente:** [Diagrama de componentes CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu03.wsd)
 
@@ -169,7 +177,7 @@ El administrador registra una cuenta y le asigna un rol permitido; Inicio de Ses
 
 ## CU-04: Modificar usuario
 
-El administrador modifica datos comunes sin cambiar la información académica del Alumno o Profesor.
+Muestra la interfaz, el servicio y las dependencias que participan en la modificación de los datos comunes.
 
 **Código fuente:** [Diagrama de componentes CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu04.wsd)
 
@@ -177,7 +185,7 @@ El administrador modifica datos comunes sin cambiar la información académica d
 
 ## CU-05: Activar o desactivar usuario
 
-El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus referencias.
+Muestra la interfaz, el servicio y las dependencias que participan en la activación o desactivación de una cuenta.
 
 **Código fuente:** [Diagrama de componentes CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu05.wsd)
 
@@ -185,7 +193,7 @@ El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus
 
 ## CU-06: Consultar roles y permisos
 
-Cada usuario consulta sus autorizaciones; el administrador puede revisar las de una cuenta autorizada.
+Muestra la interfaz, el servicio y las dependencias que participan en la consulta de roles y permisos propios.
 
 **Código fuente:** [Diagrama de componentes CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu06.wsd)
 
@@ -193,7 +201,7 @@ Cada usuario consulta sus autorizaciones; el administrador puede revisar las de 
 
 ## CU-07: Asignar o modificar roles
 
-El administrador asigna roles existentes a una cuenta; no concede permisos directos al usuario.
+Muestra la interfaz, el servicio y las dependencias que participan en la asignación de un rol a una cuenta.
 
 **Código fuente:** [Diagrama de componentes CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu07.wsd)
 
@@ -201,7 +209,7 @@ El administrador asigna roles existentes a una cuenta; no concede permisos direc
 
 ## CU-08: Asignar o modificar permisos
 
-El administrador configura permisos por rol para un módulo o una funcionalidad.
+Muestra la interfaz, el servicio y las dependencias que participan en la configuración de permisos de un rol.
 
 **Código fuente:** [Diagrama de componentes CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu08.wsd)
 
@@ -209,7 +217,7 @@ El administrador configura permisos por rol para un módulo o una funcionalidad.
 
 ## CU-09: Retirar roles o permisos
 
-El administrador retira una asignación; la cuenta y los registros académicos permanecen.
+Muestra la interfaz, el servicio y las dependencias que participan en el retiro de un rol o permiso.
 
 **Código fuente:** [Diagrama de componentes CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu09.wsd)
 
@@ -217,7 +225,7 @@ El administrador retira una asignación; la cuenta y los registros académicos p
 
 ## CU-10: Consultar módulos autorizados
 
-El usuario consulta los módulos a los que puede acceder; el Menú utiliza la misma respuesta.
+Muestra la interfaz, el servicio y las dependencias que participan en la consulta de módulos autorizados.
 
 **Código fuente:** [Diagrama de componentes CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dco-cu10.wsd)
 
@@ -229,7 +237,7 @@ Los flujos comienzan en el menú principal con una sesión válida.
 
 ## CU-01: Consultar usuarios
 
-El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
+Ordena los pasos de la consulta del listado de cuentas y la validación de el permiso de lectura y el ámbito del administrador.
 
 **Código fuente:** [Diagrama de actividades CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu01.wsd)
 
@@ -237,7 +245,7 @@ El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
 
 ## CU-02: Buscar y filtrar usuarios
 
-El administrador busca cuentas por criterios válidos sin consultar datos ajenos a su ámbito.
+Ordena los pasos de la búsqueda de usuarios por criterios y la validación de los filtros y el ámbito de consulta.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu02.wsd)
 
@@ -245,7 +253,7 @@ El administrador busca cuentas por criterios válidos sin consultar datos ajenos
 
 ## CU-03: Registrar usuario
 
-El administrador registra una cuenta y le asigna un rol permitido; Inicio de Sesión administra la credencial.
+Ordena los pasos de el registro de una cuenta y su rol inicial y la validación de el correo único y el rol autorizado.
 
 **Código fuente:** [Diagrama de actividades CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu03.wsd)
 
@@ -253,7 +261,7 @@ El administrador registra una cuenta y le asigna un rol permitido; Inicio de Ses
 
 ## CU-04: Modificar usuario
 
-El administrador modifica datos comunes sin cambiar la información académica del Alumno o Profesor.
+Ordena los pasos de la modificación de los datos comunes y la validación de la cuenta y los datos capturados.
 
 **Código fuente:** [Diagrama de actividades CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu04.wsd)
 
@@ -261,7 +269,7 @@ El administrador modifica datos comunes sin cambiar la información académica d
 
 ## CU-05: Activar o desactivar usuario
 
-El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus referencias.
+Ordena los pasos de la activación o desactivación de una cuenta y la validación de la autorización y la conservación del historial.
 
 **Código fuente:** [Diagrama de actividades CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu05.wsd)
 
@@ -269,7 +277,7 @@ El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus
 
 ## CU-06: Consultar roles y permisos
 
-Cada usuario consulta sus autorizaciones; el administrador puede revisar las de una cuenta autorizada.
+Ordena los pasos de la consulta de roles y permisos propios y la validación de la identidad y el alcance de la consulta.
 
 **Código fuente:** [Diagrama de actividades CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu06.wsd)
 
@@ -277,7 +285,7 @@ Cada usuario consulta sus autorizaciones; el administrador puede revisar las de 
 
 ## CU-07: Asignar o modificar roles
 
-El administrador asigna roles existentes a una cuenta; no concede permisos directos al usuario.
+Ordena los pasos de la asignación de un rol a una cuenta y la validación de la cuenta, el rol y la ausencia de duplicados.
 
 **Código fuente:** [Diagrama de actividades CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu07.wsd)
 
@@ -285,7 +293,7 @@ El administrador asigna roles existentes a una cuenta; no concede permisos direc
 
 ## CU-08: Asignar o modificar permisos
 
-El administrador configura permisos por rol para un módulo o una funcionalidad.
+Ordena los pasos de la configuración de permisos de un rol y la validación de el módulo y el tipo R, W o X.
 
 **Código fuente:** [Diagrama de actividades CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu08.wsd)
 
@@ -293,7 +301,7 @@ El administrador configura permisos por rol para un módulo o una funcionalidad.
 
 ## CU-09: Retirar roles o permisos
 
-El administrador retira una asignación; la cuenta y los registros académicos permanecen.
+Ordena los pasos de el retiro de un rol o permiso y la validación de la existencia del vínculo y la autorización.
 
 **Código fuente:** [Diagrama de actividades CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu09.wsd)
 
@@ -301,7 +309,7 @@ El administrador retira una asignación; la cuenta y los registros académicos p
 
 ## CU-10: Consultar módulos autorizados
 
-El usuario consulta los módulos a los que puede acceder; el Menú utiliza la misma respuesta.
+Ordena los pasos de la consulta de módulos autorizados y la validación de la sesión y el permiso X efectivo.
 
 **Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dac-cu10.wsd)
 
@@ -313,7 +321,7 @@ Las secuencias muestran las consultas y las respuestas, incluidos los resultados
 
 ## CU-01: Consultar usuarios
 
-El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
+Sigue las solicitudes y respuestas entre componentes durante la consulta del listado de cuentas.
 
 **Código fuente:** [Diagrama de secuencia CU-01](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu01.wsd)
 
@@ -321,7 +329,7 @@ El administrador consulta las cuentas y su estado dentro del ámbito autorizado.
 
 ## CU-02: Buscar y filtrar usuarios
 
-El administrador busca cuentas por criterios válidos sin consultar datos ajenos a su ámbito.
+Sigue las solicitudes y respuestas entre componentes durante la búsqueda de usuarios por criterios.
 
 **Código fuente:** [Diagrama de secuencia CU-02](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu02.wsd)
 
@@ -329,7 +337,7 @@ El administrador busca cuentas por criterios válidos sin consultar datos ajenos
 
 ## CU-03: Registrar usuario
 
-El administrador registra una cuenta y le asigna un rol permitido; Inicio de Sesión administra la credencial.
+Sigue las solicitudes y respuestas entre componentes durante el registro de una cuenta y su rol inicial.
 
 **Código fuente:** [Diagrama de secuencia CU-03](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu03.wsd)
 
@@ -337,7 +345,7 @@ El administrador registra una cuenta y le asigna un rol permitido; Inicio de Ses
 
 ## CU-04: Modificar usuario
 
-El administrador modifica datos comunes sin cambiar la información académica del Alumno o Profesor.
+Sigue las solicitudes y respuestas entre componentes durante la modificación de los datos comunes.
 
 **Código fuente:** [Diagrama de secuencia CU-04](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu04.wsd)
 
@@ -345,7 +353,7 @@ El administrador modifica datos comunes sin cambiar la información académica d
 
 ## CU-05: Activar o desactivar usuario
 
-El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus referencias.
+Sigue las solicitudes y respuestas entre componentes durante la activación o desactivación de una cuenta.
 
 **Código fuente:** [Diagrama de secuencia CU-05](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu05.wsd)
 
@@ -353,7 +361,7 @@ El administrador habilita o deshabilita una cuenta; la baja lógica conserva sus
 
 ## CU-06: Consultar roles y permisos
 
-Cada usuario consulta sus autorizaciones; el administrador puede revisar las de una cuenta autorizada.
+Sigue las solicitudes y respuestas entre componentes durante la consulta de roles y permisos propios.
 
 **Código fuente:** [Diagrama de secuencia CU-06](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu06.wsd)
 
@@ -361,7 +369,7 @@ Cada usuario consulta sus autorizaciones; el administrador puede revisar las de 
 
 ## CU-07: Asignar o modificar roles
 
-El administrador asigna roles existentes a una cuenta; no concede permisos directos al usuario.
+Sigue las solicitudes y respuestas entre componentes durante la asignación de un rol a una cuenta.
 
 **Código fuente:** [Diagrama de secuencia CU-07](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu07.wsd)
 
@@ -369,7 +377,7 @@ El administrador asigna roles existentes a una cuenta; no concede permisos direc
 
 ## CU-08: Asignar o modificar permisos
 
-El administrador configura permisos por rol para un módulo o una funcionalidad.
+Sigue las solicitudes y respuestas entre componentes durante la configuración de permisos de un rol.
 
 **Código fuente:** [Diagrama de secuencia CU-08](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu08.wsd)
 
@@ -377,7 +385,7 @@ El administrador configura permisos por rol para un módulo o una funcionalidad.
 
 ## CU-09: Retirar roles o permisos
 
-El administrador retira una asignación; la cuenta y los registros académicos permanecen.
+Sigue las solicitudes y respuestas entre componentes durante el retiro de un rol o permiso.
 
 **Código fuente:** [Diagrama de secuencia CU-09](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu09.wsd)
 
@@ -385,7 +393,7 @@ El administrador retira una asignación; la cuenta y los registros académicos p
 
 ## CU-10: Consultar módulos autorizados
 
-El usuario consulta los módulos a los que puede acceder; el Menú utiliza la misma respuesta.
+Sigue las solicitudes y respuestas entre componentes durante la consulta de módulos autorizados.
 
 **Código fuente:** [Diagrama de secuencia CU-10](../architecture/diagrams/nivel-1-modulos/n1-usuarios-dse-cu10.wsd)
 
@@ -437,7 +445,47 @@ El modelo reutiliza `Usuario` y su herencia, y relaciona cuentas, roles y permis
 
 ## Ejemplo ficticio
 
-La cuenta ficticia **Alex Rivera** tiene el rol **Alumno**. Ese rol concede X para abrir Asignaturas/Materias y R para consultar mapa curricular, avance, sugerencias, información, búsqueda y temarios. No concede W para administrarlos. El Menú muestra esas opciones, y el módulo vuelve a verificar el permiso al ejecutarlas.
+Los datos de las tablas son ficticios. `M4` identifica al módulo numerado de Asignaturas/Materias y `CU-01` a Consultar mapa curricular; son referencias documentales, no claves técnicas oficiales del catálogo.
+
+**Usuario**
+
+| Atributo | Valor |
+|---|---|
+| idUsuario | 101 |
+| nombreCompleto | Alex Rivera |
+| correo | alex@example.org |
+| estado | Habilitada |
+
+**Rol**
+
+| Atributo | Valor |
+|---|---|
+| idRol | 1 |
+| clave | ALUMNO |
+| nombre | Alumno |
+| activo | Verdadero |
+
+**Permiso**
+
+| idPermiso | claveModulo | claveFuncion | tipo |
+|---|---|---|---|
+| 400 | M4 | Cadena vacía | X |
+| 401 | M4 | CU-01 | R |
+
+**UsuarioRol**
+
+| idUsuario | idRol |
+|---|---|
+| 101 | 1 |
+
+**RolPermiso**
+
+| idRol | idPermiso |
+|---|---|
+| 1 | 400 |
+| 1 | 401 |
+
+El administrador registra a Alex y le asigna el rol Alumno. Mediante `UsuarioRol`, Alex recibe los permisos X y R que `RolPermiso` asocia con ese rol: puede entrar a M4 y consultar el mapa curricular, pero no registrar asignaturas. Si intenta abrir una función sin autorización, se deniega el acceso. Al retirar el rol, esas opciones dejan de estar disponibles, salvo que otro rol activo conserve los mismos permisos. Si la cuenta se deshabilita, sus registros académicos permanecen.
 
 # Diccionario de datos
 
@@ -519,7 +567,18 @@ El diagrama muestra los roles, tipos de permiso, estados de cuenta y referencia 
 
 ## Roles
 
-Los roles son configurables por el Administrador escolar. Pueden representar Alumno, Profesor, Coordinador académico o Administrador escolar, según los acuerdos del proyecto. Estos nombres son ejemplos y no una lista cerrada.
+Los roles son configurables por el Administrador escolar. La tabla presenta ejemplos basados en los perfiles del diagrama general de actores; no es una lista cerrada ni afirma que todos estén configurados actualmente como roles.
+
+| Rol o perfil de referencia | Descripción |
+|---|---|
+| Alumno | Consulta información y realiza trámites académicos autorizados. |
+| Profesor | Realiza las actividades académicas que le corresponden. |
+| Profesor con función de aplicador | Profesor que también participa en la aplicación de evaluaciones. |
+| Coordinador académico | Gestiona las funciones académicas autorizadas. |
+| Personal de control escolar | Atiende los procesos escolares asignados. |
+| Administrador escolar | Administra cuentas y autorizaciones. |
+| Secretaria | Consulta o atiende las funciones asignadas a su perfil. |
+| Directivo | Consulta la información autorizada para su función. |
 
 ## Tipos de permiso
 
@@ -536,7 +595,19 @@ El dominio cerrado contiene **R**, **W** y **X**, definidos en la matriz de perm
 
 ## Módulos disponibles
 
-El catálogo compartido contiene claves y nombres de los módulos del proyecto. El Administrador escolar configura permisos sobre esas claves; Menú las utiliza para construir la navegación. La lista y las claves definitivas requieren acuerdo con los equipos responsables.
+El catálogo compartido contiene claves y nombres de los módulos del proyecto. El Administrador escolar configura permisos sobre esas claves; Menú las utiliza para construir la navegación. La tabla usa la numeración documental existente como referencia, no como clave técnica definitiva.
+
+| Referencia documental | Módulo |
+|---|---|
+| M2 | Inscripciones |
+| M3 | Profesores |
+| M4 | Asignaturas/Materias |
+| M5 | Calendario de Exámenes |
+| M10 | Periodo |
+| M11 | Usuarios |
+| M12 | Menú |
+
+Las claves técnicas definitivas del catálogo requieren acuerdo con los equipos responsables.
 
 # Glosario y abreviaturas
 
