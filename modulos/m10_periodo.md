@@ -115,6 +115,13 @@ El siguiente diagrama representa las funciones y los actores del Módulo Periodo
 
 ![Diagrama de er](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_der.png)
 
+## Tabla de permisos
+
+| Actor | Permisos y Acciones Autorizadas |
+| :--- | :--- |
+| **Control Escolar** | • Registrar nuevos `PeriodoEscolar` (inician en estado `PLANIFICADO`).<br>• Activar un `PeriodoEscolar` (garantizando que solo exista uno `ACTIVO` a la vez).<br>• Consultar el `PeriodoEscolar` activo y el historial de periodos finalizados.<br>• Finalizar un `PeriodoEscolar` (pasarlo a `FINALIZADO` cuando no existan ventanas abiertas ni procesos pendientes).<br>• Crear, modificar y cerrar `VentanaCaptura` (por `TipoExamen`) y `VentanaInscripcion` (por `ModalidadInscripcion`). |
+| **Profesor** | • Consultar el `PeriodoEscolar` activo y los periodos históricos.<br>• Consultar las fechas y el estado (`PROGRAMADA`, `HABILITADA`, `CERRADA`) de `VentanaCaptura` para registrar calificaciones en el módulo correspondiente. |
+| **Alumno** | • Consultar el `PeriodoEscolar` activo y los periodos históricos.<br>• Consultar las fechas y el estado (`PROGRAMADA`, `HABILITADA`, `CERRADA`) de `VentanaInscripcion` para conocer sus plazos de inscripción. |
 ## Glosario y Abreviaturas
 
 | Término | Definición |
