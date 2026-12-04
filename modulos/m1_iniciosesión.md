@@ -46,9 +46,9 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 ## 4. Casos de Uso del Módulo
 
 ### Diagrama de Casos de Uso
-* **Archivo fuente PlantUML:** [`e1_m1_iniciodesion_casos_uso.uml`](../uml/m1_inicio_sesion/e1_m1_iniciodesion_casos_uso.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_iniciodesion_casos_uso.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcu.wsd)
 
-![Diagrama de Casos de Uso - Inicio de Sesión](../resources/imgs/e1_m1_iniciodesion_casos_uso.png)
+![Diagrama de Casos de Uso - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcu.png)
 
 ---
 
@@ -108,14 +108,14 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 ## 5. Diagramas de Contexto
 
 ### Diagrama de Contexto Nivel 0
-* **Archivo fuente PlantUML:** [`e1_m1_contexto_n0.uml`](../uml/m1_inicio_sesion/e1_m1_contexto_n0.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_contexto_n0.uml`](../docs/architecture/diagrams/nivel-0-contexto/e1_m1_contexto_n0.wsd)
 
-![Diagrama de Contexto Nivel 0 - Inicio de Sesión](../resources/imgs/e1_m1_contexto_n0.png)
+![Diagrama de Contexto Nivel 0 - Inicio de Sesión](../docs/architecture/diagrams/nivel-0-contexto/e1_m1_Contexto_N0.png)
 
 ### Diagrama de Contexto Nivel 1
-* **Archivo fuente PlantUML:** [`e1_m1_contexto_n1.uml`](../uml/m1_inicio_sesion/e1_m1_contexto_n1.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_contexto_n1.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-contexto.wsd)
 
-![Diagrama de Contexto Nivel 1 - Inicio de Sesión](../resources/imgs/e1_m1_contexto_n1.png)
+![Diagrama de Contexto Nivel 1 - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-contexto.png)
 
 ---
 
@@ -123,9 +123,9 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 
 Modela la estructura estática del módulo, incluyendo los atributos y métodos de `Usuario`, la gestión de instancias en `Sesion`, la lógica central en `ControladorAutenticacion` y el historial de auditoría en `BitacoraAcceso`.
 
-* **Archivo fuente PlantUML:** [`e1_m1_clases_inicio_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_clases_inicio_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_clases_inicio_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcl.wsd)
 
-![Diagrama de Clases - Inicio de Sesión](../resources/imgs/e1_m1_clases_inicio_sesion.png)
+![Diagrama de Clases - Inicio de Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcl.png)
 
 ---
 
@@ -134,85 +134,85 @@ Modela la estructura estática del módulo, incluyendo los atributos y métodos 
 ### 7.1 Estados de la Cuenta de Usuario
 Modela el ciclo de vida de la cuenta dentro del alcance del módulo, iniciando en estado `Habilitada` (con los subestados `SinSesionActiva` y `ConSesionActiva`) y contemplando las transiciones hacia `Bloqueada`, `EnRecuperacion` y `Deshabilitada`.
 
-* **Archivo fuente PlantUML:** [`e1_m1_Estados_CuentaDeUsuario.uml`](../uml/m1_inicio_sesion/e1_m1_Estados_CuentaDeUsuario.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_Estados_CuentaDeUsuario.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-cuenta-usuario.wsd)
 
-![Diagrama de Estados - Cuenta de Usuario](../resources/imgs/e1_m1_Estados_CuentaDeUsuario.png)
+![Diagrama de Estados - Cuenta de Usuario](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-cuenta-usuario.png)
 
 ### 7.2 Estados de la Sesión de Usuario
 Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, pasando por `Autenticando` y `Activa`, hasta su finalización en `Cerrada` o `Expirada`.
 
-* **Archivo fuente PlantUML:** [`e1_m1_Estados_InicioDeSesion.uml`](../uml/m1_inicio_sesion/e1_m1_Estados_InicioDeSesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_Estados_InicioDeSesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-sesion-usuario.wsd)
 
-![Diagrama de Estados - Sesión de Usuario](../resources/imgs/e1_m1_Estados_InicioDeSesion.png)
+![Diagrama de Estados - Sesión de Usuario](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-sesion-usuario.png)
 
 ---
 
 ## 8. Diagramas de Secuencia
 
 ### 8.1 Secuencia UC-01: Iniciar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_secuencia_iniciar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_secuencia_iniciar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_secuencia_iniciar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu01.wsd)
 
-![Diagrama de Secuencia - Iniciar Sesión](../resources/imgs/e1_m1_secuencia_iniciar_sesion.png)
+![Diagrama de Secuencia - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu01.png)
 
 ### 8.2 Secuencia UC-02: Cerrar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_secuencia_cerrar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_secuencia_cerrar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_secuencia_cerrar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu02.wsd)
 
-![Diagrama de Secuencia - Cerrar Sesión](../resources/imgs/e1_m1_secuencia_cerrar_sesion.png)
+![Diagrama de Secuencia - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu02.png)
 
 ### 8.3 Secuencia UC-03: Cambiar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_secuencia_cambiar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_secuencia_cambiar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_secuencia_cambiar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu03.wsd)
 
-![Diagrama de Secuencia - Cambiar Contraseña](../resources/imgs/e1_m1_secuencia_cambiar_contrasena.png)
+![Diagrama de Secuencia - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu03.png)
 
 ### 8.4 Secuencia UC-04: Recuperar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_secuencia_recuperar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_secuencia_recuperar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_secuencia_recuperar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu04.wsd)
 
-![Diagrama de Secuencia - Recuperar Contraseña](../resources/imgs/e1_m1_secuencia_recuperar_contrasena.png)
+![Diagrama de Secuencia - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu04.png)
 
 ---
 
 ## 9. Diagramas de Actividades
 
 ### 9.1 Actividad UC-01: Iniciar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_actividad_iniciar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_actividad_iniciar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_actividad_iniciar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu01.wsd)
 
-![Diagrama de Actividades - Iniciar Sesión](../resources/imgs/e1_m1_actividad_iniciar_sesion.png)
+![Diagrama de Actividades - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu01.png)
 
 ### 9.2 Actividad UC-02: Cerrar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_actividad_cerrar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_actividad_cerrar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_actividad_cerrar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu02.wsd)
 
-![Diagrama de Actividades - Cerrar Sesión](../resources/imgs/e1_m1_actividad_cerrar_sesion.png)
+![Diagrama de Actividades - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu02.png)
 
 ### 9.3 Actividad UC-03: Cambiar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_actividad_cambiar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_actividad_cambiar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_actividad_cambiar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu03.wsd)
 
-![Diagrama de Actividades - Cambiar Contraseña](../resources/imgs/e1_m1_actividad_cambiar_contrasena.png)
+![Diagrama de Actividades - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu03.png)
 
 ### 9.4 Actividad UC-04: Recuperar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_actividad_recuperar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_actividad_recuperar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_actividad_recuperar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu04.wsd)
 
-![Diagrama de Actividades - Recuperar Contraseña](../resources/imgs/e1_m1_actividad_recuperar_contrasena.png)
+![Diagrama de Actividades - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu04.png)
 
 ---
 
 ## 10. Diagramas de Componentes
 
 ### 10.1 Componentes UC-01: Iniciar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_componentes_iniciar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_componentes_iniciar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_componentes_iniciar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu01.wsd)
 
-![Diagrama de Componentes - Iniciar Sesión](../resources/imgs/e1_m1_componentes_iniciar_sesion.png)
+![Diagrama de Componentes - Iniciar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu01.png)
 
 ### 10.2 Componentes UC-02: Cerrar Sesión
-* **Archivo fuente PlantUML:** [`e1_m1_componentes_cerrar_sesion.uml`](../uml/m1_inicio_sesion/e1_m1_componentes_cerrar_sesion.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_componentes_cerrar_sesion.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu02.wsd)
 
-![Diagrama de Componentes - Cerrar Sesión](../resources/imgs/e1_m1_componentes_cerrar_sesion.png)
+![Diagrama de Componentes - Cerrar Sesión](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu02.png)
 
 ### 10.3 Componentes UC-03: Cambiar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_componentes_cambiar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_componentes_cambiar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_componentes_cambiar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu03.wsd)
 
-![Diagrama de Componentes - Cambiar Contraseña](../resources/imgs/e1_m1_componentes_cambiar_contrasena.png)
+![Diagrama de Componentes - Cambiar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu03.png)
 
 ### 10.4 Componentes UC-04: Recuperar Contraseña
-* **Archivo fuente PlantUML:** [`e1_m1_componentes_recuperar_contrasena.uml`](../uml/m1_inicio_sesion/e1_m1_componentes_recuperar_contrasena.uml)
+* **Archivo fuente PlantUML:** [`e1_m1_componentes_recuperar_contrasena.uml`](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu04.wsd)
 
-![Diagrama de Componentes - Recuperar Contraseña](../resources/imgs/e1_m1_componentes_recuperar_contrasena.png)
+![Diagrama de Componentes - Recuperar Contraseña](../docs/architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu04.png)
