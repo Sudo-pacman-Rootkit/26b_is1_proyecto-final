@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam FontColor #243B53
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBackgroundColor #FFF2CC
+skinparam actorBorderColor #B58A1C
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam rectangleBackgroundColor #DCEEFF
+skinparam rectangleBorderColor #355C7D
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+title Clases · Menú
+hide circle
+class Menu {
+ +nombre : VARCHAR
+ +mostrarMenu()
+ +consultarOpciones()
+}
+class OpcionMenu {
+ +claveFuncion : VARCHAR
+ +titulo : VARCHAR
+ +orden : INT
+ +ruta : VARCHAR
+ +activo : BOOLEAN
+ +tipo : TipoOpcion
+}
+class Modulo {
+ +claveModulo : VARCHAR
+ +nombre : VARCHAR
+}
+class Usuario <<externo>> #F7FBFF
+class Permiso <<externo>> #F7FBFF
+Menu "1" *-- "0..*" OpcionMenu
+OpcionMenu "0..*" --> "0..1" Modulo
+Menu ..> Usuario : muestra según identidad
+Menu ..> Permiso : consulta autorización
+note bottom of Menu
+  Configuración de navegación, no cuenta ni sesión.
+  MenuNavegacion y VistaPanelPrincipal son interfaz.
+end note
+@enduml
