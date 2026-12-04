@@ -78,6 +78,12 @@ else (no)
  stop
 endif
 
+if (¿El registro está activo?) then (sí)
+else (no)
+ :Rechazar la edición de un profesor dado de baja;
+ stop
+endif
+
 :Validar campos permitidos y datos;
 if (¿Cambios válidos y autorizados?) then (sí)
 else (no)
@@ -85,7 +91,9 @@ else (no)
  stop
 endif
 
-:Consultar duplicados excluyendo al profesor actual;
+:Quitar espacios externos del correo y convertir a minúsculas;
+:Buscar identificador docente o correo institucional
+en todos los registros, incluidas las bajas, salvo el registro editado;
 if (¿La consulta de duplicados terminó correctamente?) then (sí)
 else (no)
  :Informar fallo de consulta sin guardar;

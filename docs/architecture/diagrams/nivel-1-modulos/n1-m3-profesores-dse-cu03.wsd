@@ -79,14 +79,19 @@ else acceso autorizado
     Registro --> Control : ausencia
     Control --> Vista : profesor no encontrado
     Vista --> Actor : informar ausencia
-  else registro existente
+  else registro dado de baja
+    Registro --> Control : registro inactivo
+    Control --> Vista : edición rechazada
+    Vista --> Actor : informar rechazo sin guardar
+  else registro activo
     Registro --> Control : datos actuales
     Control -> Control : validarCamposYDatos(cambios)
     alt datos inválidos o campos no permitidos
       Control --> Vista : cambios rechazados
       Vista --> Actor : mostrar motivo, sin guardar
     else datos válidos y permitidos
-      Control -> Registro : buscarDuplicadoExcluyendo(profesorId)
+      Control -> Control : quitar espacios externos del correo y convertir a minúsculas
+      Control -> Registro : buscar por identificador docente o correo, excluyendo el registro editado
       alt fallo al consultar duplicados
         Registro --> Control : error de consulta
         Control --> Vista : consulta no disponible
@@ -114,8 +119,8 @@ else acceso autorizado
 end
 
 note over Control, Registro
-  La regla exacta de duplicados está pendiente;
-  excluir siempre el profesor que se modifica.
+  La búsqueda incluye registros dados de baja.
+  El identificador del profesor editado permanece inmutable.
   La modificación no cambia su estado de baja.
 end note
 @enduml

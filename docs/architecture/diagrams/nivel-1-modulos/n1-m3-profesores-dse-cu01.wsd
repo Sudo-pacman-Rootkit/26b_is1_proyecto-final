@@ -84,10 +84,11 @@ else acceso autorizado
 
 Control -> Control : validarDatos(datos)
 opt datos con formato válido
-  Control -> Registro : buscarDuplicado(criterio acordado)
-  Registro --> Control : coincidencia o ausencia
+  Control -> Control : quitar espacios externos del correo y convertir a minúsculas
+  Control -> Registro : buscar por identificador docente o correo, incluidas bajas
+  Registro --> Control : coincidencia, ausencia o fallo de consulta
 end
-alt datos inválidos o duplicados
+alt datos inválidos, duplicados o fallo de consulta
   Control --> Vista : validación rechazada
   Vista --> Actor : mostrar motivo de rechazo
   note right of Vista

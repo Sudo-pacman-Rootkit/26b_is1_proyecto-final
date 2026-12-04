@@ -61,8 +61,11 @@ boundary "Vista de\nProfesores" as Vista
 control "Control de\nProfesores" as Control
 participant "Acceso\ncompartido" as Acceso
 database "Registro de\nprofesores" as Registro
-Actor -> Vista : Seleccionar profesor y confirmar solicitud de baja
-Vista -> Control : darBajaProfesor(id, confirmación)
+participant "Aulas y grupos" as Aulas
+participant "Calendario de exámenes" as Calendario
+participant "Calificaciones" as Calificaciones
+Actor -> Vista : seleccionar profesor y solicitar baja
+Vista -> Control : revisarBaja(profesorId)
 Control -> Acceso : comprobarAcceso(operación, sesión)
 Acceso --> Control : permiso
 alt acceso no autorizado
@@ -85,21 +88,53 @@ else registro encontrado
     Control --> Vista : estado ya dado de baja
     Vista --> Actor : informar sin borrar datos
   else registro vigente
-    Control -> Registro : marcarBajaLogica(profesorId)
+Control -> Aulas : consultar grupos vigentes o futuros
+Aulas --> Control : resultado o fallo
+Control -> Calendario : consultar exámenes vigentes o futuros
+Calendario --> Control : resultado o fallo
+Control -> Calificaciones : consultar actas o revisiones sin resolver
+Calificaciones --> Control : resultado o fallo
+alt impedimento o comprobación inconclusa
+  Control --> Vista : conservar activo e informar el motivo
+  Vista --> Actor : mostrar impedimento
+else comprobación completa y sin impedimentos
+  Control --> Vista : solicitar confirmación
+  Vista --> Actor : mostrar solicitud de confirmación
+  alt actor confirma
+    Actor -> Vista : confirmar baja
+    Vista -> Control : confirmarBaja(profesorId)
+    group volver a consultar los tres módulos
+Control -> Aulas : consultar grupos vigentes o futuros
+Aulas --> Control : resultado o fallo
+Control -> Calendario : consultar exámenes vigentes o futuros
+Calendario --> Control : resultado o fallo
+Control -> Calificaciones : consultar actas o revisiones sin resolver
+Calificaciones --> Control : resultado o fallo
+    end
+    alt impedimento o comprobación inconclusa
+      Control --> Vista : conservar activo e informar el motivo
+      Vista --> Actor : mostrar impedimento
+    else comprobación completa y sin impedimentos
+      Control -> Registro : marcarBajaLogica(profesorId)
     note right of Registro
       Conservar el registro y sus
-      referencias históricas.
+      vínculo y referencias históricas.
       No realizar borrado físico.
     end note
     alt actualización confirmada
       Registro --> Control : baja confirmada
-      Control --> Vista : confirmación de baja
+      Control --> Vista : confirmar baja, bloquear perfil y nuevas asignaciones
       Vista --> Actor : mostrar estado actualizado
     else fallo de actualización
       Registro --> Control : operación no confirmada
       Control --> Vista : error de baja
       Vista --> Actor : informar fallo sin confirmar la baja
     end
+    end
+  else actor cancela
+    Vista --> Actor : conservar estado activo
+  end
+end
   end
 end
 end

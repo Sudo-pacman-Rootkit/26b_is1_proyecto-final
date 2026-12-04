@@ -85,7 +85,14 @@ else (no)
  :Mostrar errores de captura;
  stop
 endif
-:Consultar duplicados con la clave acordada;
+:Quitar espacios externos del correo y convertir a minúsculas;
+:Buscar identificador docente o correo institucional
+en todos los registros, incluidas las bajas;
+if (¿Consulta de unicidad disponible?) then (sí)
+else (no)
+ :Informar fallo de consulta sin guardar;
+ stop
+endif
 if (¿Existe duplicado?) then (sí)
  :Informar coincidencia y rechazar alta;
  stop

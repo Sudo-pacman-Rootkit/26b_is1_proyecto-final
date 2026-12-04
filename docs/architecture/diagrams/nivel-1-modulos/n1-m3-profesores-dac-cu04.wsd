@@ -56,7 +56,7 @@ title UC4. Dar de baja profesor: actividades
 
 |Administrador escolar|
 start
-:Seleccionar profesor y confirmar solicitud de baja;
+:Seleccionar profesor y solicitar baja;
 |Módulo Profesores|
 :Comprobar identidad y permiso de operación;
 if (¿Acceso autorizado?) then (sí)
@@ -82,8 +82,29 @@ if (¿La baja ya está aplicada?) then (sí)
  stop
 else (no)
 endif
-:Aplicar baja lógica y conservar historial;
+:Consultar en Aulas, Calendario y Calificaciones los grupos
+y exámenes vigentes o futuros y las actas o revisiones sin resolver;
+if (¿Verificación completa y sin impedimentos?) then (sí)
+else (no)
+ :Informar impedimento o verificación inconclusa;
+ stop
+endif
+|Administrador escolar|
+if (¿Confirma la baja?) then (sí)
+else (no)
+ stop
+endif
+|Módulo Profesores|
+:Volver a verificar impedimentos en Aulas,
+Calendario y Calificaciones;
+if (¿Verificación completa y sin impedimentos?) then (sí)
+else (no)
+ :Mantener activo e informar el motivo;
+ stop
+endif
+:Aplicar baja lógica y conservar vínculo e historial;
 if (¿Actualización confirmada?) then (sí)
+ :Bloquear el perfil y las nuevas asignaciones;
  :Mostrar confirmación de baja;
 else (no)
  :Informar fallo sin confirmar la baja;
