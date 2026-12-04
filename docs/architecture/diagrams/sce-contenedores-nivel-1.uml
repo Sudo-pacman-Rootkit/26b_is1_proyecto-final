@@ -42,7 +42,7 @@ rectangle "Sistema de Control Escolar (SCE)" as sce {
   component "API / back-end modular" as api
 
   package "Servicios de dominio / módulos lógicos" as servicios {
-    package "Módulos base asignados en clase 13" as base {
+    package "Módulos base" as base {
       component "Alumnos" as alumnos
       component "Inscripciones" as inscripciones
       component "Profesores" as profesores
@@ -51,13 +51,13 @@ rectangle "Sistema de Control Escolar (SCE)" as sce {
       component "Registro de calificaciones" as calificaciones
     }
 
-    package "Módulos añadidos en clase 17" as modulos17 #EAF3F8 {
+    package "Módulos complementarios" as modulos17 #EAF3F8 {
       component "Periodos escolares\n(agregado a Inscripciones; equipo 2)" as periodos
       component "Aulas / grupos\n(agregado al equipo 5; nombre por definir)" as aulas_grupos
       component "Catálogo de exámenes\n(asociado a calificaciones; equipo por confirmar)" as catalogo_examenes
     }
 
-    package "Otras áreas, módulos o funciones citados\n(clases 4–12; validar con el equipo)" as candidatos #FFF7E6 {
+    package "Áreas y funciones candidatas\n(pendientes de validación)" as candidatos #FFF7E6 {
       component "Datos personales compartidos" as datos_personales
       component "Bajas" as bajas
       component "Trayectoria académica" as trayectoria
