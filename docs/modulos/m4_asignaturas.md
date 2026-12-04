@@ -49,7 +49,7 @@ Cada asignatura posee información que permite identificarla, conocer su carga a
 | **Total de horas** | Número entero | Carga horaria total de la unidad de aprendizaje. | Debe ser consistente con las horas teóricas y prácticas registradas. |
 | **Créditos** | Número entero | Valor académico asignado a la unidad de aprendizaje. | Debe corresponder al valor definido en el plan de estudios. |
 | **Carácter** | Enumeración CaracterAsignatura | Clasificación de la asignatura. **Ejemplo:** Obligatoria u optativa. | Debe pertenecer a los valores definidos por el plan. |
-| **Tipo** | Referencia a TipoUnidadAprendizaje | Forma académica de la unidad de aprendizaje. **Ejemplo:** Curso, taller o curso-taller. | Debe corresponder a un tipo válido. |
+| **Tipo** | Referencia a TipoUnidadAprendizaje | Forma académica de la unidad de aprendizaje. **Ejemplo:** curso, taller o curso-laboratorio. | Debe corresponder a un tipo válido. |
 | **Semestre** | INT | Posición numérica de la asignatura en el plan. **Ejemplo:** 5. | Debe ser mayor que cero y no superar el número de semestres del plan; puede quedar sin ubicación fija si el plan lo permite. |
 | **Área curricular** | Referencia a AreaCurricular | Área académica o disciplinaria a la que pertenece la asignatura. **Ejemplo:** Ciencias Sociales y Humanidades. | Debe estar definida dentro del programa educativo. |
 | **Núcleo de formación** | Referencia a NucleoFormacion | Clasificación de la asignatura dentro del plan. **Ejemplo:** Básico, sustantivo o integral. | Debe pertenecer a los núcleos definidos por el plan. |
@@ -63,11 +63,11 @@ Cada asignatura posee información que permite identificarla, conocer su carga a
 
 # Objetivo y alcance
 
-El objetivo del módulo es facilitar la consulta y administración de la información académica de las asignaturas y su relación con el plan de estudios.
+El objetivo del módulo es facilitar la consulta y administración de las asignaturas y sus datos dentro de cada plan de estudios.
 
-El mapa curricular muestra cómo se distribuyen las asignaturas por semestre dentro de un plan; la seriación expresa las relaciones de antecedente y consecuente. El avance curricular y las sugerencias usan ese plan junto con inscripciones y acreditaciones oficiales. Una sugerencia orienta la planeación del alumno y no equivale a una inscripción autorizada.
+El mapa curricular muestra cómo se distribuyen las asignaturas por semestre; la seriación expresa las relaciones de antecedente y consecuente. El avance curricular y las sugerencias usan ese plan junto con inscripciones y acreditaciones oficiales. Una sugerencia orienta la planeación del alumno y no equivale a una inscripción autorizada.
 
-M4 obtiene la identidad y el programa del alumno desde **Alumnos**, la situación de inscripción desde **Inscripciones**, las acreditaciones desde **Calificaciones** y el ciclo vigente desde **Periodos escolares**. La oferta de grupos, profesores, aulas y horarios corresponde a otros módulos; M4 conserva la definición curricular de la asignatura. Estos intercambios son dependencias de diseño y requieren acordar identificadores e interfaces con los equipos responsables.
+El módulo obtiene la identidad y el programa del alumno desde **Alumnos**, la situación de inscripción desde **Inscripciones**, las acreditaciones desde **Calificaciones** y el ciclo vigente desde **Periodos escolares**. La oferta de grupos, profesores, aulas y horarios corresponde a otros módulos; este módulo conserva la definición curricular de la asignatura. Estos intercambios son dependencias de diseño y requieren acordar identificadores e interfaces con los equipos responsables.
 
 El módulo contempla:
 
@@ -90,18 +90,18 @@ Cada requerimiento corresponde al caso de uso con el mismo número. La sesión y
 | ID | Caso de uso | Requerimiento |
 |---|---|---|
 | RF-01 | CU-01 Consultar mapa curricular | Consultar el mapa curricular del plan asociado al alumno o de un plan autorizado para Profesor y Coordinador académico. |
-| RF-02 | CU-02 Consultar avance curricular | Calcular el avance del alumno con su plan, inscripciones y acreditaciones oficiales; informar cuando falten datos para calcularlo. |
-| RF-03 | CU-03 Consultar asignaturas sugeridas | Mostrar asignaturas sugeridas para el siguiente periodo escolar, excluyendo las ya acreditadas o inscritas y respetando la seriación. |
+| RF-02 | CU-02 Consultar avance curricular | Calcular una sola vez los créditos de cada asignatura acreditada del plan; conciliar resultados no acreditados y reinscripciones e informar cuando falten datos. |
+| RF-03 | CU-03 Consultar asignaturas sugeridas | Mostrar opciones del plan para el siguiente periodo escolar, excluyendo las acreditadas o inscritas y respetando estado y seriación, sin realizar una inscripción. |
 | RF-04 | CU-04 Consultar información de asignatura | Consultar la identificación y los datos académicos de una asignatura de un plan autorizado. |
 | RF-05 | CU-05 Buscar y filtrar asignaturas | Buscar y filtrar asignaturas por clave, nombre, semestre, área, núcleo o carácter. |
 | RF-06 | CU-06 Consultar temario de asignatura | Consultar el temario vigente de una asignatura o informar cuando el recurso no esté disponible. |
 | RF-07 | CU-07 Registrar asignatura | Registrar una asignatura con clave única y datos obligatorios válidos. |
 | RF-08 | CU-08 Modificar asignatura | Modificar una asignatura existente sin alterar relaciones ajenas al cambio. |
 | RF-09 | CU-09 Activar o desactivar asignatura | Activar o desactivar una asignatura sin eliminar sus referencias históricas. |
-| RF-10 | CU-10 Definir datos académicos | Definir horas, créditos, carácter, tipo, área, núcleo y semestre de una asignatura dentro de un plan; validar su coherencia. |
+| RF-10 | CU-10 Definir datos académicos | Seleccionar un plan y una asignatura incorporada; validar autorización y definir en `AsignaturaPlan` horas, créditos, carácter, tipo, área, núcleo y semestre. |
 | RF-11 | CU-11 Definir seriación | Definir la seriación entre asignaturas del mismo plan, sin duplicados, autorreferencias ni ciclos. |
-| RF-12 | CU-12 Gestionar plan de estudios y mapa curricular | Gestionar la incorporación y ubicación de asignaturas en un plan y presentar el mapa actualizado. |
-| RF-13 | CU-13 Registrar temario de asignatura | Registrar un archivo o enlace institucional de temario y asociarlo con una asignatura. |
+| RF-12 | CU-12 Gestionar plan de estudios y mapa curricular | Organizar incorporaciones por semestre; editar borradores o preparar una nueva versión del plan vigente sin eliminar referencias históricas. |
+| RF-13 | CU-13 Registrar temario de asignatura | Registrar un archivo o enlace institucional; conservar versiones anteriores y permitir solo una vigente por asignatura. |
 
 # Actores
 
@@ -135,15 +135,15 @@ Los actores deben iniciar sesión. El alumno consulta solo su trayectoria; el Pr
 
 # Diagrama de contexto
 
-El diagrama de contexto sitúa a Asignaturas/Materias frente a sus actores y a los módulos que proporcionan o reciben información. Permite identificar qué datos se consultan fuera de M4.
+El diagrama de contexto sitúa a Asignaturas/Materias frente a sus actores y a los módulos con los que intercambia información. Los servicios y el acceso a datos se muestran en los diagramas de componentes.
 
 **Código fuente:** [Diagrama de contexto](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-contexto.wsd)
 
-![Contexto de M4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-contexto.png)
+![Contexto del módulo](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-contexto.png)
 
 # Diagrama de casos de uso
 
-El diagrama de casos de uso muestra qué funciones ofrece M4 y qué actor puede iniciar cada una. Las restricciones concretas se explican en la matriz de permisos.
+El diagrama de casos de uso muestra qué funciones ofrece el módulo y qué actor puede iniciar cada una. Las restricciones concretas se explican en la matriz de permisos.
 
 **Código fuente:** [Diagrama de casos de uso](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcu.wsd)
 
@@ -154,7 +154,7 @@ El diagrama de casos de uso muestra qué funciones ofrece M4 y qué actor puede 
 
 # Diagrama de componentes
 
-El diagrama de componentes muestra los servicios del módulo y sus conexiones. Distingue la consulta curricular, la administración de asignaturas y la gestión de temarios.
+El diagrama de componentes muestra los servicios del módulo, el repositorio académico y la base de datos. Distingue la consulta curricular, la administración de asignaturas y la gestión de temarios.
 
 **Código fuente:** [Diagrama de componentes del Módulo 4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco.wsd)
 
@@ -208,7 +208,7 @@ El servicio curricular combina el plan del módulo con los datos de Alumnos, Ins
 
 ### CU-03: Consultar asignaturas sugeridas
 
-El servicio curricular consulta el plan y la seriación, junto con las inscripciones y acreditaciones oficiales, para preparar las sugerencias del siguiente periodo.
+El servicio curricular consulta el plan y la seriación, junto con las inscripciones y acreditaciones oficiales y el siguiente periodo escolar, para preparar sugerencias sin realizar la inscripción.
 
 **Código fuente:** [Diagrama de componentes CU-03](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu03.wsd)
 
@@ -258,7 +258,7 @@ El servicio curricular consulta las asignaturas del plan y valida la relación d
 
 ### CU-12: Gestionar plan de estudios y mapa curricular
 
-El servicio curricular organiza las asignaturas y periodos del plan; el repositorio conserva la estructura que se muestra como mapa curricular.
+El servicio curricular organiza las asignaturas y semestres del plan; el repositorio conserva la estructura que se muestra como mapa curricular.
 
 **Código fuente:** [Diagrama de componentes CU-12](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dco-cu12.wsd)
 
@@ -316,7 +316,7 @@ El alumno, Profesor o Coordinador académico consulta el archivo o enlace instit
 
 ### CU-02: Consultar avance curricular
 
-El alumno consulta su avance curricular a partir del plan de estudios, las asignaturas acreditadas y las asignaturas inscritas.
+El alumno consulta su avance con el plan que le corresponde. El sistema concilia acreditaciones, inscripciones y resultados no acreditados; suma los créditos acreditados sin duplicar asignaturas.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu02.wsd)
 
@@ -324,7 +324,7 @@ El alumno consulta su avance curricular a partir del plan de estudios, las asign
 
 ### CU-03: Consultar asignaturas sugeridas
 
-El alumno consulta las asignaturas que puede considerar para el siguiente periodo de acuerdo con su trayectoria y las relaciones de seriación.
+El alumno consulta opciones para el siguiente periodo escolar. El sistema excluye asignaturas acreditadas o inscritas y revisa la seriación y el estado de las incorporaciones del plan. Una sugerencia no realiza la inscripción.
 
 **Código fuente:** [Diagrama de actividades CU-03](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu03.wsd)
 
@@ -358,7 +358,7 @@ El Coordinador académico cambia el estado de una asignatura sin eliminar su inf
 
 ### CU-10: Definir datos académicos
 
-El Coordinador académico define y valida la carga y clasificación académica de una asignatura.
+El Coordinador académico selecciona el plan y la asignatura incorporada antes de definir su carga y clasificación académica. Si el plan está vigente, los cambios se preparan en una nueva versión.
 
 **Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.wsd)
 
@@ -374,7 +374,7 @@ El Coordinador académico establece las relaciones de antecedente o consecuente 
 
 ### CU-12: Gestionar plan de estudios y mapa curricular
 
-El Coordinador académico organiza las asignaturas dentro del plan de estudios y actualiza la estructura del mapa curricular.
+El Coordinador académico agrega o reorganiza incorporaciones por semestre. Un plan vigente se conserva y los cambios se preparan en otra versión; ninguna incorporación con referencias históricas se elimina.
 
 **Código fuente:** [Diagrama de actividades CU-12](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.wsd)
 
@@ -382,7 +382,7 @@ El Coordinador académico organiza las asignaturas dentro del plan de estudios y
 
 ### CU-13: Registrar temario de asignatura
 
-El Coordinador académico registra el archivo o enlace institucional del temario y lo asocia con la asignatura correspondiente.
+El Coordinador académico registra una nueva versión del temario. El sistema conserva la anterior y actualiza la vigencia de ambas en una sola operación.
 
 **Código fuente:** [Diagrama de actividades CU-13](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.wsd)
 
@@ -488,7 +488,7 @@ El Coordinador académico indica antecedente y consecuente. El sistema comprueba
 
 ### CU-12: Gestionar plan de estudios y mapa curricular
 
-El Coordinador académico modifica la ubicación de asignaturas dentro del plan; el sistema valida los periodos y las incorporaciones y devuelve el mapa actualizado.
+El Coordinador académico reorganiza asignaturas por semestre. El sistema conserva los registros históricos y, si el plan ya está vigente, prepara una nueva versión antes de mostrar el mapa actualizado.
 
 **Código fuente:** [Diagrama de secuencia CU-12](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu12.wsd)
 
@@ -496,7 +496,7 @@ El Coordinador académico modifica la ubicación de asignaturas dentro del plan;
 
 ### CU-13: Registrar temario de asignatura
 
-El Coordinador académico proporciona el archivo o enlace institucional. El sistema valida la referencia, la asocia con la asignatura y confirma el registro.
+El Coordinador académico proporciona el archivo o enlace institucional. El sistema conserva las versiones anteriores y actualiza la vigencia en una sola operación.
 
 **Código fuente:** [Diagrama de secuencia CU-13](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.wsd)
 
@@ -512,9 +512,9 @@ El diagrama muestra el ciclo administrativo de una asignatura: después del regi
 
 # Diagrama de clases
 
-El modelo distingue `Asignatura`, que identifica una materia, de `AsignaturaPlan`, que registra cómo se cursa dentro de un plan. Así, una misma asignatura puede aparecer en varios planes con datos curriculares diferentes. Al registrar la materia se valida su identidad; sus datos académicos se definen al incorporarla a un plan, incluso si ambas acciones se realizan en la misma sesión.
+El modelo distingue `Asignatura`, que identifica una materia, de `AsignaturaPlan`, que registra sus datos académicos dentro de un plan. Así, una misma asignatura puede aparecer en varios planes con datos curriculares diferentes. Al registrar la materia se valida su identidad; sus datos académicos se definen al incorporarla a un plan, incluso si ambas acciones se realizan en la misma sesión.
 
-**Código fuente:** [Diagrama de clases de M4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcl.wsd)
+**Código fuente:** [Diagrama de clases del módulo](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcl.wsd)
 
 ![Clases del módulo de Asignaturas/Materias](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcl.png)
 
@@ -544,8 +544,8 @@ Las líneas muestran cuántos registros pueden relacionarse. En UML, `1` signifi
 | `PlanEstudios` — `AsignaturaPlan` | `1` a `0..*` | Un plan contiene incorporaciones de asignaturas; cada incorporación pertenece a un solo plan. |
 | `Asignatura` — `AsignaturaPlan` | `1` a `0..*` | Una asignatura puede figurar en varios planes; cada incorporación corresponde a una sola asignatura. |
 | `AsignaturaPlan` — `Seriacion` | `1` a `0..*` por extremo | Una incorporación puede ser antecedente o consecuente de varias relaciones del mismo plan. |
-| `Asignatura` — `Temario` | `1` a `0..*` | Puede conservar versiones de temario, con a lo sumo una vigente. |
-| `Asignatura` — `EspacioAcademico` | `0..*` a `0..*` | Una asignatura puede impartirse en varios espacios; no identifica aula ni grupo. |
+| `Asignatura` — `Temario` | `1` a `0..*` | Puede conservar varias versiones de temario, con una sola vigente cuando haya una versión publicada. |
+| `Asignatura` — `EspacioAcademico` | `0..*` a `0..*` mediante `AsignaturaEspacio` | La relación `AsignaturaEspacio` permite varios espacios para una asignatura; no identifica aula ni grupo. |
 
 ## Operaciones del modelo
 
@@ -584,7 +584,7 @@ El [programa oficial de Ingeniería de software I](https://fi.uaemex.mx/portal/d
 | Área curricular | Ciencias de la Ingeniería |
 | Núcleo de formación | Sustantivo |
 
-La clave y el nombre identifican la asignatura; el semestre, las horas, los créditos y las clasificaciones describen su participación en este plan. El ejemplo no limita el módulo a ICO-F19.
+La clave y el nombre identifican la asignatura; el semestre, las horas, los créditos y las clasificaciones describen su participación en este plan. Si una materia se comparte entre programas como formación común, conserva su identidad en `Asignatura` y tiene una incorporación `AsignaturaPlan` por cada plan. El ejemplo no limita el módulo a ICO-F19.
 
 # Diccionario de datos
 
@@ -636,8 +636,8 @@ El diccionario describe los campos persistentes del **modelo lógico propuesto**
 |---|---|---|---|---|---|
 | idAsignaturaPlan | INT | N/A | PK, NOT NULL | Autoincremental | Identificador de la incorporación. |
 | idPlan | INT | N/A | FK PlanEstudios, NOT NULL | N/A | Plan al que pertenece. |
-| idAsignatura | INT | N/A | FK Asignatura, NOT NULL, UNIQUE (idPlan, idAsignatura) | N/A | Una asignatura aparece una sola vez en el mismo plan. |
-| semestre | INT | N/A | CHECK (> 0 y <= numeroSemestres del plan); admite NULL cuando el plan permite ubicación flexible | NULL | Posición curricular; es diferente de un periodo escolar con fechas. |
+| idAsignatura | INT | N/A | FK Asignatura, NOT NULL, UNIQUE (idPlan, idAsignatura) | N/A | Una asignatura se incorpora una sola vez en cada versión del plan. |
+| semestre | INT | N/A | CHECK (> 0 y <= numeroSemestres del plan); admite NULL cuando el plan permite ubicación flexible | NULL | Posición curricular, como 5; no es un periodo escolar con fechas. |
 | horasTeoricas | INT | N/A | NOT NULL, CHECK (>= 0) | 0 | Horas teóricas semanales; el cero indica ausencia de horas teóricas. |
 | horasPracticas | INT | N/A | NOT NULL, CHECK (>= 0) | 0 | Horas prácticas semanales; el cero indica ausencia de horas prácticas. |
 | creditos | INT | N/A | NOT NULL, CHECK (>= 0) | N/A | Créditos del plan aprobado; no se infieren solo de las horas. |
@@ -670,7 +670,7 @@ El diccionario describe los campos persistentes del **modelo lógico propuesto**
 | idAsignatura | INT | N/A | FK Asignatura, NOT NULL | N/A | Asignatura documentada. |
 | tipoRecurso | ENUM | N/A | NOT NULL, CHECK (Archivo, Enlace) | N/A | Forma de acceso al programa de estudios. |
 | referencia | VARCHAR | 2048 | NOT NULL | N/A | Ruta o URL institucional; debe ser accesible y permitida. |
-| vigente | BOOLEAN | N/A | NOT NULL | N/A | A lo sumo un temario vigente por asignatura. |
+| vigente | BOOLEAN | N/A | NOT NULL | FALSE | Solo una versión por asignatura puede estar vigente; el cambio de versión es atómico. |
 
 ## EspacioAcademico
 
@@ -723,7 +723,7 @@ El diccionario describe los campos persistentes del **modelo lógico propuesto**
 | idNucleo | INT | N/A | PK, NOT NULL | Autoincremental | Identificador interno del núcleo. |
 | nombre | VARCHAR | 80 | UNIQUE, NOT NULL | N/A | Nombre institucional del núcleo. |
 
-El porcentaje de avance se calcula a partir de créditos y acreditaciones oficiales de Alumnos, Inscripciones y Calificaciones; no se almacena en M4. Su representación de consulta puede usar `DECIMAL(5,2)` tras acordar la regla de equivalencias.
+El avance curricular es **créditos de incorporaciones acreditadas ÷ créditos requeridos del plan × 100**. Cada asignatura del plan se cuenta una sola vez, aunque tenga varios intentos. Las acreditaciones provienen de Calificaciones y las inscripciones de Inscripciones; el porcentaje no se guarda en este módulo.
 
 # Catálogos
 
@@ -762,7 +762,7 @@ El núcleo agrupa las unidades según su función en el plan. `AsignaturaPlan.id
 
 ## Área curricular
 
-El área curricular clasifica una asignatura por campo de conocimiento. `AsignaturaPlan.idArea` referencia `AreaCurricular`, cuyos valores dependen del plan. Ejemplos verificados en ICO-F19:
+El área curricular permite clasificar las asignaturas según su campo de conocimiento. Se define en `AsignaturaPlan`, ya que puede variar según el programa educativo. Ejemplos verificados en ICO-F19:
 
 | Área curricular | Asignatura |
 |---|---|
@@ -817,20 +817,20 @@ La tabla muestra ejemplos y no el padrón completo. El [mapa ICO-F19](https://fi
 
 ## Estado de la asignatura para el alumno
 
-La trayectoria usa información de Inscripciones y Calificaciones. Los valores siguientes sirven para interpretar el avance, pero **no son estados de `Asignatura` ni se guardan en el catálogo de M4**.
+La trayectoria usa información de Inscripciones y Calificaciones. Estos estados sirven para interpretar el avance del alumno y no son estados de `Asignatura` ni se guardan en el catálogo del módulo.
 
 | Valor | Significado |
 |---|---|
-| No inscrita | No tiene inscripción vigente ni acreditación registrada. |
+| Pendiente | No tiene inscripción vigente ni resultado oficial registrado. |
 | Inscrita | Tiene una inscripción vigente. |
 | Acreditada | Cuenta con acreditación oficial. |
 | No acreditada | Tiene un resultado oficial sin acreditación. |
 
-La precedencia de estados y las equivalencias se acuerdan con los módulos responsables antes de calcular el avance.
+Si existe una acreditación oficial, la asignatura se muestra acreditada. Si no la hay y el alumno se reinscribió, se muestra inscrita aunque tenga una reprobación anterior. En otro caso, se muestra no acreditada si existe un resultado oficial sin acreditación, o pendiente si aún no hay resultado ni inscripción. Cada asignatura del plan cuenta una sola vez.
 
 **Código fuente:** [Modelo de catálogos](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.wsd)
 
-![Catálogos de M4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.png)
+![Catálogos del módulo](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-catalogos.png)
 
 
 
@@ -847,14 +847,19 @@ La precedencia de estados y las equivalencias se acuerdan con los módulos respo
 | **Seriación** | Relación académica que establece una secuencia entre determinadas unidades de aprendizaje. |
 | **Carga académica** | Conjunto de horas y créditos asociados a una unidad de aprendizaje. |
 | **Carácter** | Clasificación de una asignatura, por ejemplo obligatoria u optativa. |
-| **Tipo** | Forma académica de una unidad de aprendizaje, por ejemplo curso, taller o curso-taller. |
+| **Tipo** | Forma académica de una unidad de aprendizaje, por ejemplo curso, taller o curso-laboratorio. |
 | **Área curricular** | Área académica o disciplinaria a la que pertenece una asignatura. |
 | **Núcleo de formación** | Clasificación de una unidad de aprendizaje dentro de los núcleos básico, sustantivo o integral. |
-| **Semestre** | Posición numérica de una asignatura dentro de un plan de estudios, por ejemplo quinto; no indica fechas de impartición. |
-| **Periodo escolar** | Ciclo académico con fechas, gestionado fuera de M4, en el que pueden ofertarse e inscribirse asignaturas. |
+| **Semestre** | Posición numérica de una asignatura dentro de un plan de estudios, por ejemplo 5; no indica fechas de impartición. |
+| **Periodo escolar** | Ciclo académico con fechas, gestionado fuera de este módulo, en el que pueden ofertarse e inscribirse asignaturas. |
 | **Temario / Programa de estudios** | Documento institucional que contiene la identificación, objetivos, contenidos y organización de una unidad de aprendizaje. |
-| **Avance curricular** | Progreso del alumno dentro de su plan de estudios de acuerdo con el estado de sus asignaturas. |
+| **Avance curricular** | Porcentaje de créditos acreditados respecto a los créditos requeridos por el plan. |
 | **Asignatura sugerida** | Materia que puede recomendarse al alumno para un periodo posterior de acuerdo con su situación académica y el plan de estudios. |
+| **Espacio académico** | Dependencia institucional en la que puede impartirse una asignatura; no equivale a un aula. |
+| **Grupo** | Oferta de una asignatura para alumnos y profesores en un periodo escolar; se gestiona fuera de este módulo. |
+| **Incorporación curricular / AsignaturaPlan** | Vínculo de una asignatura con un plan que define sus datos académicos y semestre. |
+| **Acreditación** | Resultado oficial que confirma que el alumno cumplió una asignatura. |
+| **Vigencia** | Condición de la versión de temario que se consulta actualmente; las versiones anteriores se conservan. |
 | **RF** | Requerimiento funcional. |
 | **RNF** | Requerimiento no funcional. |
 | **CU** | Caso de uso. |
