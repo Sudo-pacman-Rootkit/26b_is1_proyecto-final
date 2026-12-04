@@ -79,7 +79,11 @@ else (no)
 endif
 
 if (¿Se encontró el registro?) then (sí)
-  :Mostrar el perfil propio;
+  if (¿Registro activo?) then (sí)
+    :Mostrar el perfil propio;
+  else (no)
+    :Informar que el perfil no está disponible;
+  endif
 else (no)
   :Informar inconsistencia del vínculo;
 endif

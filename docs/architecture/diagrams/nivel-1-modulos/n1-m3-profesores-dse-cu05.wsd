@@ -65,7 +65,8 @@ database "Registro de\nprofesores" as Registro
 Actor -> Vista : Solicitar consulta de su perfil
 Vista -> Control : consultarMiPerfil()
 Control -> Acceso : comprobarAcceso(operación, sesión)
-Acceso --> Control : permiso y vínculo docente, si existe
+Acceso --> Control : permiso e identidad de la cuenta
+Control -> Control : resolver vínculo docente por identificador
 alt acceso no autorizado
   Control --> Vista : acceso rechazado
   Vista --> Actor : informar rechazo
@@ -75,10 +76,14 @@ else acceso autorizado
     Vista --> Actor : informar falta de vínculo
   else vínculo docente disponible
     Control -> Registro : obtenerProfesor(profesorDeSesion)
-    alt registro encontrado
+    alt registro activo
       Registro --> Control : datos del perfil
       Control --> Vista : perfil autorizado
       Vista --> Actor : mostrar su perfil
+    else registro dado de baja
+      Registro --> Control : registro inactivo
+      Control --> Vista : perfil no disponible
+      Vista --> Actor : informar perfil inactivo
     else vínculo sin registro docente
       Registro --> Control : registro no encontrado
       Control --> Vista : inconsistencia de vínculo
@@ -92,7 +97,7 @@ else acceso autorizado
 end
 
 note over Acceso, Control
-  El vínculo cuenta-perfil está por acordar con E1.
-  No se acepta un identificador libre para consultar a otro profesor.
+  La identidad se obtiene de la sesión.
+  Profesores consulta únicamente el registro vinculado.
 end note
 @enduml

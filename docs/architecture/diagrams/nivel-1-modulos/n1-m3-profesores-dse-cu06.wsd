@@ -65,7 +65,8 @@ database "Registro de\nprofesores" as Registro
 Actor -> Vista : Enviar cambios de sus datos personales
 Vista -> Control : actualizarMiPerfil(cambios)
 Control -> Acceso : comprobarAcceso(operación, sesión)
-Acceso --> Control : permiso y vínculo docente, si existe
+Acceso --> Control : permiso e identidad de la cuenta
+Control -> Control : resolver vínculo docente por identificador
 alt acceso no autorizado
   Control --> Vista : acceso rechazado
   Vista --> Actor : informar rechazo
@@ -83,34 +84,25 @@ else acceso autorizado
       Registro --> Control : error de consulta
       Control --> Vista : consulta no disponible
       Vista --> Actor : informar fallo de consulta
-    else registro encontrado
+    else registro dado de baja
+      Control --> Vista : perfil no disponible
+      Vista --> Actor : informar perfil inactivo
+    else registro activo
       Registro --> Control : datos actuales del perfil
-      Control -> Control : validarDatosYCambiosPermitidos(cambios)
+      Control -> Control : validarSoloTelefono(cambios)
       alt datos inválidos o campos no autorizados
         Control --> Vista : cambios rechazados
         Vista --> Actor : informar motivo sin guardar
       else datos válidos y campos autorizados
-        Control -> Registro : buscarDuplicadoExcluyendo(profesorDeSesion)
-        Registro --> Control : resultado o error
-        alt fallo al consultar duplicados
-          Control --> Vista : consulta de duplicados no disponible
-          Vista --> Actor : informar fallo sin guardar
-        else consulta de duplicados correcta
-          alt existe duplicado
-            Control --> Vista : cambios rechazados
-            Vista --> Actor : informar duplicado sin guardar
-          else no existe duplicado
-            Control -> Registro : actualizarDatos(profesorDeSesion, cambios)
-            alt guardado confirmado
-              Registro --> Control : actualización confirmada
-              Control --> Vista : perfil actualizado
-              Vista --> Actor : mostrar confirmación
-            else fallo de guardado
-              Registro --> Control : operación no confirmada
-              Control --> Vista : error de actualización
-              Vista --> Actor : informar fallo sin confirmar cambios
-            end
-          end
+        Control -> Registro : actualizarTelefono(profesorDeSesion, telefono)
+        alt guardado confirmado
+          Registro --> Control : actualización confirmada
+          Control --> Vista : perfil actualizado
+          Vista --> Actor : mostrar confirmación
+        else fallo de guardado
+          Registro --> Control : operación no confirmada
+          Control --> Vista : error de actualización
+          Vista --> Actor : informar fallo sin confirmar cambios
         end
       end
     end
@@ -118,8 +110,7 @@ else acceso autorizado
 end
 
 note over Acceso, Control
-  El vínculo cuenta-perfil y los campos de autoedición
-  se validan con E1 y E3. No se permite enviar el
-  identificador de otro profesor.
+  La identidad se obtiene de la sesión.
+  Profesores consulta únicamente el registro vinculado.
 end note
 @enduml

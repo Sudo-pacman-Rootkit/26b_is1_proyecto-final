@@ -55,60 +55,36 @@ skinparam package {
 title UC6. Actualizar datos personales: actividades
 |Profesor|
 start
-:Enviar cambios de sus datos personales;
+:Enviar teléfono de contacto;
 |Módulo Profesores|
-:Comprobar identidad y permiso de operación;
+:Verificar sesión y permiso;
 if (¿Acceso autorizado?) then (sí)
 else (no)
-  :Informar rechazo de acceso;
+  :Rechazar el acceso;
   stop
 endif
-
-:Resolver el vínculo docente desde la sesión;
-if (¿Existe vínculo con perfil docente?) then (sí)
+:Resolver el vínculo único por identidad de la cuenta;
+if (¿Existe vínculo?) then (sí)
 else (no)
-  :Informar falta de vínculo con el perfil;
+  :Informar que el perfil no está vinculado;
   stop
 endif
-
 :Consultar el registro docente vinculado;
-if (¿Lectura correcta?) then (sí)
+if (¿Existe, está activo y se pudo leer?) then (sí)
 else (no)
-  :Informar fallo de consulta;
+  :Informar que el perfil no está disponible;
   stop
 endif
-
-if (¿Se encontró el registro?) then (sí)
+if (¿La solicitud contiene solo un teléfono válido?) then (sí)
+  :Guardar el teléfono de contacto;
 else (no)
-  :Informar inconsistencia del vínculo;
+  :Rechazar la solicitud completa;
   stop
 endif
-
-:Validar datos y campos permitidos para autoedición;
-if (¿Cambios válidos y permitidos?) then (sí)
-else (no)
-  :Informar rechazo sin guardar;
-  stop
-endif
-
-:Consultar duplicados según las reglas acordadas;
-if (¿Consulta de duplicados correcta?) then (sí)
-else (no)
-  :Informar fallo en la consulta sin guardar;
-  stop
-endif
-
-if (¿Existe otra coincidencia?) then (sí)
-  :Informar duplicado sin guardar;
-  stop
-else (no)
-endif
-
-:Guardar únicamente los cambios propios autorizados;
 if (¿Guardado confirmado?) then (sí)
-  :Mostrar confirmación de actualización;
+  :Confirmar actualización;
 else (no)
-  :Informar fallo sin confirmar los cambios;
+  :Informar fallo de guardado;
 endif
 stop
 @enduml
