@@ -1,0 +1,70 @@
+@startuml UC02_Componentes_Consultar_Horarios
+title Diagrama de Componentes - UC02: Consultar horarios y asignaciones
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores / Clientes" {
+    [Navegador Web / App Móvil\n(Alumno, Profesor, Admin)] as FrontEnd
+    [Módulo de Alumnos] as ModAlumnos
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Consulta de Espacios\n(consultaSvc1)] as ConsultaSvc
+    [Servicio de Asignación y Reservas\n(reserSvc1)] as ReserSvc
+    
+    interface "IAsignaciones" as IAsig
+    ReserSvc -right- IAsig
+    ConsultaSvc ..> IAsig : <<use>>
+
+    database "Caché de Horarios" as Cache
+    database "Base de Datos de\nInfraestructura" as DB
+}
+
+interface "API REST Consultas\n(GET /horarios)" as API_Cons
+ConsultaSvc -up- API_Cons
+
+FrontEnd ..> API_Cons : HTTP/S (Cuadrícula por día y hora)
+ModAlumnos ..> API_Cons : HTTP/REST (Ubicación de horario)
+
+ConsultaSvc --> Cache : Lectura rápida de ocupación
+ConsultaSvc --> DB : Consulta bloques reservados/libres
+ReserSvc --> DB : Lee asignaciones vigentes
+
+note right of ConsultaSvc
+  Devuelve la cuadrícula de
+  ocupación por día y bloque.
+end note
+
+@enduml

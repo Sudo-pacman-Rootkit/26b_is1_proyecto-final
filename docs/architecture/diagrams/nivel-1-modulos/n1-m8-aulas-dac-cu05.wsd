@@ -1,0 +1,32 @@
+@startuml n1_m8_aulas_dac_cu05
+title UC05 — Gestionar capacidad y recursos disponibles
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+start
+:Administrador / Coordinador — Seleccionar aula o auditorio;
+:Sistema — Consultar capacidad y recursos registrados;
+:Administrador / Coordinador — Modificar aforo o equipamiento;
+:Sistema — Validar capacidad positiva y datos de recursos;
+if (¿Datos válidos?) then (Sí)
+  :Sistema — Actualizar capacidad y recursos en base de datos;
+  if (¿Actualización guardada?) then (Sí)
+    :Sistema — Actualizar información disponible para consultas;
+    :Sistema — Confirmar cambios al administrador;
+  else (No)
+    :Sistema — Informar error de almacenamiento;
+  endif
+else (No)
+  :Sistema — Mostrar valores inválidos y solicitar corrección;
+endif
+stop
+@enduml

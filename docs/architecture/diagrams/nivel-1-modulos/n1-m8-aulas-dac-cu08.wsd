@@ -1,0 +1,53 @@
+@startuml n1_m8_aulas_dac_cu08
+title UC08 — Modificar o cancelar asignación de espacio
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador / Coordinador — Seleccionar asignación existente;
+:Sistema — Consultar datos y estado de la asignación;
+if (¿Asignación vigente y usuario autorizado?) then (Sí)
+  if (¿Modificar o cancelar?) then (Modificar)
+    :Administrador — Indicar nuevos datos de aula,
+fecha, horario o asistentes;
+    :Sistema — Comprobar datos de la modificación;
+    if (¿Datos válidos?) then (Sí)
+      :Sistema — Ejecutar UC07: validar disponibilidad
+y aforo, excluyendo la propia reserva;
+      if (¿Sin empalme ni sobrecupo?) then (Sí)
+        :Sistema — Actualizar la asignación y su horario;
+        if (¿Cambios guardados?) then (Sí)
+          :Sistema — Actualizar ocupación y notificar modificación;
+        else (No)
+          :Sistema — Conservar asignación original
+e informar error de guardado;
+        endif
+      else (No)
+        :Sistema — Informar conflicto o sobrecupo;
+      endif
+    else (No)
+      :Sistema — Informar datos inválidos;
+    endif
+  else (Cancelar)
+    :Administrador — Confirmar cancelación de la asignación;
+    :Sistema — Registrar estado Cancelada y liberar horario;
+    if (¿Cancelación guardada?) then (Sí)
+      :Sistema — Actualizar disponibilidad y notificar liberación;
+    else (No)
+      :Sistema — Conservar asignación vigente
+e informar error de cancelación;
+    endif
+  endif
+else (No)
+  :Sistema — Denegar operación e informar motivo;
+endif
+stop
+@enduml

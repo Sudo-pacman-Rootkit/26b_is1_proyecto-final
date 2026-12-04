@@ -1,0 +1,33 @@
+@startuml n1_m8_aulas_dac_cu07
+title UC07 — Validar disponibilidad (sin sobrecupos ni empalmes)
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Sistema — Recibir espacio, fecha, horario y asistentes\n(desde UC06 o modificación UC08);
+:Sistema — Comprobar datos y rango horario;
+if (¿Datos válidos?) then (Sí)
+  :Sistema — Consultar asignaciones vigentes\ndel espacio en el horario solicitado;
+  if (¿Existe empalme de horario?) then (Sí)
+    :Sistema — Rechazar validación\ne informar conflicto de horario (RF-03);
+  else (No)
+    :Sistema — Consultar capacidad máxima\ndel espacio (RF-04);
+    if (¿Asistentes dentro del aforo?) then (Sí)
+      :Sistema — Aprobar validación y permitir\ncontinuar con la asignación;
+    else (No)
+      :Sistema — Rechazar validación\ne informar sobrecupo (RF-04);
+    endif
+  endif
+else (No)
+  :Sistema — Rechazar validación\ne informar datos incorrectos;
+endif
+stop
+@enduml

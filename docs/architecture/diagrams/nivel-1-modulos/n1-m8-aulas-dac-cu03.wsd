@@ -1,0 +1,31 @@
+@startuml n1_m8_aulas_dac_cu03
+title UC03 — Solicitar espacio para clases, exámenes o eventos
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Profesor / Coordinador — Abrir formulario de solicitud;
+:Sistema — Mostrar datos requeridos para solicitar un espacio;
+:Solicitante — Capturar actividad, fecha, horario,\nasistentes previstos y recursos necesarios;
+:Solicitante — Enviar solicitud;
+:Sistema — Verificar que los datos sean completos y válidos;
+if (¿Solicitud válida?) then (Sí)
+  :Sistema — Registrar solicitud en estado Solicitada;
+  if (¿Registro exitoso?) then (Sí)
+    :Sistema — Confirmar envío y mostrar folio de solicitud;
+  else (No)
+    :Sistema — Informar que no se pudo registrar la solicitud;
+  endif
+else (No)
+  :Sistema — Mostrar errores y campos que deben corregirse;
+endif
+stop
+@enduml

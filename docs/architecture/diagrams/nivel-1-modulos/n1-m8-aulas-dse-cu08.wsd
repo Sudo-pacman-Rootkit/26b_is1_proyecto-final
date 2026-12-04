@@ -1,0 +1,60 @@
+@startuml n1_m8_aulas_dse_cu08
+title Modulo 8: Diagrama de secuencia - UC08
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam sequence {
+  ArrowColor #303030
+  LifeLineBorderColor #AAAAAA
+  ParticipantBorderColor #8A8A98
+  ParticipantBackgroundColor #E9E9F2
+  ParticipantFontColor #222222
+  GroupBorderColor #555555
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderBackgroundColor #F1F1F1
+}
+autonumber
+actor "Administrador / Coordinador" as Admin
+participant "Sistema / Módulo\nAsignación de Aulas" as Sistema
+database "Base de Datos" as BD
+
+Admin -> Sistema : Seleccionar asignación para modificar o cancelar
+activate Sistema
+Sistema -> BD : Consultar asignación y estado
+activate BD
+BD --> Sistema : Asignación encontrada y estado
+ deactivate BD
+alt Asignación inexistente o no autorizada
+  Sistema --> Admin : Informar operación no permitida
+else Asignación gestionable
+  alt Modificar asignación
+    Admin -> Sistema : Capturar nuevo espacio, fecha, horario o asistentes
+    Sistema -> Sistema : Ejecutar UC07 Validar disponibilidad y aforo
+(excluyendo la reserva actual)
+    alt Datos válidos y sin conflictos
+      Sistema -> BD : Actualizar asignación y ocupación
+      activate BD
+      BD --> Sistema : Resultado de actualización
+      deactivate BD
+      alt Actualización correcta
+        Sistema --> Admin : Confirmar modificación
+      else Error al guardar
+        Sistema --> Admin : Informar error; conservar asignación anterior
+      end
+    else Empalme, sobrecupo o datos inválidos
+      Sistema --> Admin : Informar conflicto; no modificar la reserva
+    end
+  else Cancelar asignación
+    Sistema -> BD : Registrar cancelación y liberar horario
+    activate BD
+    BD --> Sistema : Resultado de cancelación
+    deactivate BD
+    alt Cancelación correcta
+      Sistema --> Admin : Confirmar cancelación y liberación
+    else Error al cancelar
+      Sistema --> Admin : Informar error; mantener reserva previa
+    end
+  end
+end
+deactivate Sistema
+@enduml
