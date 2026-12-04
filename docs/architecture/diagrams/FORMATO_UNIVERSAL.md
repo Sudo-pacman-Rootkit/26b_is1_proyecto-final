@@ -68,9 +68,9 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
-Para numerar el índice, usa el número explícito de las clases. Solo cuando falte, infiérelo por orden de incorporación y márcalo como inferido. Con ese criterio, Periodos escolares es Módulo 7 e Inicio de sesión es Módulo 10.
+Para numerar el índice, usa el número asignado explícitamente. Solo cuando falte, infiérelo por orden de incorporación y márcalo como inferido. Con ese criterio, Periodos escolares es Módulo 7 e Inicio de sesión es Módulo 10.
 
-La clave de texto identifica de forma única a cada módulo. La tabla registra los identificadores que aparecen en las fichas o rutas del repositorio. Para consultar las asignaciones de clase, revisa el [índice general del SCE](../../../README.md#índice-de-módulos). Los cambios de numeración requieren coordinación con los equipos afectados y una actualización conjunta de las referencias.
+La clave de texto identifica de forma única a cada módulo. La tabla registra los identificadores que aparecen en las fichas o rutas del repositorio. Para consultar la numeración general, revisa el [índice general del SCE](../../../README.md#índice-de-módulos). Los cambios de numeración requieren coordinación con los equipos afectados y una actualización conjunta de las referencias.
 
 | Clave de texto | Identificador en el repositorio | Módulo | Documento vigente |
 |---|---|---|---|
@@ -85,7 +85,7 @@ La clave de texto identifica de forma única a cada módulo. La tabla registra l
 | `catalogo-examenes` | M9 | Catálogo de exámenes | [Ficha](../../modulos/m9-catalogo-examenes.md) |
 | `periodos-escolares` | M10 en la ruta | Periodos escolares | [Ficha](../../modulos/m10-periodos-escolares.md) |
 
-La clase 20 asignó Inicio de sesión al Equipo 1 como módulo transversal. El prefijo heredado `m1` conserva la ruta de su ficha. El índice general reserva el nombre Módulo 1 para Alumnos, según la clase 15. Periodos escolares corresponde al Equipo 2 y su ruta usa M10. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
+Inicio de sesión es un módulo transversal del Equipo 1. Su ficha usa el prefijo heredado `m1`. El Módulo 1 corresponde a Alumnos. Periodos escolares corresponde al Equipo 2 y su ruta usa M10. Consulta el [índice de equipos](../../../teams-info.md) para ubicar a los responsables.
 
 ## 4. Extensiones permitidas
 
