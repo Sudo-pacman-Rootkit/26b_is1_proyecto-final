@@ -66,42 +66,7 @@ El sistema deberá permitir al Administrador / Coordinador modificar o cancelar 
 
 ## Diagrama de casos de uso
 
-```plantuml
-@startuml
-left to right direction
-skinparam packageStyle rectangle
-
-actor Alumno
-actor Profesor
-actor "Administrador / Coordinador" as Admin
-
-rectangle "MÓDULO DE ASIGNACIÓN DE AULAS" {
-  usecase "Consultar aulas y recursos\ndisponibles" as CU-01
-  usecase "Consultar horarios y\nasignaciones de espacios" as CU-02
-  usecase "Solicitar espacio para clases,\nexámenes o eventos" as CU-03
-  usecase "Registrar infraestructura\n(aulas y auditorios)" as CU-04
-  usecase "Gestionar capacidad y\nrecursos disponibles" as CU-05
-  usecase "Asignar y coordinar\nespacios" as CU-06
-  usecase "Validar disponibilidad\n(sin sobrecupos ni empalmes)" as CU-07
-  usecase "Modificar o cancelar\nasignación de espacio" as CU-08
-
-  CU-06 ..> CU-07 : <<include>>
-}
-
-Alumno --> CU-01
-Alumno --> CU-02
-Profesor --> CU-01
-Profesor --> CU-02
-Profesor --> CU-03
-Admin --> CU-01
-Admin --> CU-02
-Admin --> CU-03
-Admin --> CU-04
-Admin --> CU-05
-Admin --> CU-06
-Admin --> CU-08
-@enduml
-```
+[Fuente PlantUML del diagrama de casos de uso](../architecture/diagrams/nivel-1-modulos/n1-m8-aulas-grupos-dcu.wsd)
 
 ![Diagrama de casos de uso del Módulo 8: Aulas](../architecture/diagrams/nivel-1-modulos/n1-m8-aulas-grupos-dcu.png)
 
