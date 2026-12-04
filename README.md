@@ -106,6 +106,37 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 
 # Abreviaturas
 
+| Sigla | Significado en el proyecto |
+| --- | --- |
+| UML | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
+| RF | Requerimiento funcional. Identifica una función o comportamiento del sistema. |
+| RNF | Requerimiento no funcional. Identifica una condición o restricción, por ejemplo, de seguridad. |
+| CU / UC | Caso de uso (*use case*). Identifica una interacción que permite a un actor alcanzar un objetivo. |
+| DCU | Diagrama de casos de uso. Muestra los actores y los casos en los que participan. |
+| DCL | Diagrama de clases. Muestra las clases del modelo y sus relaciones. |
+| DCO | Diagrama de componentes. Muestra componentes y sus dependencias. |
+| DAC | Diagrama de actividades. Muestra el flujo de acciones y decisiones. |
+| DSE | Diagrama de secuencia. Muestra el orden de los mensajes entre participantes de un escenario. |
+| DES | Diagrama de estados. Muestra los estados de un objeto y las transiciones entre ellos. |
+
 # Nomenclaturas
+
+| Convención | Uso |
+| --- | --- |
+| `n0`, `n1`, `n2` | Nivel del modelo. `n0` corresponde al sistema completo, `n1` a un módulo y `n2` a modelos de detalle, que también pueden abarcar varios módulos. |
+| `m<N>` | Identificador de módulo en los nombres de diagramas. Por ejemplo, `m3` identifica Profesores. Usa el identificador del módulo que documentas. |
+| `RF-01`, `RNF-01` | Identificadores de requerimientos. En las referencias entre módulos, indica también el módulo al que pertenecen. |
+| `UC1`, `UC01`, `CU01`, `cu01` | Variantes de identificación de casos de uso. Cita el identificador tal como aparece en la ficha del módulo. En los nombres de los diagramas por caso se usa el sufijo `cu` seguido de dos dígitos. |
+| `.md`, `.wsd`, `.png` | Markdown para documentación, PlantUML para la fuente del diagrama e imagen PNG para su consulta. La fuente y la imagen de un diagrama comparten el nombre base. |
+
+En los nombres de diagramas se usan minúsculas y guiones para separar nivel, ámbito y tipo de diagrama. Si el diagrama corresponde a un caso de uso o describe los estados de un objeto, agrega el identificador del caso o el nombre del objeto al final.
+
+| Archivo | Cómo se lee |
+| --- | --- |
+| [`n0-sistema-actores.wsd`](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-actores.wsd) | Modelo de actores de todo el sistema. |
+| [`n1-m6-calificaciones-dse-cu03.wsd`](./docs/architecture/diagrams/nivel-1-modulos/n1-m6-calificaciones-dse-cu03.wsd) | Secuencia del caso `UC03`, Cerrar acta, en Calificaciones. |
+| [`n2-m6-m9-datos.wsd`](./docs/architecture/diagrams/nivel-2-especiales/n2-m6-m9-datos.wsd) | Modelo de datos compartido entre Calificaciones y Catálogo de exámenes. |
+
+Usa los nombres del modelo general de actores para los roles compartidos. Por ejemplo, escribe **Profesor** de forma consistente en fichas y diagramas. Conserva las especializaciones documentadas, como **Profesor aplicador**, cuando el modelo distinga el rol. Nombra los casos de uso con un verbo en infinitivo y su objeto, como **Registrar profesor**. Usa un mismo término para cada concepto compartido en casos de uso, diagramas y diccionario de datos.
 
 # Referencias bibliográficas
