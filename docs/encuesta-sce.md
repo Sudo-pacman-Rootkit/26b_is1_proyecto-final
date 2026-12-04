@@ -6,7 +6,7 @@ La encuesta de experiencia estudiantil reunió testimonios sobre el uso del Sist
 
 ## Formulario original
 
-[**Abrir la encuesta en Google Forms**](https://docs.google.com/forms/d/e/1FAIpQLScHRO0kN5Rwjoqp4UB2QVAq1dqZfjXNN22QLbHt7kqhIlXi8A/viewform?usp=header). El formulario cerró la recepción de respuestas. El cuestionario puede consultarse abajo.
+[**Abrir la encuesta en el editor de Google Forms**](https://docs.google.com/forms/d/1P7RZM6iixMl0YLSEM593iDFwEKUCu4t3g9YqMS4mC6E/edit). El formulario cerró la recepción de respuestas. El cuestionario puede consultarse abajo.
 
 ## Cuestionario
 
