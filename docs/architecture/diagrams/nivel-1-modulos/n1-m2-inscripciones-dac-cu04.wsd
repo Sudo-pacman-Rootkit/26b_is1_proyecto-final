@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 200
+title UC04 - Verificar ventana y turno - Actividad
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+|Inscripciones|
+start
+:Consultar periodo vigente;
+:Consultar ventana de inscripción en Periodo;
+if (¿Periodo y ventana habilitados?) then (No)
+ :Retornar no autorizado por fecha/periodo;
+else (Sí)
+ :Consultar estatus académico en Alumnos;
+ if (¿Estatus permite el trámite?) then (No)
+  :Retornar no autorizado por estatus;
+ else (Sí)
+  if (¿Existen reglas oficiales de turno?) then (Sí)
+   :Validar turno asignado;
+   if (¿Turno vigente?) then (No)
+    :Retornar no autorizado por turno;
+   else (Sí)
+    :Retornar autorizado;
+   endif
+  else (No)
+   :Retornar autorizado por ventana;
+  endif
+ endif
+endif
+stop
+note right
+No consultar VentanaCaptura de calificaciones.
+end note
+@enduml

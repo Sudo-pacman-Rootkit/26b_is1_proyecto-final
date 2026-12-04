@@ -1,0 +1,60 @@
+@startuml
+title Módulo 2 Inscripciones - Casos de uso
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBackgroundColor #F7FBFF
+skinparam rectangleBorderColor #326DAB
+skinparam usecaseBackgroundColor #E8F2FF
+skinparam usecaseBorderColor #326DAB
+skinparam actorBorderColor #326DAB
+skinparam ArrowColor #326DAB
+skinparam defaultFontColor #183B5D
+skinparam noteBackgroundColor ##FFF3CD
+skinparam noteBorderColor #D0A83D
+
+left to right direction
+
+actor "Alumno" as AL
+actor "Personal de control escolar" as CE
+actor "Coordinador académico" as CO
+
+rectangle "Módulo Inscripciones" {
+
+ usecase "CU01 Consultar oferta académica" as U1
+ usecase "CU02 Seleccionar materias" as U2
+ usecase "CU03 Confirmar inscripción" as U3
+ usecase "CU04 Verificar ventana y turno\nde inscripción" as U4
+ usecase "CU05 Validar requisitos académicos" as U5
+ usecase "CU06 Validar cupo disponible" as U6
+ usecase "CU07 Validar traslape de horario" as U7
+ usecase "CU08 Descargar comprobante" as U8
+ usecase "CU09 Consultar estado de\ninscripción o reinscripción" as U9
+ usecase "CU10 Consultar reporte de inscritos" as U10
+}
+
+AL -- U1
+AL -- U2
+AL -- U3
+AL -- U8
+AL -- U9
+
+CE -- U10
+CO -- U10
+
+U3 ..> U4 : <<include>>
+U3 ..> U5 : <<include>>
+U3 ..> U6 : <<include>>
+U3 ..> U7 : <<include>>
+
+note right of U4
+Las fechas de inscripción
+son administradas por
+Periodos escolares.
+end note
+
+
+@enduml

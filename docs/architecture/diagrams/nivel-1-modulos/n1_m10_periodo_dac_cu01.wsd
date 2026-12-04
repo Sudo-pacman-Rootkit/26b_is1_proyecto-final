@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de Actividad - UC01: Registrar Nuevo PeriodoEscolar
+skinparam shadowing false
+
+|Control Escolar|
+start
+:Abrir formulario de registro de PeriodoEscolar;
+:Ingresar clave, nombre y fechas de inicio/fin;
+
+|Sistema (Módulo PeriodoEscolar)|
+:Validar formato y coherencia de fechas;
+if (¿Fechas válidas y sin traslape?) then (Sí)
+  :Verificar si la clave del PeriodoEscolar ya existe;
+  if (¿Clave disponible?) then (Sí)
+    :Guardar PeriodoEscolar con estatus PLANIFICADO;
+    |Control Escolar|
+    :Visualizar confirmación de registro;
+    stop
+  else (No)
+    |Control Escolar|
+    :Mostrar error de clave duplicada;
+    stop
+  endif
+else (No)
+  |Control Escolar|
+  :Mostrar error en rango de fechas;
+  stop
+endif
+@enduml

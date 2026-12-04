@@ -2,11 +2,64 @@
 
 > Equipo 4
 
-## Resumen
+---
 
-El módulo de Asignaturas/Materias permite consultar y administrar la información académica de las unidades de aprendizaje de un programa educativo, incluyendo el mapa curricular, el avance curricular, las asignaturas sugeridas para el siguiente periodo y la información de cada asignatura.
+# Tabla de contenido
 
-## Objetivo y Alcance
+- [Resumen](#resumen)
+- [Definición de una asignatura o materia](#definición-de-una-asignatura-o-materia)
+- [Objetivo y Alcance](#objetivo-y-alcance)
+- [Requerimientos funcionales](#requerimientos-funcionales)
+- [Actores](#actores)
+- [Diagrama de casos de uso](#diagrama-de-casos-de-uso)
+- [Diagrama de componentes](#diagrama-de-componentes)
+- [Diagrama de actividades](#diagrama-de-actividades)
+- [Diagrama de secuencia](#diagrama-de-secuencia)
+- [Diagrama de estados](#diagrama-de-estados)
+- [Diagrama de clases](#diagrama-de-clases)
+- [Glosario y Abreviaturas](#glosario-y-abreviaturas)
+- [Requerimientos No funcionales](#requerimientos-no-funcionales)
+
+---
+
+# Resumen
+
+El módulo de **Asignaturas/Materias** permite consultar y administrar la información académica de las unidades de aprendizaje de un programa educativo, incluyendo el mapa curricular, el avance curricular, las asignaturas sugeridas para el siguiente periodo y la información propia de cada asignatura.
+
+También permite mantener la estructura académica del plan de estudios mediante el registro y modificación de asignaturas, la definición de sus datos académicos, su seriación y la asociación de su temario o programa de estudios.
+
+# Definición de una asignatura o materia
+
+Una **asignatura**, **materia** o **unidad de aprendizaje (U.A.)** es una unidad académica que forma parte del plan de estudios de un programa educativo.
+
+**Ejemplo:** Álgebra Lineal y Ensambladores son asignaturas pertenecientes al programa educativo de Ingeniería en Computación (ICO-F19).
+
+Cada asignatura posee información que permite identificarla, conocer su carga académica y ubicarla dentro de la estructura curricular. Los programas de estudio institucionales muestran de manera recurrente datos como la clave, el nombre de la unidad de aprendizaje, las horas teóricas y prácticas, los créditos, el carácter, el tipo, el periodo escolar, el área curricular, el núcleo de formación y la seriación.
+
+**Datos y metadatos principales de una asignatura**
+
+| Dato | Tipo conceptual | Descripción | Regla o condición |
+|---|---|---|---|
+| **Clave** | Texto | Identificador institucional de la unidad de aprendizaje. | Debe identificar de forma única a la asignatura dentro del catálogo correspondiente. |
+| **Nombre** | Texto | Nombre oficial de la asignatura o unidad de aprendizaje. | Es obligatorio. |
+| **Horas teóricas** | Número entero | Horas destinadas al desarrollo teórico de la asignatura. | Deben ser iguales o mayores que cero. |
+| **Horas prácticas** | Número entero | Horas destinadas a actividades prácticas. | Deben ser iguales o mayores que cero. |
+| **Total de horas** | Número entero | Carga horaria total de la unidad de aprendizaje. | Debe ser consistente con las horas teóricas y prácticas registradas. |
+| **Créditos** | Número entero | Valor académico asignado a la unidad de aprendizaje. | Debe corresponder al valor definido en el plan de estudios. |
+| **Carácter** | Catálogo | Clasificación de la asignatura. **Ejemplo:** Obligatoria u optativa. | Debe pertenecer a los valores definidos por el plan. |
+| **Tipo** | Catálogo | Forma académica de la unidad de aprendizaje. **Ejemplo:** Curso, taller o curso-taller. | Debe corresponder a un tipo válido. |
+| **Periodo escolar** | Catálogo | Periodo del plan en el que se ubica la asignatura. **Ejemplo:** Séptimo u Octavo. | Debe corresponder a la estructura del plan de estudios. |
+| **Área curricular** | Catálogo | Área académica o disciplinaria a la que pertenece la asignatura. **Ejemplo:** Ciencias Sociales y Humanidades. | Debe estar definida dentro del programa educativo. |
+| **Núcleo de formación** | Catálogo | Clasificación de la asignatura dentro del plan. **Ejemplo:** Básico, sustantivo o integral. | Debe pertenecer a los núcleos definidos por el plan. |
+| **U.A. antecedente** | Referencia a asignatura | Unidad de aprendizaje que antecede a otra dentro de una relación de seriación. | Puede no existir. |
+| **U.A. consecuente** | Referencia a asignatura | Unidad de aprendizaje relacionada como continuación dentro de la seriación. | Puede no existir. |
+| **Formación común** | Relación / catálogo | Indica si la unidad de aprendizaje es compartida con otros programas educativos. | Puede no aplicar. |
+| **Espacio académico** | Relación / catálogo | Espacio académico en el que la unidad de aprendizaje puede impartirse. | Una asignatura puede estar disponible en más de un espacio académico. |
+| **Estado** | Estado | Indica si la asignatura se encuentra activa o inactiva dentro del catálogo. | Una asignatura inactiva conserva su información histórica. |
+
+> **Nota:** Grupo, aula, horario, docente asignado y modalidad de impartición corresponden a la oferta de una asignatura en un periodo determinado y no a la definición base de la materia. **Por esta razón, estos datos no se contemplan dentro de la definición principal de una asignatura en este módulo.**
+
+# Objetivo y Alcance
 
 El objetivo del módulo es facilitar la consulta y administración de la información académica de las asignaturas y su relación con el plan de estudios.
 
@@ -24,141 +77,269 @@ El módulo contempla:
 - Gestión del plan de estudios y mapa curricular.
 - Registro del temario o programa de una asignatura.
 
-## Requerimientos funcionales
+# Requerimientos funcionales
 
-- **RF01.** El sistema deberá permitir al alumno consultar el mapa curricular de su programa educativo.
-- **RF02.** El sistema deberá permitir al alumno consultar su avance curricular mediante el estado de sus asignaturas.
-- **RF03.** El sistema deberá mostrar al alumno las asignaturas sugeridas para el siguiente periodo.
-- **RF04.** El sistema deberá permitir consultar la información académica de una asignatura.
-- **RF05.** El sistema deberá permitir buscar y filtrar asignaturas utilizando criterios disponibles, como nombre, periodo, núcleo o carácter.
-- **RF06.** El sistema deberá permitir al alumno y al docente consultar el temario o programa de una asignatura.
-- **RF07.** El sistema deberá permitir al coordinador de la carrera registrar una asignatura.
-- **RF08.** El sistema deberá permitir al coordinador de la carrera modificar la información de una asignatura.
-- **RF09.** El sistema deberá permitir al coordinador de la carrera activar o desactivar una asignatura sin eliminar su información histórica.
-- **RF10.** El sistema deberá permitir al coordinador definir los datos académicos de una asignatura, como créditos, carácter, núcleo y periodo.
-- **RF11.** El sistema deberá permitir al coordinador definir la seriación de las asignaturas.
-- **RF12.** El sistema deberá permitir al coordinador gestionar la organización de las asignaturas dentro del plan de estudios y mapa curricular.
-- **RF13.** El sistema deberá permitir al coordinador registrar el archivo o enlace institucional correspondiente al temario de una asignatura.
+| ID | Requerimiento |
+|---|---|
+| **RF01** | El sistema deberá permitir al alumno consultar el mapa curricular de su programa educativo. |
+| **RF02** | El sistema deberá permitir al alumno consultar su avance curricular mediante el estado de las asignaturas de su plan de estudios. |
+| **RF03** | El sistema deberá mostrar al alumno las asignaturas sugeridas para el siguiente periodo. |
+| **RF04** | El sistema deberá permitir consultar la información académica de una asignatura. |
+| **RF05** | El sistema deberá permitir buscar y filtrar asignaturas utilizando criterios disponibles, como clave, nombre, periodo escolar, área curricular, núcleo o carácter. |
+| **RF06** | El sistema deberá permitir al alumno y al docente consultar el temario o programa de una asignatura. |
+| **RF07** | El sistema deberá permitir al coordinador de la carrera registrar una asignatura. |
+| **RF08** | El sistema deberá permitir al coordinador de la carrera modificar la información de una asignatura. |
+| **RF09** | El sistema deberá permitir al coordinador de la carrera activar o desactivar una asignatura sin eliminar su información histórica. |
+| **RF10** | El sistema deberá permitir al coordinador definir los datos académicos de una asignatura, como horas teóricas, horas prácticas, créditos, carácter, tipo, área curricular, núcleo y periodo escolar. |
+| **RF11** | El sistema deberá permitir al coordinador definir la seriación de las asignaturas. |
+| **RF12** | El sistema deberá permitir al coordinador gestionar la organización de las asignaturas dentro del plan de estudios y mapa curricular. |
+| **RF13** | El sistema deberá permitir al coordinador registrar el archivo o enlace institucional correspondiente al temario o programa de estudios de una asignatura. |
 
-## Actores
+# Actores
 
-### Alumno
+| Actor | ¿Qué representa? | Funciones dentro del módulo |
+|---|---|---|
+| **Alumno** | Estudiante inscrito en un programa educativo. | Consulta el mapa curricular, su avance curricular, asignaturas sugeridas, información académica de las materias y temarios. |
+| **Docente** | Personal académico encargado de impartir una o más asignaturas. | Consulta la información académica y el temario o programa de las asignaturas. |
+| **Coordinador de la carrera** | Responsable académico de supervisar y mantener la estructura curricular del programa educativo. | Registra y modifica asignaturas, administra su estado, define datos académicos y seriación, organiza el plan de estudios y registra temarios o enlaces institucionales. |
 
-Usuario inscrito en un programa educativo que consulta la información relacionada con las asignaturas de su plan de estudios.
+# Diagrama de casos de uso
 
-**Características:**
-- Tiene acceso principalmente de consulta.
-- Puede visualizar el mapa y avance curricular.
-- Puede consultar asignaturas sugeridas para el siguiente periodo.
-- Puede consultar, buscar y filtrar asignaturas.
-- Puede consultar la información académica y el temario de una asignatura.
-- No puede modificar el catálogo ni el plan de estudios.
+Representa las funciones principales del módulo y los actores que interactúan con ellas.
 
-### Coordinador de la carrera
+**Código fuente:** [Archivo UML del diagrama de casos de uso](../docs/architecture/diagrams/e4_m4_asignaturas_casos_uso.uml)
 
-Usuario responsable de supervisar y mantener la estructura académica del programa educativo de su carrera.
+![Diagrama de casos de uso del Módulo 4: Asignaturas/Materias](../docs/architecture/diagrams/e4_m4_asignaturas_casos_uso.png)
 
-**Características:**
-- Puede registrar y modificar asignaturas.
-- Puede activar o desactivar asignaturas.
-- Puede definir datos académicos y seriación.
-- Puede organizar las asignaturas dentro del plan de estudios y mapa curricular.
-- Puede registrar el temario o enlace institucional de una asignatura.
+# Diagrama de componentes
 
-### Docente
+Representa los componentes que participan en las funcionalidades del módulo y sus relaciones. Se muestra un diagrama por cada caso de uso.
 
-Usuario académico encargado de impartir una o más asignaturas.
+# Diagrama de actividades
 
-**Características:**
-- Tiene acceso de consulta dentro de este módulo.
-- Puede consultar la información académica de una asignatura.
-- Puede consultar el temario o programa de una asignatura.
-- La captura de calificaciones no forma parte de este módulo.
+Representa el flujo de acciones y decisiones de cada funcionalidad. Se muestra un diagrama por cada caso de uso.
 
-## Diagrama de casos de uso
+Los flujos de los diagramas de actividades parten del **Menú principal** y desde ahí se accede al **Panel de Asignaturas/Materias** antes de seleccionar la funcionalidad correspondiente. Se considera que el actor cuenta con una sesión autenticada; la autenticación pertenece al **Módulo de Inicio de Sesión**.
 
-```plantuml
-@startuml
+## Alumno
 
-title Módulo 4. Asignaturas/Materias
+### UC01: Consultar mapa curricular
 
-left to right direction
-skinparam shadowing false
-skinparam roundcorner 15
+El alumno accede al módulo desde el menú principal y consulta la organización de las asignaturas correspondiente a su plan de estudios.
 
-actor "Alumno" as Alumno
-actor "Docente" as Docente
-actor "Coordinador de\nla carrera" as Coordinador
+**Código fuente:** [Diagrama de actividades UC01](../docs/architecture/diagrams/e4_m4_uc01_actividad.wsd)
 
-rectangle "Módulo 4. Asignaturas/Materias" {
+![Diagrama de actividades - UC01: Consultar mapa curricular](../docs/architecture/diagrams/e4_m4_uc01_actividad.png)
 
-    package "Trayectoria y plan de estudios" {
-        usecase "Consultar mapa\ncurricular" as UC1
-        usecase "Consultar avance\ncurricular" as UC2
-        usecase "Consultar asignaturas sugeridas\npara el siguiente periodo" as UC3
-    }
+### UC02: Consultar avance curricular
 
-    package "Consulta de asignaturas" {
-        usecase "Consultar información\nde asignatura" as UC4
-        usecase "Buscar y filtrar\nasignaturas" as UC5
-        usecase "Consultar temario\nde asignatura" as UC6
-    }
+El alumno consulta su avance curricular a partir del plan de estudios, las asignaturas acreditadas y las asignaturas inscritas.
 
-    package "Gestión académica" {
-        usecase "Registrar\nasignatura" as UC7
-        usecase "Modificar\nasignatura" as UC8
-        usecase "Activar o desactivar\nasignatura" as UC9
-        usecase "Definir datos académicos\nde la asignatura" as UC10
-        usecase "Definir seriación" as UC11
-        usecase "Gestionar plan de estudios\ny mapa curricular" as UC12
-        usecase "Registrar temario\nde asignatura" as UC13
-    }
-}
+**Código fuente:** [Diagrama de actividades UC02](../docs/architecture/diagrams/e4_m4_uc02_actividad.wsd)
 
-Alumno --> UC1
-Alumno --> UC2
-Alumno --> UC3
-Alumno --> UC4
-Alumno --> UC5
-Alumno --> UC6
+![Diagrama de actividades - UC02: Consultar avance curricular](../docs/architecture/diagrams/e4_m4_uc02_actividad.png)
 
-Docente --> UC4
-Docente --> UC6
+### UC03: Consultar asignaturas sugeridas
 
-Coordinador --> UC7
-Coordinador --> UC8
-Coordinador --> UC9
-Coordinador --> UC10
-Coordinador --> UC11
-Coordinador --> UC12
-Coordinador --> UC13
+El alumno consulta las asignaturas que puede considerar para el siguiente periodo de acuerdo con su trayectoria y las relaciones de seriación.
 
-note right of UC6
-  Propuesta de mejora:
-  permitir consultar directamente
-  el temario o programa de la asignatura.
-end note
+**Código fuente:** [Diagrama de actividades UC03](../docs/architecture/diagrams/e4_m4_uc03_actividad.wsd)
 
-@enduml
-```
+![Diagrama de actividades - UC03: Consultar asignaturas sugeridas](../docs/architecture/diagrams/e4_m4_uc03_actividad.png)
 
-![Diagrama de casos de uso del Módulo 4. Asignaturas/Materias](resources/imgs/m4_asignaturas_casos_uso.png)
+### UC05: Buscar y filtrar asignaturas
 
-## Glosario y Abreviaturas
+El alumno busca asignaturas mediante los criterios disponibles y puede ajustar los filtros para refinar los resultados.
 
-- **Asignatura/Materia (U.A.):** unidad de aprendizaje que forma parte del plan de estudios de un programa educativo.
-- **Mapa curricular:** representación de las asignaturas que integran un plan de estudios y su organización por periodos.
-- **Plan de estudios:** estructura académica que define las asignaturas que debe cursar un alumno dentro de una carrera.
-- **Seriación:** relación académica que establece una secuencia u orden entre determinadas asignaturas.
-- **Carácter:** clasificación de una asignatura, por ejemplo obligatoria u optativa.
-- **Núcleo:** área de formación a la que pertenece una asignatura.
-- **Avance curricular:** progreso del alumno dentro de su plan de estudios de acuerdo con las asignaturas acreditadas, inscritas o pendientes.
+**Código fuente:** [Diagrama de actividades UC05](../docs/architecture/diagrams/e4_m4_uc05_actividad.wsd)
 
-## Requerimientos No funcionales
+![Diagrama de actividades - UC05: Buscar y filtrar asignaturas](../docs/architecture/diagrams/e4_m4_uc05_actividad.png)
 
-- **RNF01 - Usabilidad.** La información de las asignaturas y del mapa curricular deberá presentarse de forma clara y comprensible para los usuarios.
-- **RNF02 - Rendimiento.** Las consultas, búsquedas y filtros de asignaturas deberán responder en un tiempo adecuado bajo condiciones normales de uso.
-- **RNF03 - Seguridad.** El sistema deberá restringir las funciones de modificación del catálogo y del plan de estudios a usuarios autorizados.
-- **RNF04 - Integridad.** El sistema deberá conservar la consistencia de la información académica al modificar asignaturas, seriaciones o el plan de estudios.
-- **RNF05 - Disponibilidad.** La información de las asignaturas deberá estar disponible para consulta durante los periodos en que los usuarios requieran acceder al sistema.
-- **RNF06 - Mantenibilidad.** La estructura del módulo deberá permitir actualizar asignaturas, planes de estudio y temarios sin afectar innecesariamente otros módulos.
+## Alumno y Docente
+
+### UC04: Consultar información de asignatura
+
+El alumno o docente consulta la información académica registrada de una asignatura seleccionada.
+
+**Código fuente:** [Diagrama de actividades UC04](../docs/architecture/diagrams/e4_m4_uc04_actividad.wsd)
+
+![Diagrama de actividades - UC04: Consultar información de asignatura](../docs/architecture/diagrams/e4_m4_uc04_actividad.png)
+
+### UC06: Consultar temario de asignatura
+
+El alumno o docente consulta el archivo o enlace institucional del temario asociado a una asignatura.
+
+**Código fuente:** [Diagrama de actividades UC06](../docs/architecture/diagrams/e4_m4_uc06_actividad.wsd)
+
+![Diagrama de actividades - UC06: Consultar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc06_actividad.png)
+
+## Coordinador de la carrera 
+
+### UC07: Registrar asignatura
+
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
+
+### UC08: Modificar asignatura
+
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
+
+### UC09: Activar o desactivar asignatura
+
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_diagrama_actividad.png)
+
+### UC10: Definir datos académicos
+
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
+
+### UC11: Definir seriación
+
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
+
+### UC13: Registrar temario de asignatura
+
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
+
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+
+
+### UC07: Registrar asignatura
+
+El coordinador registra una nueva asignatura después de validar los datos requeridos y comprobar que su clave no esté duplicada.
+
+**Código fuente:** [Diagrama de actividades UC07](../docs/architecture/diagrams/e4_m4_uc07_actividad.wsd)
+
+![Diagrama de actividades - UC07: Registrar asignatura](../docs/architecture/diagrams/e4_m4_uc07_actividad.png)
+
+### UC08: Modificar asignatura
+
+El coordinador modifica la información general de una asignatura existente conservando sus relaciones y antecedentes no modificados.
+
+**Código fuente:** [Diagrama de actividades UC08](../docs/architecture/diagrams/e4_m4_uc08_actividad.wsd)
+
+![Diagrama de actividades - UC08: Modificar asignatura](../docs/architecture/diagrams/e4_m4_uc08_actividad.png)
+
+### UC09: Activar o desactivar asignatura
+
+El coordinador cambia el estado de una asignatura sin eliminar su información histórica.
+
+**Código fuente:** [Diagrama de actividades UC09](../docs/architecture/diagrams/e4_m4_uc09_actividad.wsd)
+
+![Diagrama de actividades - UC09: Activar o desactivar asignatura](../docs/architecture/diagrams/e4_m4_uc09_actividad.png)
+
+### UC10: Definir datos académicos
+
+El coordinador define y valida la carga y clasificación académica de una asignatura.
+
+**Código fuente:** [Diagrama de actividades UC10](../docs/architecture/diagrams/e4_m4_uc10_actividad.wsd)
+
+![Diagrama de actividades - UC10: Definir datos académicos](../docs/architecture/diagrams/e4_m4_uc10_actividad.png)
+
+### UC11: Definir seriación
+
+El coordinador establece las relaciones de antecedente o consecuente entre asignaturas y el sistema valida su consistencia.
+
+**Código fuente:** [Diagrama de actividades UC11](../docs/architecture/diagrams/e4_m4_uc11_actividad.wsd)
+
+![Diagrama de actividades - UC11: Definir seriación](../docs/architecture/diagrams/e4_m4_uc11_actividad.png)
+
+### UC12: Gestionar plan de estudios y mapa curricular
+
+El coordinador organiza las asignaturas dentro del plan de estudios y actualiza la estructura del mapa curricular.
+
+**Código fuente:** [Diagrama de actividades UC12](../docs/architecture/diagrams/e4_m4_uc12_actividad.wsd)
+
+![Diagrama de actividades - UC12: Gestionar plan de estudios y mapa curricular](../docs/architecture/diagrams/e4_m4_uc12_actividad.png)
+
+### UC13: Registrar temario de asignatura
+
+El coordinador registra el archivo o enlace institucional del temario y lo asocia con la asignatura correspondiente.
+
+**Código fuente:** [Diagrama de actividades UC13](../docs/architecture/diagrams/e4_m4_uc13_actividad.wsd)
+
+![Diagrama de actividades - UC13: Registrar temario de asignatura](../docs/architecture/diagrams/e4_m4_uc13_actividad.png)
+# Diagrama de secuencia
+
+Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
+TODO-Falta informacion para complementar el resto de la informacion.
+
+# Diagrama de estados
+
+Representa los cambios de estado de los objetos principales del módulo. Se muestran los diagramas correspondientes a los objetos que poseen un ciclo de vida relevante.
+TODO-Falta informacion para complementar el resto de la informacion.
+
+# Diagrama de clases
+
+**Modelo de dominio de M4 para integrar al diagrama general.** Una `Asignatura` identifica la materia del catálogo. `AsignaturaPlan` describe cómo se cursa esa materia dentro de un plan. Esta distinción permite compartir una materia entre programas, conservar una sola clave institucional y cambiar su ubicación en un plan sin afectar los demás.
+
+[Código fuente del diagrama de clases de M4](../docs/architecture/diagrams/e4_m4_asignaturas_clases.wsd)
+
+![Clases de M4 con atributos, relaciones y multiplicidades del catálogo y del plan](../docs/architecture/diagrams/e4_m4_asignaturas_clases.png)
+
+**Cómo leer las relaciones**
+
+- Cada `PlanEstudios` corresponde a un programa educativo. Cada `AsignaturaPlan` pertenece a un único plan y apunta a una única asignatura. La pareja plan–asignatura identifica una incorporación al plan. El mapa curricular se obtiene al ordenar esas incorporaciones por periodo y mostrar sus relaciones de seriación (UC01 y UC12).
+- Una materia del plan puede tener cero o varios antecedentes y ser antecedente de otras. La flecha va de la materia que exige el requisito hacia la que debe acreditarse primero. Se propone validar en UC11 que ambos extremos pertenezcan al mismo plan y que la relación sea única, sin autorreferencias ni ciclos.
+- La carga y clasificación se modelan en `AsignaturaPlan` porque se validan contra el plan (UC04 y UC10). El periodo curricular expresa una posición como «séptimo». El periodo escolar de Inscripciones identifica una convocatoria o ciclo concreto. La formación común se reconoce cuando una materia figura en planes de programas distintos.
+- M4 conserva la asignatura al desactivarla (UC09). Una materia puede tener varios espacios académicos y, para UC06 y UC13, una referencia de temario vigente. Un espacio académico es una unidad donde puede impartirse la materia. Aulas gestiona la disponibilidad de salones.
+
+**Puntos de integración para los demás equipos**
+
+| Módulo | Datos que se intercambian con M4 | Uso en el modelo general |
+|---|---|---|
+| Alumnos | Aporta el identificador del alumno y el plan asociado. | Vincular la trayectoria con `PlanEstudios` para UC01–UC03. |
+| Inscripciones | Aporta las asignaturas inscritas del alumno y el periodo de la inscripción. Consume el catálogo y los antecedentes por plan. | Enlazar la oferta con `Asignatura` y consultar los prerrequisitos en `AsignaturaPlan`, nombre ya utilizado en la secuencia de Inscripciones. |
+| Registro de Calificaciones | Aporta el resultado oficial de acreditación por alumno y asignatura. | M4 cruza los resultados con las materias del plan para calcular avance y sugerencias (UC02–UC03). En el modelo de E6, la calificación pertenece a un alumno y un acta. El acta identifica el grupo que permite llegar a la asignatura. |
+| Calendario de exámenes | Su clase externa `ReferenciaAsignatura` apunta a la materia de un examen. | Vincularla con `Asignatura`. Calendario usa UUID y M4 propone un entero. Ambos equipos deben acordar el tipo de `idAsignatura` al integrar. |
+| Aulas / Grupos y Profesores | La oferta de un grupo referencia la asignatura del catálogo. | Grupo, aula, horario y profesor asignado se relacionan con la impartición en un periodo. |
+
+Para conciliar el modelo entre equipos se proponen `idAsignatura` e `idPlan` como identificadores numéricos compartidos y `clave` como identificador institucional del catálogo. Las clases y multiplicidades de esta vista son la propuesta de M4 para esa integración.
+
+# Glosario y Abreviaturas
+
+| Término | Definición |
+|---|---|
+| **Asignatura / Materia / U.A.** | Unidad de aprendizaje que forma parte del plan de estudios de un programa educativo. |
+| **Programa educativo** | Carrera o programa académico al que pertenece un plan de estudios. |
+| **Plan de estudios** | Estructura académica que define y organiza las unidades de aprendizaje de un programa educativo. |
+| **Mapa curricular** | Representación de las asignaturas que integran un plan de estudios y su organización por periodos. |
+| **Seriación** | Relación académica que establece una secuencia entre determinadas unidades de aprendizaje. |
+| **Carga académica** | Conjunto de horas y créditos asociados a una unidad de aprendizaje. |
+| **Carácter** | Clasificación de una asignatura, por ejemplo obligatoria u optativa. |
+| **Tipo** | Forma académica de una unidad de aprendizaje, por ejemplo curso, taller o curso-taller. |
+| **Área curricular** | Área académica o disciplinaria a la que pertenece una asignatura. |
+| **Núcleo de formación** | Clasificación de una unidad de aprendizaje dentro de los núcleos básico, sustantivo o integral. |
+| **Periodo escolar** | Periodo del plan de estudios en el que se ubica una asignatura, por ejemplo Séptimo u Octavo. |
+| **Temario / Programa de estudios** | Documento institucional que contiene la identificación, objetivos, contenidos y organización de una unidad de aprendizaje. |
+| **Avance curricular** | Progreso del alumno dentro de su plan de estudios de acuerdo con el estado de sus asignaturas. |
+| **Asignatura sugerida** | Materia que puede recomendarse al alumno para un periodo posterior de acuerdo con su situación académica y el plan de estudios. |
+| **RF** | Requerimiento funcional. |
+| **RNF** | Requerimiento no funcional. |
+| **UC** | Caso de uso (*Use Case*). |
+| **UML** | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
+
+# Requerimientos No funcionales
+
+| ID | Categoría | Requerimiento |
+|---|---|---|
+| **RNF01** | Usabilidad | La información de las asignaturas y del mapa curricular deberá presentarse de forma clara y comprensible para los usuarios. |
+| **RNF02** | Rendimiento | Las consultas, búsquedas y filtros de asignaturas deberán responder en un tiempo adecuado bajo condiciones normales de uso. |
+| **RNF03** | Seguridad | El sistema deberá restringir las funciones de modificación del catálogo y del plan de estudios a usuarios autorizados. |
+| **RNF04** | Integridad | El sistema deberá conservar la consistencia de la información académica al modificar asignaturas, seriaciones o el plan de estudios. |
+| **RNF05** | Disponibilidad | La información de las asignaturas deberá estar disponible para consulta durante los periodos en que los usuarios requieran acceder al sistema. |
+| **RNF06** | Mantenibilidad | La estructura del módulo deberá permitir actualizar asignaturas, planes de estudio y temarios sin afectar innecesariamente otros módulos. |

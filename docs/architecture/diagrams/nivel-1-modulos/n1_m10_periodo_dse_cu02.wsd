@@ -1,0 +1,39 @@
+@startuml
+title Diagrama de Secuencia - UC02: Activar PeriodoEscolar
+skinparam shadowing false
+
+actor "Control Escolar" as CE
+boundary "Interfaz Web\n(Front-end)" as UI
+control "API REST\n(Módulo Periodo)" as API
+entity "PeriodoEscolar" as Entidad
+database "Base de Datos" as DB
+
+CE -> UI : 1. Solicitar activación de PeriodoEscolar
+activate UI
+UI -> API : 2. PATCH /periodos-escolares/{id}/activar
+activate API
+
+API -> DB : 3. SELECT * FROM PeriodoEscolar WHERE estatus = 'ACTIVO'
+activate DB
+DB --> API : 4. Resultado de periodo activo actual
+
+alt No existe otro PeriodoEscolar activo
+    API -> Entidad : 5. cambiarEstatus(ACTIVO)
+    activate Entidad
+    Entidad --> API : 6. Transición válida
+    deactivate Entidad
+
+    API -> DB : 7. UPDATE PeriodoEscolar SET estatus = 'ACTIVO'
+    DB --> API : 8. Actualización exitosa
+    deactivate DB
+
+    API --> UI : 9. HTTP 200 OK
+    UI --> CE : 10. Notificar que el PeriodoEscolar está activo
+else Ya existe un PeriodoEscolar activo
+    API --> UI : 9. HTTP 409 Conflict
+    UI --> CE : 10. Advertir que debe finalizarse el periodo vigente primero
+end
+
+deactivate API
+deactivate UI
+@enduml

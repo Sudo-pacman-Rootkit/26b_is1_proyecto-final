@@ -1,0 +1,28 @@
+@startuml
+title Diagrama de estados - Registro de profesor
+
+[*] --> EnProceso : Inicia el registro
+
+state EnProceso {
+  [*] --> Borrador
+
+  state Borrador : Al entrar / Mostrar formulario con los datos capturados\nDurante / Capturar datos del profesor
+  state EnValidacion : Al entrar / Recibir datos capturados\nDurante / Validar campos y verificar duplicado\nAl salir / Detener validación en curso
+
+  Borrador --> EnValidacion : Guardar
+  EnValidacion --> Borrador : Datos inválidos / duplicado
+}
+
+EnProceso : Al entrar / Abrir formulario de registro vacío
+EnProceso : Durante / Mantener disponibles los datos capturados
+EnProceso : Al salir / Cerrar formulario
+
+state Registrado : Al entrar / Guardar profesor en la BD\nDurante / Mostrar confirmación
+state Cancelado : Al entrar / Descartar datos capturados
+
+EnValidacion --> Registrado : Datos válidos
+EnProceso --> Cancelado : Cancelar
+
+Registrado --> [*]
+Cancelado --> [*]
+@enduml

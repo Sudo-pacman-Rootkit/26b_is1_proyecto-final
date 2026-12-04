@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M6 · UC03 · Cerrar acta · Secuencia
+actor "Profesor" as A
+boundary "Interfaz de Registro de calificaciones" as UI
+control "Servicio de Registro de calificaciones" as S
+participant "Inscripciones" as X
+database "Datos del módulo" as DB
+autonumber
+A -> UI : Solicita el cierre del acta de su grupo
+UI -> S : Cerrar acta
+S -> X : Comparar lista inscrita con resultados del acta
+X --> S : Resultado de la consulta
+alt Acta en captura y todos tienen calificación o\nNP
+  S -> DB : Generar acta (UC08) y registrar cierre
+  S --> UI : Acta cerrada, disponible para oficializar
+else Condición incumplida
+  S --> UI : Indicar resultados faltantes o estado\nincompatible
+end
+UI --> A : Mostrar resultado
+@enduml

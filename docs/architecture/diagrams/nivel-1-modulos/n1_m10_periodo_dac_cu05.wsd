@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de Actividad - UC05: Gestionar VentanaCaptura
+skinparam shadowing false
+
+|Control Escolar|
+start
+:Seleccionar PeriodoEscolar;
+:Abrir gestión de VentanaCaptura;
+:Definir o modificar tipo de evaluación y fechas de captura;
+
+|Sistema (Módulo PeriodoEscolar)|
+:Consultar fechas de inicio y fin del PeriodoEscolar;
+if (¿VentanaCaptura está dentro del PeriodoEscolar?) then (Sí)
+  if (¿Hay conflicto con otra VentanaCaptura del mismo tipo?) then (Sí)
+    |Control Escolar|
+    :Mostrar aviso de traslape de fechas;
+    stop
+  else (No)
+    :Guardar o actualizar VentanaCaptura;
+    |Control Escolar|
+    :Confirmar calendario de captura de calificaciones;
+    stop
+  endif
+else (No)
+  |Control Escolar|
+  :Mostrar error de fechas fuera del PeriodoEscolar;
+  stop
+endif
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 200
+title UC07 - Validar traslape de horario - Actividades
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+
+
+|Inscripciones|
+start
+:Recibir grupos seleccionados;
+:Consultar horarios en Aulas/Grupos;
+:Ordenar por día y hora;
+while (¿Quedan pares por comparar?) is (Sí)
+ if (¿Mismo día e intervalos superpuestos?) then (Sí)
+  :Registrar conflicto entre grupos;
+ endif
+endwhile (No)
+if (¿Existen traslapes?) then (Sí)
+ :Retornar inválido con detalle;
+else (No)
+ :Retornar válido;
+endif
+stop
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #325D78
+skinparam usecaseBackgroundColor #E3F2F5
+skinparam actorBackgroundColor #DCF2E7
+skinparam participantBackgroundColor #E3F2F5
+skinparam componentBackgroundColor #DCEEF4
+skinparam activityBackgroundColor #E3F2F5
+skinparam activityDiamondBackgroundColor #FFEBC9
+skinparam stateBackgroundColor #DCEEF4
+skinparam classBackgroundColor #E3F2F5
+skinparam databaseBackgroundColor #FFF1D8
+skinparam rectangleBackgroundColor #E3F2F5
+skinparam packageBackgroundColor #F4F8FA
+skinparam classAttributeIconSize 0
+skinparam roundcorner 10
+title M9 · UC02 · Modificar o desactivar tipo de examen · Actividades
+|Coordinador académico|
+start
+:Selecciona tipo y solicita editar requisitos o\ndesactivarlo;
+|Catálogo de exámenes|
+:Consultar si existen exámenes pendientes del\ntipo;
+if (Tipo activo, sin exámenes pendientes y datos\nválidos?) then (sí)
+if (¿Se solicita modificar requisitos?) then (sí)
+:Versionar requisitos modificados;
+else (no)
+:Desactivar el tipo conservando versiones\nprevias;
+endif
+:Catálogo actualizado con historial;
+else (no)
+:Bloquear el cambio y explicar la causa;
+endif
+stop
+@enduml
