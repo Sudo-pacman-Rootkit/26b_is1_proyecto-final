@@ -56,7 +56,7 @@ De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo
 
 ## 4. Casos de Uso del Módulo
 
-Las secciones con solo una imagen tienen pendiente incorporar la fuente PlantUML.
+Las fuentes enlazadas corresponden a las imágenes publicadas.
 
 ### Diagrama de Casos de Uso
 * **Archivo fuente PlantUML:** [`e1_m1_iniciodesion_casos_uso.uml`](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcu.wsd)
@@ -126,6 +126,8 @@ Las secciones con solo una imagen tienen pendiente incorporar la fuente PlantUML
 
 ### Diagrama de Contexto Nivel 1
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-contexto.wsd)
+
 ![Diagrama de Contexto Nivel 1 - Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-contexto.png)
 
 ---
@@ -134,6 +136,8 @@ Las secciones con solo una imagen tienen pendiente incorporar la fuente PlantUML
 
 Modela la estructura estática del módulo, incluyendo los atributos y métodos de `Usuario`, la gestión de instancias en `Sesion`, la lógica central en `ControladorAutenticacion` y el historial de auditoría en `BitacoraAcceso`.
 
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcl.wsd)
 
 ![Diagrama de Clases - Inicio de Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dcl.png)
 
@@ -145,11 +149,15 @@ Modela la estructura estática del módulo, incluyendo los atributos y métodos 
 Modela el ciclo de vida de la cuenta dentro del alcance del módulo, iniciando en estado `Habilitada` (con los subestados `SinSesionActiva` y `ConSesionActiva`) y contemplando las transiciones hacia `Bloqueada`, `EnRecuperacion` y `Deshabilitada`.
 
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-cuenta-usuario.wsd)
+
 ![Diagrama de Estados - Cuenta de Usuario](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-cuenta-usuario.png)
 
 ### 7.2 Estados de la Sesión de Usuario
 Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, pasando por `Autenticando` y `Activa`, hasta su finalización en `Cerrada` o `Expirada`.
 
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-sesion-usuario.wsd)
 
 ![Diagrama de Estados - Sesión de Usuario](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-des-sesion-usuario.png)
 
@@ -159,17 +167,25 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 
 ### 8.1 Secuencia CU-01: Iniciar Sesión
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu01.wsd)
+
 ![Diagrama de Secuencia - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu01.png)
 
 ### 8.2 Secuencia CU-02: Cerrar Sesión
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu02.wsd)
 
 ![Diagrama de Secuencia - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu02.png)
 
 ### 8.3 Secuencia CU-03: Cambiar Contraseña
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu03.wsd)
+
 ![Diagrama de Secuencia - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu03.png)
 
 ### 8.4 Secuencia CU-04: Recuperar Contraseña
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu04.wsd)
 
 ![Diagrama de Secuencia - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dse-cu04.png)
 
@@ -179,17 +195,25 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 
 ### 9.1 Actividad CU-01: Iniciar Sesión
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu01.wsd)
+
 ![Diagrama de Actividades - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu01.png)
 
 ### 9.2 Actividad CU-02: Cerrar Sesión
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu02.wsd)
 
 ![Diagrama de Actividades - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu02.png)
 
 ### 9.3 Actividad CU-03: Cambiar Contraseña
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu03.wsd)
+
 ![Diagrama de Actividades - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu03.png)
 
 ### 9.4 Actividad CU-04: Recuperar Contraseña
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu04.wsd)
 
 ![Diagrama de Actividades - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dac-cu04.png)
 
@@ -199,17 +223,25 @@ Modela el ciclo de vida de una sesión individual desde el estado `SinSesion`, p
 
 ### 10.1 Componentes CU-01: Iniciar Sesión
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu01.wsd)
+
 ![Diagrama de Componentes - Iniciar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu01.png)
 
 ### 10.2 Componentes CU-02: Cerrar Sesión
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu02.wsd)
 
 ![Diagrama de Componentes - Cerrar Sesión](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu02.png)
 
 ### 10.3 Componentes CU-03: Cambiar Contraseña
 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu03.wsd)
+
 ![Diagrama de Componentes - Cambiar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu03.png)
 
 ### 10.4 Componentes CU-04: Recuperar Contraseña
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu04.wsd)
 
 ![Diagrama de Componentes - Recuperar Contraseña](../architecture/diagrams/nivel-1-modulos/n1-m1-inicio-sesion-dco-cu04.png)
 
