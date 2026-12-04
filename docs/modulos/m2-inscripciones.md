@@ -73,7 +73,7 @@ CU-08 ..> CU-03 : <<extend>>
 
 ### 5.2 diagramas de secuencia
 
-Las secuencias incluyen imágenes y quedan pendientes sus fuentes PlantUML.
+Cada secuencia incluye su imagen y la fuente PlantUML correspondiente.
 5.2.1 consultar oferta académica
 ```plantuml
 @startuml
@@ -102,6 +102,8 @@ C --> UI : oferta disponible
 UI --> Alumno : muestra oferta académica
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu01.wsd)
+
 ![Diagrama de secuencia del CU-01](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu01.png)
 5.2.2 seleccionar asignaturas
 ```plantuml
@@ -128,6 +130,8 @@ UI -> C : quitarDeSeleccion(idGrupo)
 C --> UI : selección actualizada
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu02.wsd)
+
 ![Diagrama de secuencia del CU-02](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu02.png)
 5.2.3 confirmar inscripción
 ```plantuml
@@ -177,6 +181,8 @@ else autorizado
 end
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu03.wsd)
+
 ![Diagrama de secuencia del CU-03](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu03.png)
 5.2.4 verificar ventana y turno de inscripción
 ```plantuml
@@ -214,6 +220,8 @@ end
 UI --> Alumno : muestra resultado
 @enduml
 ``` 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu04.wsd)
+
 ![Diagrama de secuencia del CU-04](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu04.png)
 5.2.5 validar requisitos académicos
 ```plantuml
@@ -251,6 +259,8 @@ else todos cumplidos
 end
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu05.wsd)
+
 ![Diagrama de secuencia del CU-05](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu05.png)
 5.2.6 validar cupo disponible
 ```plantuml
@@ -279,6 +289,8 @@ else todos con cupo
 end
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu06.wsd)
+
 ![Diagrama de secuencia del CU-06](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu06.png)
 5.2.7 validar traslape de horario
 ```plantuml
@@ -308,6 +320,8 @@ else sin traslapes
 end
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu07.wsd)
+
 ![Diagrama de secuencia del CU-07](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu07.png)
 5.2.8 descargar comprobante
 ```plantuml
@@ -336,6 +350,8 @@ else inscripción válida
 end
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu08.wsd)
+
 ![Diagrama de secuencia del CU-08](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu08.png)
 5.2.9 consultar estado de inscripción o reinscripción 
 ```plantuml
@@ -365,6 +381,8 @@ end
 UI --> Alumno : muestra estado, folio y detalle
 @enduml
 ```
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu09.wsd)
+
 ![Diagrama de secuencia del CU-09](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu09.png)
 5.2.10 consultar reporte de inscritos
 ```plantuml
@@ -400,6 +418,8 @@ else con permiso
 end
 @enduml
 ``` 
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu10.wsd)
+
 ![Diagrama de secuencia del CU-10](../architecture/diagrams/nivel-1-modulos/n1-m2-inscripciones-dse-cu10.png)
 ### 5.3 diagramas de actividades
 5.3.1 consultar oferta academica
