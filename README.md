@@ -166,7 +166,6 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 ## Índice de módulos
 
 - [Módulo 1: Alumnos](docs/modulos/m1-alumnos.md)
-- [Módulo 1: Inicio de sesión](docs/modulos/m1-inicio-sesion.md)
 - [Módulo 2: Inscripciones](docs/modulos/m2-inscripciones.md)
 - [Módulo 3: Profesores](docs/modulos/m3-profesores.md)
 - [Módulo 4: Asignaturas y materias](docs/modulos/m4-asignaturas.md)
@@ -176,7 +175,7 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 - [Módulo 9: Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md)
 - [Módulo 10: Periodos escolares](docs/modulos/m10-periodos-escolares.md)
 
-Alumnos e Inicio de sesión comparten el número 1 en sus fichas vigentes. Sus claves `alumnos` e `inicio-sesion` los distinguen en las rutas y referencias. Consulta la [asignación de equipos](teams-info.md).
+**Módulo transversal del Equipo 1.** [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) gestiona la autenticación y la autorización para los módulos del SCE. Consulta la [asignación de equipos](teams-info.md).
 
 ## Autenticación y autorización
 
