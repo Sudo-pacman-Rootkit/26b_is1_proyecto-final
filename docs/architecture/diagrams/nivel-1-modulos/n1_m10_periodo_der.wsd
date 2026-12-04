@@ -1,0 +1,47 @@
+@startuml
+title Diagrama Entidad-Relación - Módulo PeriodoEscolar
+skinparam shadowing false
+hide circle
+
+entity "PeriodoEscolar" as periodo {
+  * **id_periodo** : INT <<PK>>
+  --
+  * clave : VARCHAR(20) <<UK>>
+  * nombre : VARCHAR(100)
+  * tipo_periodo : VARCHAR(20)
+  * fecha_inicio : DATE
+  * fecha_fin : DATE
+  * estado : VARCHAR(15)
+  * creado_en : TIMESTAMP
+}
+
+entity "VentanaCaptura" as v_captura {
+  * **id_ventana_captura** : INT <<PK>>
+  --
+  * **id_periodo** : INT <<FK>>
+  * **clave_tipo_examen** : VARCHAR(10) <<FK>>
+  * fecha_inicio : DATETIME
+  * fecha_fin : DATETIME
+  * estado_ventana : VARCHAR(15)
+}
+
+entity "VentanaInscripcion" as v_inscripcion {
+  * **id_ventana_inscripcion** : INT <<PK>>
+  --
+  * **id_periodo** : INT <<FK>>
+  * modalidad : VARCHAR(25)
+  * fecha_inicio : DATETIME
+  * fecha_fin : DATETIME
+  * estado_ventana : VARCHAR(15)
+}
+
+entity "TipoExamen" as tipo_examen #F4F6F8 {
+  * **clave** : VARCHAR(10) <<PK>>
+  --
+  * nombre : VARCHAR(60)
+}
+
+periodo ||--o{ v_captura : "1:N (contiene)"
+periodo ||--o{ v_inscripcion : "1:N (contiene)"
+tipo_examen ||--o{ v_captura : "1:N (clasifica)"
+@enduml
