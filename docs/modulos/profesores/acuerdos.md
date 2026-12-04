@@ -1,18 +1,16 @@
-# Propuesta de acuerdos del módulo Profesores
+# Reglas de integración del módulo Profesores
 
-**Estado:** pendiente de validación por los equipos responsables.
-
-La ficha desarrolla los acuerdos pendientes de los bloques [A](bloque_a.md), [B](bloque_b.md) y [C](bloque_c.md). Los identificadores de casos y requisitos son los de la [ficha de Profesores](../m3-profesores.md). Cada propuesta indica quién debe validarla y cómo comprobarla.
+Esta ficha reúne las reglas documentadas para el perfil docente, la unicidad del padrón y la baja lógica. Los identificadores corresponden a la [ficha de Profesores](../m3-profesores.md).
 
 ## Cuenta y perfil propio
 
-| Tema | Regla propuesta | Quién valida |
-|---|---|---|
-| Identidad y vínculo | Inicio de sesión identifica la cuenta autenticada mediante una clave interna estable. Profesores conserva el vínculo explícito entre esa clave y el identificador docente. Cada cuenta de profesor apunta como máximo a un registro y cada registro admite como máximo una cuenta vinculada. El administrador escolar verifica el vínculo antes de habilitar el acceso al perfil. | E1 y E3. Confirmar de dónde se obtiene la clave y quién atiende altas y correcciones del vínculo. |
-| Acceso al perfil | En CU-05 y CU-06 el sistema resuelve el registro desde la sesión y verifica el rol de Profesor y el estado activo del registro. Una cuenta sin vínculo o un vínculo a un registro inexistente bloquean el acceso y se distinguen para soporte. Cambiar el correo de acceso conserva el vínculo existente. | E1 y E3. Confirmar el comportamiento con una sesión en curso y cuentas con más de un rol. |
-| Campos editables | En CU-06 el profesor puede actualizar su teléfono de contacto. Nombre, apellidos y especialidad quedan bajo control administrativo. El identificador interno permanece estable y el estado se modifica mediante su operación correspondiente. E1 y E3 deben confirmar si el correo de la ficha es el mismo correo institucional de acceso y quién lo mantiene. | E1 y E3. Confirmar la lista de campos, la responsabilidad sobre el correo y el formato de teléfono. |
+| Tema | Regla de integración |
+|---|---|
+| Identidad y vínculo | Inicio de sesión valida `idSesion` y entrega `idUsuario` y los roles vigentes. El Administrador escolar verifica el alta del vínculo entre la cuenta activa con rol Profesor y el registro docente activo. Profesores conserva y verifica la unicidad del vínculo en ambos extremos. |
+| Acceso al perfil | CU-05 y CU-06 resuelven el registro mediante `idUsuario` y verifican en cada operación la sesión, el rol Profesor y el estado activo. Una cuenta sin vínculo, un registro inexistente o una baja impiden el acceso. Un cambio de correo conserva el vínculo. |
+| Campos editables | CU-06 permite actualizar el teléfono de contacto. El correo institucional se usa al autenticar y verificar la cuenta durante el alta del vínculo. La edición administrativa del padrón se rige por CU-03. |
 
-La propuesta toma como base la gestión de sesiones y credenciales de [Inicio de sesión](../m1-inicio-sesion.md), y las reglas de perfil propio de [CU-05](cu-05-perfil.md) y [CU-06](cu-06-actualizar.md).
+Consulta el [contrato de integración en Inicio de sesión](../m1-inicio-sesion.md#integración-con-el-perfil-docente) y las fichas de [CU-05](cu-05-perfil.md) y [CU-06](cu-06-actualizar.md).
 
 ## Duplicados y baja lógica
 

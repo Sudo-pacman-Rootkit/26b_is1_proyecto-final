@@ -4,7 +4,7 @@
 |---|---|
 | Actor | Administrador escolar. |
 | Requisitos de origen | RF-01, RF-02 y RF-08 del módulo oficial. |
-| Antes de comenzar | Sesión identificada y permiso de alta. Datos básicos capturados según las reglas que acuerde E3. |
+| Antes de comenzar | Sesión identificada y permiso de alta. Nombre, al menos un apellido y correo institucional capturados. Teléfono y especialidad son opcionales. |
 | Resultado | Alta confirmada con identificador, o rechazo informado sin confirmar un nuevo registro. |
 | Alternativas representadas | Cancelación, recarga con aviso, permiso insuficiente, formato inválido, registro duplicado y fallo al guardar. |
 
