@@ -10,7 +10,7 @@ actor "Alumno / Profesor / Coordinador académico" as A
 boundary "Interfaz de asignaturas" as UI
 control "Controlador de asignaturas" as C
 entity "Servicio de asignaturas" as S
-database "Repositorio académico M4" as BD
+database "Repositorio académico" as BD
 A -> UI: Indicar texto y filtros
 UI -> C: Buscar asignaturas(criterios)
 C -> C: Validar ámbito autorizado

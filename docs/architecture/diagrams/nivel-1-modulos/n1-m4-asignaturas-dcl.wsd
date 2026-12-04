@@ -54,6 +54,10 @@ class Temario {
  +referencia : VARCHAR(2048)
  +vigente : BOOLEAN
 }
+class AsignaturaEspacio {
+ +idAsignatura : INT
+ +idEspacio : INT
+}
 class EspacioAcademico {
  +idEspacio : INT
  +nombre : VARCHAR(160)
@@ -64,7 +68,8 @@ Asignatura "1" -- "0..*" AsignaturaPlan
 AsignaturaPlan "1" -- "0..*" Seriacion : consecuente
 Seriacion "0..*" --> "1" AsignaturaPlan : antecedente
 Asignatura "1" -- "0..*" Temario
-Asignatura "0..*" -- "0..*" EspacioAcademico
+Asignatura "1" -- "0..*" AsignaturaEspacio
+EspacioAcademico "1" -- "0..*" AsignaturaEspacio
 note bottom of Seriacion
 Ambos extremos pertenecen al mismo plan;
 sin autorreferencia, duplicados ni ciclos.

@@ -10,7 +10,7 @@ actor "Alumno / Profesor / Coordinador académico" as A
 boundary "Interfaz de asignaturas" as UI
 control "Controlador curricular" as C
 entity "Servicio curricular" as S
-database "Repositorio académico M4" as BD
+database "Repositorio académico" as BD
 participant "Alumnos" as ALU
 A -> UI: Solicitar mapa curricular
 UI -> C: Consultar mapa

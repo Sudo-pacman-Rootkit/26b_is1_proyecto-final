@@ -19,70 +19,23 @@ skinparam componentStyle rectangle
 
 actor "Alumno" as Alumno
 actor "Profesor" as Profesor
-actor "Coordinador\nacadémico" as Coordinador
-
-component "Módulo\nAlumnos" as MAlumnos #F7FBFF
-component "Módulo\nInscripciones" as MInscripciones #F7FBFF
-component "Módulo Periodos\nescolares" as MPeriodos #F7FBFF
-component "Módulo\nCalificaciones" as MCalificaciones #F7FBFF
-
-rectangle "Repositorio institucional\nde temarios\n(Propuesta)" as Repositorio #FFF2CC
-
-frame "Sistema de Gestión Académica\nMódulo Asignaturas/Materias" {
-
-    rectangle "Interfaz Web\n(Front-end)" as Frontend #DCEEFF
-    rectangle "API REST\n(Back-end)" as API #DCEEFF
-
-    frame "Subsistemas funcionales" {
-        rectangle "Consulta de\nasignaturas" as Consulta #DCEEFF
-        rectangle "Trayectoria y\nplan de estudios" as Trayectoria #DCEEFF
-        rectangle "Gestión\nacadémica" as Gestion #DCEEFF
-        rectangle "Gestión de\ntemarios" as Temarios #DCEEFF
-    }
-
-    database "Datos curriculares\nde M4" as DB #FFF2CC
-}
-
-Alumno --> Frontend : consultar mapa propio, avance,\nsugerencias, asignaturas y temarios
-
-Profesor --> Frontend : consultar mapas autorizados,\nasignaturas y temarios
-
-Coordinador --> Frontend : consultar mapas y asignaturas;\nadministrar planes, seriación y temarios
-
-Frontend --> API : HTTPS / REST / JSON
-
-API --> Consulta : solicitudes de consulta\nde asignaturas
-API --> Trayectoria : solicitudes de trayectoria\ny plan de estudios
-API --> Gestion : solicitudes de gestión\nacadémica
-API --> Temarios : solicitudes sobre\ntemarios
-
-Consulta --> DB : SQL
-Trayectoria --> DB : SQL
-Gestion --> DB : SQL
-Temarios --> DB : SQL
-
-MAlumnos --> Trayectoria : programa educativo\ny plan del alumno
-MCalificaciones --> Trayectoria : estado de\nacreditación
-MInscripciones --> Trayectoria : inscripciones\nvigentes del alumno
-MPeriodos --> Trayectoria : periodo escolar\nactivo
-
-Temarios ..> Repositorio : consulta / registro\nde temarios
-Repositorio ..> Temarios : archivo o enlace\ninstitucional
-
-note top of Frontend
-  Presenta las pantallas de consulta
-  y administración del módulo.
+actor "Coordinador académico" as Coordinador
+rectangle "Módulo Asignaturas/Materias" as M4 #DCEEFF
+component "Alumnos" as ALU #F7FBFF
+component "Inscripciones" as INS #F7FBFF
+component "Calificaciones" as CAL #F7FBFF
+component "Periodos escolares" as PER #F7FBFF
+rectangle "Repositorio institucional de temarios\n(propuesta)" as TEM #FFF2CC
+Alumno --> M4 : consulta mapa, avance,\nsugerencias y temarios
+Profesor --> M4 : consulta planes autorizados,\nasignaturas y temarios
+Coordinador --> M4 : consulta y administra\nasignaturas, planes y temarios
+ALU --> M4 : identidad, programa y plan del alumno
+INS --> M4 : inscripciones vigentes
+CAL --> M4 : acreditaciones oficiales
+PER --> M4 : periodo escolar vigente o siguiente
+M4 --> TEM : registra y consulta referencias\nde temarios institucionales
+note bottom of M4
+  La sugerencia orienta al alumno;
+  la inscripción se realiza en otro módulo.
 end note
-
-note top of API
-  Recibe las solicitudes y las dirige
-  al subsistema correspondiente.
-end note
-
-note top of DB
-  Almacena asignaturas, seriación,
-  planes de estudio y referencias
-  de temarios.
-end note
-
 @enduml

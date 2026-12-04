@@ -52,7 +52,7 @@ enum TipoRecursoTemario {
  Archivo
  Enlace
 }
-PlanEstudios "1" -- "1..*" AreaCurricular
+PlanEstudios "1" -- "0..*" AreaCurricular
 PlanEstudios "1" -- "0..*" AsignaturaPlan
 Asignatura "1" -- "0..*" AsignaturaPlan
 AsignaturaPlan "0..*" --> "1" AreaCurricular

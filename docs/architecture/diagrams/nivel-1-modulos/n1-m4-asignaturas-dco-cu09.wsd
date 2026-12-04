@@ -11,7 +11,7 @@ skinparam componentBackgroundColor #DCEEFF
 skinparam componentBorderColor #355C7D
 skinparam ArrowColor #355C7D
 skinparam roundcorner 8
-actor "Coordinador" as Actor
+actor "Coordinador académico" as Actor
 component "Interfaz web" as UI
 component "API REST M4" as API
 component "Servicio de asignaturas" as S
