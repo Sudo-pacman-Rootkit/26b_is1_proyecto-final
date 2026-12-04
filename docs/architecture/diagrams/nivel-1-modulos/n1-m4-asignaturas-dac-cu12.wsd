@@ -40,31 +40,34 @@ skinparam noteBorderColor #B58A1C
 
 |Coordinador académico|
 start
-:Acceder al menú principal;
-|Sistema (Menú)|
-:Mostrar módulos disponibles;
-|Coordinador académico|
-:Seleccionar "Asignaturas/Materias";
+:Abrir gestión del plan y seleccionar plan;
 |Sistema (Asignaturas/Materias)|
-:Mostrar "Panel de Asignaturas/Materias";
-|Coordinador académico|
-:Seleccionar "Plan de estudios / mapa curricular";
-:Seleccionar el plan de estudios;
-|Sistema (Asignaturas/Materias)|
-:Consultar plan, periodos\ny asignaturas;
-:Mostrar la estructura actual;
-|Coordinador académico|
-:Agregar, retirar o reorganizar\nasignaturas dentro del plan;
-:Solicitar guardar cambios;
-|Sistema (Asignaturas/Materias)|
-:Validar periodos y relaciones\ncurriculares;
-if (¿La estructura es válida?) then (sí)
-  :Guardar cambios del plan\ny mapa curricular;
-  :Actualizar la representación\ndel mapa;
-  :Mostrar confirmación;
+:Verificar autorización y consultar\nplan e incorporaciones curriculares;
+if (¿Acceso autorizado?) then (sí)
+  :Mostrar estructura y estado del plan;
+  |Coordinador académico|
+  :Agregar, retirar o reorganizar asignaturas\npor semestre curricular;
+  :Solicitar guardar cambios;
+  |Sistema (Asignaturas/Materias)|
+  :Validar semestre, seriación, duplicados\ny referencias académicas;
+  if (¿Cambios válidos?) then (sí)
+    if (¿Plan en borrador?) then (sí)
+      :Actualizar la versión en preparación;
+    else (no)
+      :Preparar nueva versión curricular\nsin alterar la vigente ni el historial;
+    endif
+    :Retener incorporaciones con referencias\nde inscripción o acreditación;
+    :Guardar estructura y actualizar el mapa;
+    if (¿Guardado correcto?) then (sí)
+      :Mostrar mapa actualizado;
+    else (no)
+      :Informar error de actualización;
+    endif
+  else (no)
+    :Mostrar inconsistencias curriculares;
+  endif
 else (no)
-  :Mostrar inconsistencias\nde la estructura;
+  :Informar acceso no autorizado;
 endif
 stop
-
 @enduml

@@ -40,28 +40,25 @@ skinparam noteBorderColor #B58A1C
 
 |Coordinador académico|
 start
-:Acceder al menú principal;
-|Sistema (Menú)|
-:Mostrar módulos disponibles;
-|Coordinador académico|
-:Seleccionar "Asignaturas/Materias";
+:Abrir registro de temario;
+:Seleccionar asignatura y adjuntar archivo\no capturar enlace institucional;
 |Sistema (Asignaturas/Materias)|
-:Mostrar "Panel de Asignaturas/Materias";
-|Coordinador académico|
-:Seleccionar "Registrar temario";
-:Seleccionar la asignatura;
-:Adjuntar archivo o capturar\nenlace institucional;
-|Sistema (Asignaturas/Materias)|
-:Verificar que la asignatura exista;
-:Validar archivo o enlace;
-if (¿La referencia del temario es válida?) then (sí)
-  :Registrar la referencia\ndel temario;
-  :Asociar el temario\na la asignatura;
-  :Registrar fecha de actualización;
-  :Mostrar confirmación;
+:Verificar autorización y existencia\nde la asignatura;
+if (¿Acceso y asignatura válidos?) then (sí)
+  :Validar archivo o enlace;
+  if (¿Referencia válida?) then (sí)
+    :Conservar versiones anteriores;
+    :Registrar nueva versión y marcar\ncomo no vigente la anterior;
+    if (¿Cambio atómico correcto?) then (sí)
+      :Mostrar nuevo temario vigente;
+    else (no)
+      :Mantener vigencia anterior\ne informar error;
+    endif
+  else (no)
+    :Mostrar error de validación;
+  endif
 else (no)
-  :Mostrar error de validación;
+  :Informar falta de autorización\no asignatura inexistente;
 endif
 stop
-
 @enduml

@@ -15,24 +15,35 @@ skinparam roundcorner 8
 title CU-11 · Definir seriación
 actor "Coordinador académico" as Coord
 boundary "Interfaz de gestión académica" as UI
-control "Controlador de asignaturas" as C
-entity "Gestor de seriación" as S
-database "Base de datos" as BD
-
-Coord -> UI: Elegir asignatura y definir prerrequisitos
-UI -> C: Enviar relación de seriación
-C -> S: Validar seriación
-S -> BD: Consultar asignaturas y seriaciones existentes
-BD --> S: Datos relacionados
-S -> S: Verificar que la relación sea válida
-alt Seriación válida
-  S -> BD: Guardar prerrequisitos
-  BD --> S: Confirmación
-  S --> C: Seriación registrada
-  C --> UI: Mostrar confirmación
-else Datos inválidos
-  S --> C: Reportar error de validación
-  C --> UI: Mostrar errores
+control "Controlador curricular" as C
+entity "Servicio de seriación" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar plan y dos incorporaciones
+UI -> C: Enviar antecedente y consecuente
+C -> S: Verificar autorización y validar seriación
+S -> Repo: Consultar incorporaciones y relaciones
+Repo --> S: Datos o ausencia
+alt plan autorizado y ambos extremos existentes
+  S -> S: Verificar mismo plan, sin duplicado,
+  S -> S: sin autorreferencia ni ciclo
+  alt seriación válida
+    S -> Repo: Guardar relación
+    alt guardado correcto
+      Repo --> S: Confirmación
+      S --> C: Seriación registrada
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; relación no aplicada
+      S --> C: Registro fallido
+      C --> UI: Informar error
+    end
+  else relación inválida
+    S --> C: Errores de validación
+    C --> UI: Mostrar inconsistencias
+  end
+else sin autorización o incorporación inexistente
+  S --> C: Operación rechazada
+  C --> UI: Informar causa
 end
-UI --> Coord: Informar resultado
+UI --> Coord: Mostrar resultado
 @enduml

@@ -16,22 +16,38 @@ title CU-08 · Modificar asignatura
 actor "Coordinador académico" as Coord
 boundary "Interfaz de gestión académica" as UI
 control "Controlador de asignaturas" as C
-entity "Gestor de asignaturas" as S
-database "Base de datos" as BD
-
-Coord -> UI: Seleccionar asignatura a modificar
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar asignatura
 UI -> C: Solicitar datos actuales
-C -> S: Obtener asignatura(idAsignatura)
-S -> BD: Consultar registro
-BD --> S: Datos actuales
-S --> C: Datos de asignatura
-C --> UI: Mostrar formulario
-Coord -> UI: Editar información y guardar
-UI -> C: Enviar cambios
-C -> S: Validar y modificar asignatura
-S -> BD: Actualizar registro
-BD --> S: Confirmación
-S --> C: Modificación exitosa
-C --> UI: Mostrar confirmación
-UI --> Coord: Ver resultado
+C -> S: Verificar autorización y consultar
+S -> Repo: Buscar asignatura
+Repo --> S: Registro o ausencia
+alt autorizado y asignatura existente
+  S --> C: Datos generales
+  C --> UI: Mostrar formulario
+  Coord -> UI: Editar nombre u otros datos generales
+  UI -> C: Enviar cambios
+  C -> S: Validar y modificar asignatura
+  S -> S: Conservar relaciones e historial no modificados
+  alt cambios válidos
+    S -> Repo: Actualizar registro
+    alt guardado correcto
+      Repo --> S: Confirmación
+      S --> C: Modificación exitosa
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; cambios no aplicados
+      S --> C: Modificación fallida
+      C --> UI: Informar error
+    end
+  else cambios inválidos
+    S --> C: Errores de validación
+    C --> UI: Solicitar correcciones
+  end
+else sin autorización o asignatura inexistente
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
 @enduml

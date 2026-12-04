@@ -40,30 +40,34 @@ skinparam noteBorderColor #B58A1C
 
 |Coordinador académico|
 start
-:Acceder al menú principal;
-|Sistema (Menú)|
-:Mostrar módulos disponibles;
-|Coordinador académico|
-:Seleccionar "Asignaturas/Materias";
+:Abrir datos académicos;
+:Seleccionar plan de estudios;
+:Seleccionar asignatura incorporada al plan;
 |Sistema (Asignaturas/Materias)|
-:Mostrar "Panel de Asignaturas/Materias";
-|Coordinador académico|
-:Seleccionar "Datos académicos";
-:Seleccionar una asignatura;
-|Sistema (Asignaturas/Materias)|
-:Mostrar datos académicos actuales;
-|Coordinador académico|
-:Capturar horas teóricas y prácticas,\ncréditos, carácter, tipo, área,\nnúcleo y semestre;
-:Solicitar guardar cambios;
-|Sistema (Asignaturas/Materias)|
-:Validar campos y valores;
-:Verificar consistencia entre\nhoras teóricas, prácticas y total;
-if (¿Los datos académicos son válidos?) then (sí)
-  :Guardar los datos académicos;
-  :Mostrar confirmación;
+:Verificar autorización sobre el plan\ny pertenencia de la asignatura;
+if (¿Acceso y pertenencia válidos?) then (sí)
+  :Mostrar datos de AsignaturaPlan;
+  |Coordinador académico|
+  :Capturar horas teóricas y prácticas,\ncréditos, carácter, tipo, área,\nnúcleo y semestre;
+  :Solicitar guardar cambios;
+  |Sistema (Asignaturas/Materias)|
+  :Validar campos, catálogos, semestre\ny total de horas derivado;
+  if (¿Datos válidos?) then (sí)
+    if (¿Plan en borrador?) then (sí)
+      :Actualizar AsignaturaPlan;
+    else (no)
+      :Preparar nueva versión del plan\ncon los datos modificados;
+    endif
+    if (¿Se guardaron los cambios?) then (sí)
+      :Mostrar confirmación;
+    else (no)
+      :Informar error de actualización;
+    endif
+  else (no)
+    :Mostrar errores de validación;
+  endif
 else (no)
-  :Mostrar errores de validación;
+  :Informar falta de autorización\no asignatura ajena al plan;
 endif
 stop
-
 @enduml

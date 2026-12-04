@@ -16,17 +16,37 @@ title CU-09 · Activar o desactivar asignatura
 actor "Coordinador académico" as Coord
 boundary "Interfaz de gestión académica" as UI
 control "Controlador de asignaturas" as C
-entity "Gestor de asignaturas" as S
-database "Base de datos" as BD
-
-Coord -> UI: Seleccionar asignatura y cambiar estado
-UI -> C: Solicitar cambio de estado
-C -> S: CambiarEstado(idAsignatura, estado)
-S -> BD: Consultar asignatura
-BD --> S: Registro actual
-S -> BD: Actualizar estado sin eliminar historial
-BD --> S: Confirmación
-S --> C: Estado actualizado
-C --> UI: Mostrar nuevo estado
-UI --> Coord: Confirmar activación o desactivación
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar asignatura
+UI -> C: Solicitar estado actual
+C -> S: Verificar autorización y consultar
+S -> Repo: Buscar asignatura
+Repo --> S: Estado o ausencia
+alt autorizado y asignatura existente
+  S --> C: Estado actual
+  C --> UI: Mostrar estado y pedir confirmación
+  Coord -> UI: Confirmar activación o desactivación
+  UI -> C: Enviar estado solicitado
+  C -> S: Validar cambio de estado
+  alt cambio de estado válido
+    S -> Repo: Actualizar estado; conservar historial
+    alt guardado correcto
+      Repo --> S: Nuevo estado
+      S --> C: Estado actualizado
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; estado anterior conservado
+      S --> C: Cambio no aplicado
+      C --> UI: Informar error
+    end
+  else estado inválido o sin cambio
+    S --> C: Solicitud no aplicable
+    C --> UI: Mostrar motivo
+  end
+else sin autorización o asignatura inexistente
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
 @enduml

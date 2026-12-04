@@ -15,22 +15,44 @@ skinparam roundcorner 8
 title CU-10 · Definir datos académicos
 actor "Coordinador académico" as Coord
 boundary "Interfaz de gestión académica" as UI
-control "Controlador de asignaturas" as C
-entity "Gestor de asignaturas" as S
-database "Base de datos" as BD
-
-Coord -> UI: Capturar créditos, carácter,\nnúcleo y periodo
-UI -> C: Enviar datos académicos
-C -> S: Validar datos de la asignatura
-S -> S: Verificar campos y valores requeridos
-alt Datos válidos
-  S -> BD: Actualizar datos académicos
-  BD --> S: Confirmación
-  S --> C: Datos guardados
-  C --> UI: Mostrar confirmación
-else Datos inválidos
-  S --> C: Errores de validación
-  C --> UI: Solicitar correcciones
+control "Controlador curricular" as C
+entity "Servicio curricular" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar plan y asignatura incorporada
+UI -> C: Solicitar datos académicos(idPlan, idAsignatura)
+C -> S: Verificar autorización y pertenencia
+S -> Repo: Consultar plan y AsignaturaPlan
+Repo --> S: Datos o ausencia
+alt autorizado y asignatura del plan
+  S --> C: Datos de la incorporación
+  C --> UI: Mostrar formulario
+  Coord -> UI: Capturar horas, créditos, carácter, tipo,
+  Coord -> UI: área, núcleo y semestre; guardar
+  UI -> C: Enviar cambios de AsignaturaPlan
+  C -> S: Validar y actualizar datos académicos
+  S -> S: Validar catálogos, semestre y horas
+  alt datos válidos
+    alt plan en borrador
+      S -> Repo: Actualizar incorporación
+    else plan vigente o cerrado
+      S -> Repo: Crear versión propuesta sin alterar historial
+    end
+    alt actualización correcta
+      Repo --> S: Confirmación
+      S --> C: Datos guardados
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error
+      S --> C: Cambio no aplicado
+      C --> UI: Informar error
+    end
+  else datos inválidos
+    S --> C: Errores de validación
+    C --> UI: Solicitar correcciones
+  end
+else no autorizado o asignatura ajena al plan
+  S --> C: Acceso o pertenencia inválidos
+  C --> UI: Informar rechazo
 end
 UI --> Coord: Mostrar resultado
 @enduml

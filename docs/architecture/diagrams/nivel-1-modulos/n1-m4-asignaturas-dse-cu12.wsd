@@ -16,28 +16,42 @@ title CU-12 · Gestionar plan de estudios y mapa curricular
 actor "Coordinador académico" as Coord
 boundary "Interfaz de planes de estudio" as UI
 control "Controlador curricular" as C
-entity "Gestor de planes de estudio" as S
-database "Base de datos" as BD
-
-Coord -> UI: Abrir gestión del plan de estudios
-UI -> C: Solicitar plan y mapa curricular
-C -> S: Obtener estructura del plan
-S -> BD: Consultar plan, periodos y asignaturas
-BD --> S: Estructura actual
-S --> C: Datos del plan y mapa
-C --> UI: Mostrar estructura
-Coord -> UI: Agregar, quitar o reorganizar asignaturas
-UI -> C: Enviar cambios de estructura
-C -> S: Validar y actualizar mapa curricular
-S -> S: Verificar periodos y relaciones
-alt Estructura válida
-  S -> BD: Guardar cambios del plan y mapa
-  BD --> S: Confirmación
-  S --> C: Actualización exitosa
-  C --> UI: Mostrar mapa actualizado
-else Estructura inválida
-  S --> C: Reportar inconsistencias
-  C --> UI: Mostrar errores
+entity "Servicio curricular" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar plan de estudios
+UI -> C: Solicitar estructura(idPlan)
+C -> S: Verificar autorización y consultar plan
+S -> Repo: Leer estado, semestres e incorporaciones
+Repo --> S: Estructura o ausencia
+alt plan existente y coordinador autorizado
+  S --> C: Estructura del plan
+  C --> UI: Mostrar mapa curricular
+  Coord -> UI: Agregar, retirar o reorganizar por semestre
+  UI -> C: Enviar cambios curriculares
+  C -> S: Validar y actualizar plan
+  S -> S: Revisar seriación, duplicados y referencias históricas
+  alt cambios válidos y sin retiro con referencias
+    alt plan en borrador
+      S -> Repo: Actualizar versión en preparación
+    else plan vigente o cerrado
+      S -> Repo: Crear versión propuesta; conservar versión histórica
+    end
+    alt guardado correcto
+      Repo --> S: Confirmación y mapa
+      S --> C: Nueva estructura
+      C --> UI: Mostrar mapa actualizado
+    else error de actualización
+      Repo --> S: Error
+      S --> C: Cambio no aplicado
+      C --> UI: Informar error
+    end
+  else estructura inválida o referencias vigentes
+    S --> C: Inconsistencias; conservar incorporaciones referenciadas
+    C --> UI: Mostrar errores
+  end
+else plan ausente o acceso no autorizado
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
 end
-UI --> Coord: Informar resultado
+UI --> Coord: Mostrar resultado
 @enduml
