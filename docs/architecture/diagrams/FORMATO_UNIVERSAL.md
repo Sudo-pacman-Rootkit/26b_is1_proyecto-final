@@ -68,7 +68,7 @@ La plantilla actual vive en modulos/m0-NOMBRE_MODULO.template.md. Al reorganizar
 
 ## 3. Identificadores y rutas vigentes
 
-Para numerar el índice, usa el número asignado explícitamente. Solo cuando falte, infiérelo por orden de incorporación y márcalo como inferido. Con ese criterio, Periodos escolares es Módulo 7 e Inicio de sesión es Módulo 10.
+En el índice, muestra el número de módulo cuando la asignación esté respaldada por la documentación del curso. Si la asignación solo confirma el nombre y el equipo responsable, muestra esos dos datos.
 
 La clave de texto identifica de forma única a cada módulo. La tabla registra los identificadores que aparecen en las fichas o rutas del repositorio. Para consultar la numeración general, revisa el [índice general del SCE](../../../README.md#índice-de-módulos). Los cambios de numeración requieren coordinación con los equipos afectados y una actualización conjunta de las referencias.
 
