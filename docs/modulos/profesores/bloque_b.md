@@ -17,12 +17,12 @@ Cada caso enlaza su fuente UML y su imagen, e indica condiciones, resultados y a
 
 ![Estados de una solicitud de actualización](../../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-des-actualizacion.png)
 
-## Acuerdos pendientes
+## Reglas vigentes
 
-Validar campos permitidos, criterios de duplicidad excluyendo el propio registro, reglas de acceso a registros dados de baja y el comportamiento de las referencias históricas. Coordinar con el bloque C que ambos casos de actualización usen el mismo ciclo. La solicitud es una representación transitoria, no un trámite administrativo ni una tabla persistente obligatoria. Cada reenvío debe repetir las validaciones y el control de acceso.
+CU-03 exige un registro activo y verifica duplicados excluyendo el registro editado. CU-04 verifica los impedimentos antes y después de la confirmación. La baja conserva las referencias históricas. Consulta las [reglas vigentes](acuerdos.md#duplicados-y-baja-lógica).
 
 ## Fuentes
 
 - [PR #70. Modificación y baja lógica](https://github.com/wichis/26b_is1_proyecto-final/pull/70)
 - [Profesores en la base oficial](https://github.com/wichis/26b_is1_proyecto-final/blob/553104011ece92aeeeecfe54298173bfb88e102f/modulos/m3_profesores.md), con los seis casos CU-01–CU-06.
-- Modelos propios expresados en [PlantUML](https://plantuml.com/), con fuente e imagen. La aceptación académica y los acuerdos de E1/E3 siguen sujetos a revisión.
+- Modelos propios expresados en [PlantUML](https://plantuml.com/), con fuente e imagen. La validación académica corresponde a la revisión del proyecto.
