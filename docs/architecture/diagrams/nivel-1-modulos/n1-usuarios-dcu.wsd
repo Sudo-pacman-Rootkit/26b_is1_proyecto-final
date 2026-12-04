@@ -1,0 +1,73 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam FontColor #243B53
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBackgroundColor #FFF2CC
+skinparam actorBorderColor #B58A1C
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam rectangleBackgroundColor #DCEEFF
+skinparam rectangleBorderColor #355C7D
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+title Casos de uso · Usuarios
+actor "Administrador escolar" as Admin
+actor "Usuario autenticado" as Usuario
+Usuario <|-- Admin
+rectangle "Módulo de Usuarios" {
+  usecase "01 · Consultar usuarios" as UC01
+  usecase "02 · Buscar y filtrar usuarios" as UC02
+  usecase "03 · Registrar usuario" as UC03
+  usecase "04 · Modificar usuario" as UC04
+  usecase "05 · Activar o desactivar usuario" as UC05
+  usecase "06 · Consultar roles y permisos" as UC06
+  usecase "07 · Asignar o modificar roles" as UC07
+  usecase "08 · Asignar o modificar permisos" as UC08
+  usecase "09 · Retirar roles o permisos" as UC09
+  usecase "10 · Consultar módulos autorizados" as UC10
+}
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC05
+Usuario --> UC06
+Admin --> UC07
+Admin --> UC08
+Admin --> UC09
+Usuario --> UC10
+UC01 -[hidden]down-> UC02
+UC02 -[hidden]down-> UC03
+UC03 -[hidden]down-> UC04
+UC04 -[hidden]down-> UC05
+UC06 -[hidden]down-> UC07
+UC07 -[hidden]down-> UC08
+UC08 -[hidden]down-> UC09
+UC09 -[hidden]down-> UC10
+UC01 -[hidden]right-> UC06
+@enduml
