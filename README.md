@@ -165,17 +165,20 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 
 ## Índice de módulos
 
-- [Módulo 1: Alumnos](docs/modulos/m1-alumnos.md)
-- [Módulo 2: Inscripciones](docs/modulos/m2-inscripciones.md)
-- [Módulo 3: Profesores](docs/modulos/m3-profesores.md)
-- [Módulo 4: Asignaturas y materias](docs/modulos/m4-asignaturas.md)
-- [Módulo 5: Calendario de exámenes](docs/modulos/m5-calendario-examenes.md)
-- [Módulo 6: Registro de calificaciones](docs/modulos/m6-calificaciones.md)
-- [Módulo 8: Aulas y grupos](docs/modulos/m8-aulas-grupos.md)
-- [Módulo 9: Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md)
-- [Módulo 10: Periodos escolares](docs/modulos/m10-periodos-escolares.md)
+- [Módulo 1: Alumnos](docs/modulos/m1-alumnos.md) · Equipo 1. Administra el padrón y el expediente escolar del alumnado.
+- [Módulo 2: Inscripciones](docs/modulos/m2-inscripciones.md) · Equipo 2. Gestiona la selección de grupos, los cupos, los traslapes y la confirmación de la inscripción.
+- [Módulo 3: Profesores](docs/modulos/m3-profesores.md) · Equipo 3. Administra el padrón docente y la consulta y actualización del perfil propio.
+- [Módulo 4: Asignaturas y materias](docs/modulos/m4-asignaturas.md) · Equipo 4. Gestiona las asignaturas, los planes de estudio y las seriaciones.
+- [Módulo 5: Calendario de exámenes](docs/modulos/m5-calendario-examenes.md) · Equipo 5. Programa y publica fechas, horarios y espacios de evaluación.
+- [Módulo 6: Registro de calificaciones](docs/modulos/m6-calificaciones.md) · Equipo 6. Gestiona la asistencia, la captura de resultados y el flujo de actas y revisiones.
+- [Módulo 8: Aulas y grupos](docs/modulos/m8-aulas-grupos.md) · Equipo 5. Gestiona espacios, recursos y disponibilidad para asignarlos sin traslapes ni sobrecupo.
+- [Módulo 9: Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) · Equipo 6. Define los tipos de examen y sus requisitos para el calendario y el registro de resultados.
+- [Periodos escolares](docs/modulos/m10-periodos-escolares.md) · Equipo 2. Administra el ciclo escolar y las ventanas de captura de calificaciones. Su identificador en el repositorio es M10.
+- [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) · Equipo 1. Proporciona autenticación, autorización y gestión de sesiones para todo el SCE.
 
-**Módulo transversal del Equipo 1.** [Inicio de sesión](docs/modulos/m1-inicio-sesion.md) gestiona la autenticación y la autorización para los módulos del SCE. Consulta la [asignación de equipos](teams-info.md).
+Las clases 13 y 15 establecieron los seis módulos iniciales. En la clase 15 se incorporaron Periodos escolares, Aulas y grupos y Catálogo de exámenes. La clase 20 incorporó Inicio de sesión como módulo transversal. Aulas se identifica como Módulo 8 en la clase 22 y Catálogo como Módulo 9 en la presentación del Equipo 6 de la clase 26.
+
+Consulta la [asignación de equipos](teams-info.md) y el [registro de claves y rutas](docs/architecture/diagrams/FORMATO_UNIVERSAL.md#3-identificadores-y-rutas-vigentes).
 
 ## Autenticación y autorización
 
