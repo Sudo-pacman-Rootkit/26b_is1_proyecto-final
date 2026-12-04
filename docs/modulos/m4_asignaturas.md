@@ -504,7 +504,7 @@ El Coordinador académico proporciona el archivo o enlace institucional. El sist
 
 # Diagrama de estados
 
-El diagrama de estados muestra cómo una asignatura pasa de activa a inactiva y puede reactivarse. El registro se conserva en todos los estados para mantener las referencias históricas.
+El diagrama muestra el ciclo administrativo de una asignatura: después del registro queda activa, puede desactivarse y reactivarse sin borrar su historial. Definir créditos, seriación o temario son operaciones de configuración; consultar la trayectoria es una función del alumno, no un estado persistente de `Asignatura`.
 
 **Código fuente:** [Diagrama de estados de Asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-des-asignatura.wsd)
 
@@ -512,7 +512,7 @@ El diagrama de estados muestra cómo una asignatura pasa de activa a inactiva y 
 
 # Diagrama de clases
 
-El modelo distingue `Asignatura`, que identifica una materia, de `AsignaturaPlan`, que registra cómo se cursa dentro de un plan. Así, una misma asignatura puede aparecer en varios planes con datos curriculares diferentes.
+El modelo distingue `Asignatura`, que identifica una materia, de `AsignaturaPlan`, que registra cómo se cursa dentro de un plan. Así, una misma asignatura puede aparecer en varios planes con datos curriculares diferentes. Al registrar la materia se valida su identidad; sus datos académicos se definen al incorporarla a un plan, incluso si ambas acciones se realizan en la misma sesión.
 
 **Código fuente:** [Diagrama de clases de M4](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dcl.wsd)
 
