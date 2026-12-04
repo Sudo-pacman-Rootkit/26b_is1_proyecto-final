@@ -6,9 +6,9 @@ Permite al administrador escolar ver el listado de profesores registrados y, opc
 
 ## Diagrama de secuencia
 
-[Fuente UML](../resources/uml/m3_uc2_secuencia.uml)
+[Fuente UML](../../docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dse-cu02.wsd)
 
-![Diagrama de secuencia: Consultar profesores](../resources/imgs/m3_uc2_secuencia.png)
+![Diagrama de secuencia: Consultar profesores](../../docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dse-cu02.png)
 
 El administrador elige «Consultar profesores» en el Módulo Profesores. El módulo pide la lista al controlador, este al servicio y el servicio a la base de datos; el resultado se muestra en una tabla. De forma opcional, el administrador ingresa un nombre o filtro: el sistema repite la consulta con ese criterio y muestra los profesores encontrados o el mensaje «No se encontraron profesores».
 
@@ -22,9 +22,9 @@ El administrador elige «Consultar profesores» en el Módulo Profesores. El mó
 
 ## Diagrama de actividades
 
-[Fuente UML](../resources/uml/m3_uc2_actividades.uml)
+[Fuente UML](../../docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dac-cu02.wsd)
 
-![Diagrama de actividades: Consultar profesores](../resources/imgs/m3_uc2_actividades.png)
+![Diagrama de actividades: Consultar profesores](../../docs/architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dac-cu02.png)
 
 El administrador selecciona la consulta y el sistema obtiene y muestra la lista. Si desea buscar o filtrar, ingresa un criterio y el sistema consulta de nuevo: muestra los resultados o «Sin resultados». Al final el administrador revisa la información.
 
