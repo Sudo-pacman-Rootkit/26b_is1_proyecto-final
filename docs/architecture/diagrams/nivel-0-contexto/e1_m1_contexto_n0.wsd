@@ -1,0 +1,52 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam rectangle {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Contexto Nivel 0 - Módulo Inicio de Sesión
+
+actor "Usuario\n(Alumno, Profesor, Admin,\nCoordinador, Control Escolar, Directivo)" as U
+
+rectangle "Módulo Inicio de Sesión\n(Sistema Central de Autenticación)" as Auth
+
+package "Sistemas y Módulos Externos" {
+    rectangle "Servidor Correo Institucional\n(SMTP)" as SMTP
+    rectangle "Módulos Académicos y Administrativos\n(Alumnos, Profesores, Inscripciones,\nCalificaciones, Exámenes)" as Modulos
+    database "BD_Escolar" as BD
+}
+
+U --> Auth : Credenciales (Correo, Contrasena),\nsolicitud de cierre, cambio o recuperación
+Auth --> U : Acceso autorizado, mensajes de estado\ny alertas de seguridad
+
+Auth --> SMTP : Envío de código/token de recuperación
+SMTP --> U : Correo con código temporal
+
+Auth <--> BD : Consulta cuentas, actualiza contraseñas,\ngestiona sesiones y registra bitácora
+
+Modulos --> Auth : Validación de token de sesión activo
+Auth --> Modulos : Identidad de Usuario y rol autorizado
+@enduml

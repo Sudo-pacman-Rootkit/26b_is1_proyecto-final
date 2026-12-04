@@ -1,0 +1,63 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam class {
+    BackgroundColor #F0F9FF
+    BorderColor #0284C7
+    HeaderBackgroundColor #0284C7
+    HeaderFontColor #FFFFFF
+    FontColor #0F172A
+}
+
+title Diagrama de Clases - Módulo Inicio de Sesión
+
+class Usuario {
+  - NombreCompleto : String
+  - Correo : String
+  - Contrasena : String
+  - estadoCuenta : String
+  - intentosFallidos : int
+  + IniciarSesion() : void
+  + CerrarSesion() : void
+  + CambiarContrasena() : void
+  + RecuperarContrasena() : void
+}
+
+class Sesion {
+  - idSesion : String
+  - fechaInicio : DateTime
+  - fechaExpiracion : DateTime
+  - estadoSesion : String
+  + crearSesion() : void
+  + validarVigencia() : boolean
+  + cerrarSesion() : void
+}
+
+class ControladorAutenticacion {
+  + autenticar(correo: String, contrasena: String) : Sesion
+  + validarCredenciales(correo: String, contrasena: String) : boolean
+  + cerrarSesionActual(idSesion: String) : void
+  + actualizarContrasena(correo: String, actual: String, nueva: String) : boolean
+  + enviarTokenRecuperacion(correo: String) : boolean
+}
+
+class BitacoraAcceso {
+  - idRegistro : int
+  - fechaHora : DateTime
+  - direccionIP : String
+  - tipoEvento : String
+  - exito : boolean
+  + registrarEvento() : void
+}
+
+Usuario "1" -- "0..*" Sesion : posee >
+Usuario "1" -- "0..*" BitacoraAcceso : genera >
+ControladorAutenticacion ..> Usuario : consulta y actualiza
+ControladorAutenticacion ..> Sesion : gestiona
+ControladorAutenticacion ..> BitacoraAcceso : registra
+@enduml
