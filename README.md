@@ -100,11 +100,22 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 -
 -
 - [Módulo 8: Aulas](./modulos/m8_Aulas.md)
+- [Módulo Registro de calificaciones (Equipo 6)](./modulos/m8_calificaciones.md)
+- [Módulo Catálogo de exámenes (Equipo 6)](./modulos/m9_catalogo_examenes.md)
+
 ## Autenticación y autorización
 
 {TODO - tabla de aginacion de permisos roles versus modulos}
 
 # Abreviaturas
+- **RF** — Requerimiento Funcional.
+- **RNF** — Requerimiento No Funcional.
+- **UC** — Caso de Uso (*Use Case*).
+- **UML** — Lenguaje Unificado de Modelado (*Unified Modeling Language*).
+- **ER** — Entidad-Relación.
+- **NP** — No Presentó (ausencia del alumno en una evaluación o periodo).
+- **TS** — Título de Suficiencia (examen extraordinario de última instancia).
+- **ID** — Identificador único de registro.
 
 | Sigla | Significado en el proyecto |
 | --- | --- |
@@ -120,6 +131,13 @@ Código fuente: [e6_er_calificaciones_catalogo.uml](./docs/architecture/diagrams
 | DES | Diagrama de estados. Muestra los estados de un objeto y las transiciones entre ellos. |
 
 # Nomenclaturas
+- **Documentos de módulo:** `modulos/m<N>_<nombre_modulo>.md` en minúsculas con guion bajo (por ejemplo, `m8_calificaciones.md`, `m9_catalogo_examenes.md`).
+- **Diagramas de casos de uso del módulo:** `modulos/resources/imgs/<modulo>_casos_uso.png` y su fuente en `modulos/resources/uml/<modulo>/casos_uso.puml`.
+- **Diagramas por caso de uso:** `modulos/resources/imgs/<modulo>/uc<NN>_<accion>_<tipo>.png` (tipos: `actividades`, `secuencia`, `componentes`) y fuente `.puml` en `uml/<modulo>/`.
+- **Diagramas de estados:** `modulos/resources/imgs/<modulo>/estados_<entidad>.png` y fuente `.puml` en `uml/<modulo>/`.
+- **Diagramas generales del equipo en arquitectura:** `docs/architecture/diagrams/e<equipo>_<tema>.uml` y `.png` (por ejemplo, `e6_clases_calificaciones_catalogo.png`, `e6_er_calificaciones_catalogo.png`).
+- **Requerimientos:** `RF-01`, `RF-02`… para funcionales; `RNF-01`, `RNF-02`… para no funcionales.
+- **Casos de uso:** `UC-01`, `UC-02`… dentro de cada módulo.
 
 | Convención | Uso |
 | --- | --- |
