@@ -1,0 +1,48 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-07 · Registrar asignatura
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Capturar clave y nombre de asignatura
+UI -> C: Enviar datos generales
+C -> S: Verificar autorización y registrar
+alt coordinador autorizado
+  S -> S: Validar campos obligatorios
+  S -> Repo: Buscar clave institucional
+  Repo --> S: Existente o disponible
+  alt datos válidos y clave disponible
+    S -> Repo: Insertar asignatura
+    alt guardado correcto
+      Repo --> S: Identificador y confirmación
+      S --> C: Registro exitoso
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; sin registro parcial
+      S --> C: Registro no aplicado
+      C --> UI: Informar error
+    end
+  else datos inválidos o clave duplicada
+    S --> C: Errores de validación
+    C --> UI: Solicitar correcciones
+  end
+else coordinador no autorizado
+  S --> C: Operación rechazada
+  C --> UI: Informar falta de autorización
+end
+UI --> Coord: Mostrar resultado
+@enduml

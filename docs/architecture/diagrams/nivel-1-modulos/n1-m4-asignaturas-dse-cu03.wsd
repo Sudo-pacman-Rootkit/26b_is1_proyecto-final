@@ -1,0 +1,55 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-03 · Consultar asignaturas sugeridas
+actor Alumno
+boundary "Interfaz de trayectoria" as UI
+control "Controlador curricular" as C
+entity "Servicio curricular" as S
+database "Repositorio académico" as Repo
+participant "Alumnos" as ALU
+participant "Inscripciones" as INS
+participant "Calificaciones" as CAL
+participant "Periodos escolares" as PER
+Alumno -> UI: Abrir sugerencias
+UI -> C: Consultar sugerencias(idAlumno autenticado)
+C -> S: Generar sugerencias(idAlumno)
+S -> ALU: Obtener plan del alumno
+ALU --> S: idPlan o sin plan
+alt plan disponible
+  S -> PER: Consultar siguiente periodo escolar
+  PER --> S: Periodo o no disponible
+  S -> Repo: Obtener incorporaciones activas y seriación del plan
+  Repo --> S: Plan, asignaturas y antecedentes
+  S -> INS: Obtener inscripciones vigentes
+  INS --> S: Asignaturas inscritas
+  S -> CAL: Obtener acreditaciones oficiales
+  CAL --> S: Asignaturas acreditadas
+  alt datos completos y periodo disponible
+    loop por incorporación única del plan
+      S -> S: Excluir acreditadas e inscritas;
+      S -> S: validar estado y antecedentes acreditados
+    end
+    S --> C: Opciones elegibles sin duplicados
+    C --> UI: Mostrar sugerencias, sin inscribir
+  else datos incompletos o periodo no disponible
+    S --> C: Sugerencias no disponibles
+    C --> UI: Explicar datos faltantes
+  end
+else alumno sin plan
+  S --> C: Plan no disponible
+  C --> UI: Informar indisponibilidad
+end
+UI --> Alumno: Visualizar resultado
+@enduml

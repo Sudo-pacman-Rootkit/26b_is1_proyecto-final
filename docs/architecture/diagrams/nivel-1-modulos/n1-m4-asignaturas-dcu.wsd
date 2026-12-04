@@ -1,0 +1,80 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+
+title Módulo 4. Asignaturas/Materias
+
+left to right direction
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam shadowing false
+skinparam roundcorner 8
+
+actor "Alumno" as Alumno
+actor "Profesor" as Profesor
+actor "Coordinador académico" as Coordinador
+
+rectangle "Módulo 4. Asignaturas/Materias" {
+
+    package "Trayectoria y plan de estudios" {
+        usecase "CU-01\nConsultar mapa curricular" as UC1
+        usecase "CU-02\nConsultar avance curricular" as UC2
+        usecase "CU-03\nConsultar asignaturas sugeridas" as UC3
+    }
+
+    package "Consulta de asignaturas" {
+        usecase "CU-04\nConsultar información de asignatura" as UC4
+        usecase "CU-05\nBuscar y filtrar asignaturas" as UC5
+        usecase "CU-06\nConsultar temario de asignatura" as UC6
+    }
+
+    package "Gestión académica" {
+        usecase "CU-07\nRegistrar asignatura" as UC7
+        usecase "CU-08\nModificar asignatura" as UC8
+        usecase "CU-09\nActivar o desactivar asignatura" as UC9
+        usecase "CU-10\nDefinir datos académicos" as UC10
+        usecase "CU-11\nDefinir seriación" as UC11
+        usecase "CU-12\nGestionar plan y mapa curricular" as UC12
+        usecase "CU-13\nRegistrar temario de asignatura" as UC13
+    }
+}
+
+Alumno --> UC1
+Alumno --> UC2
+Alumno --> UC3
+Alumno --> UC4
+Alumno --> UC5
+Alumno --> UC6
+
+Profesor --> UC4
+Profesor --> UC1
+Profesor --> UC5
+Profesor --> UC6
+
+Coordinador --> UC1
+Coordinador --> UC4
+Coordinador --> UC5
+Coordinador --> UC6
+Coordinador --> UC7
+Coordinador --> UC8
+Coordinador --> UC9
+Coordinador --> UC10
+Coordinador --> UC11
+Coordinador --> UC12
+Coordinador --> UC13
+
+note right of UC1
+Alumno: mapa de su plan.
+Profesor y Coordinador académico:
+planes autorizados.
+end note
+
+
+@enduml

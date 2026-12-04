@@ -1,0 +1,32 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title CU-04 · Consultar información de asignatura
+actor "Alumno / Profesor / Coordinador académico" as A
+boundary "Interfaz de asignaturas" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as BD
+A -> UI: Seleccionar plan y asignatura
+UI -> C: Solicitar información(idPlan, idAsignatura)
+C -> C: Validar acceso al plan
+alt Acceso autorizado
+  C -> S: Obtener información de asignatura
+  S -> BD: Consultar identidad y datos del plan
+  BD --> S: Asignatura y AsignaturaPlan, o sin resultado
+  alt Asignatura encontrada
+    S --> C: Datos académicos
+    C --> UI: Mostrar información
+  else No encontrada
+    S --> C: Sin resultado
+    C --> UI: Informar que no existe
+  end
+else Acceso no autorizado
+  C --> UI: Informar restricción de acceso
+end
+UI --> A: Visualizar resultado
+@enduml

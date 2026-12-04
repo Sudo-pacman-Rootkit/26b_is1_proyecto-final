@@ -1,0 +1,32 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title CU-06 · Consultar temario de asignatura
+actor "Alumno / Profesor / Coordinador académico" as A
+boundary "Interfaz de asignaturas" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de temarios" as S
+database "Repositorio académico" as BD
+A -> UI: Seleccionar asignatura
+UI -> C: Solicitar temario(idAsignatura)
+C -> C: Validar ámbito autorizado
+alt Acceso autorizado
+  C -> S: Buscar temario vigente
+  S -> BD: Consultar referencia de la asignatura
+  BD --> S: Archivo o enlace, o sin recurso
+  alt Recurso vigente y accesible
+    S --> C: Temario o enlace institucional
+    C --> UI: Mostrar acceso al temario
+  else Recurso no disponible
+    S --> C: Sin recurso válido
+    C --> UI: Informar indisponibilidad
+  end
+else Acceso no autorizado
+  C --> UI: Informar restricción de acceso
+end
+UI --> A: Visualizar resultado
+@enduml

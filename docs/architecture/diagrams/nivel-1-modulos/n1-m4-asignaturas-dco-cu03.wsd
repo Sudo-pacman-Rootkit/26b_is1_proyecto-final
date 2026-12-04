@@ -1,0 +1,31 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title CU-03 · Consultar asignaturas sugeridas
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam roundcorner 8
+actor "Alumno" as Actor
+component "Interfaz web" as UI
+component "API REST M4" as API
+component "Servicio curricular" as S
+component "Repositorio académico" as Repo
+database "Datos académicos" as DB
+Actor --> UI
+UI --> API
+API --> S
+S --> Repo
+Repo --> DB
+component "Alumnos" as X0
+S ..> X0 : consulta
+component "Inscripciones" as X1
+S ..> X1 : consulta
+component "Calificaciones" as X2
+S ..> X2 : consulta
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-08 · Modificar asignatura
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar asignatura
+UI -> C: Solicitar datos actuales
+C -> S: Verificar autorización y consultar
+S -> Repo: Buscar asignatura
+Repo --> S: Registro o ausencia
+alt autorizado y asignatura existente
+  S --> C: Datos generales
+  C --> UI: Mostrar formulario
+  Coord -> UI: Editar nombre u otros datos generales
+  UI -> C: Enviar cambios
+  C -> S: Validar y modificar asignatura
+  S -> S: Conservar relaciones e historial no modificados
+  alt cambios válidos
+    S -> Repo: Actualizar registro
+    alt guardado correcto
+      Repo --> S: Confirmación
+      S --> C: Modificación exitosa
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; cambios no aplicados
+      S --> C: Modificación fallida
+      C --> UI: Informar error
+    end
+  else cambios inválidos
+    S --> C: Errores de validación
+    C --> UI: Solicitar correcciones
+  end
+else sin autorización o asignatura inexistente
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
+@enduml

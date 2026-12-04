@@ -1,0 +1,41 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+
+title Nivel 1 - Módulo Asignaturas/Materias
+
+left to right direction
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBackgroundColor #DCEEFF
+skinparam rectangleBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultTextAlignment center
+skinparam componentStyle rectangle
+
+actor "Alumno" as Alumno
+actor "Profesor" as Profesor
+actor "Coordinador académico" as Coordinador
+rectangle "Módulo Asignaturas/Materias" as M4 #DCEEFF
+component "Alumnos" as ALU #F7FBFF
+component "Inscripciones" as INS #F7FBFF
+component "Calificaciones" as CAL #F7FBFF
+component "Periodos escolares" as PER #F7FBFF
+rectangle "Repositorio institucional de temarios\n(propuesta)" as TEM #FFF2CC
+Alumno --> M4 : consulta mapa, avance,\nsugerencias y temarios
+Profesor --> M4 : consulta planes autorizados,\nasignaturas y temarios
+Coordinador --> M4 : consulta y administra\nasignaturas, planes y temarios
+ALU --> M4 : identidad, programa y plan del alumno
+INS --> M4 : inscripciones vigentes
+CAL --> M4 : acreditaciones oficiales
+PER --> M4 : periodo escolar vigente o siguiente
+M4 --> TEM : registra y consulta referencias\nde temarios institucionales
+note bottom of M4
+  La sugerencia orienta al alumno;
+  la inscripción se realiza en otro módulo.
+end note
+@enduml

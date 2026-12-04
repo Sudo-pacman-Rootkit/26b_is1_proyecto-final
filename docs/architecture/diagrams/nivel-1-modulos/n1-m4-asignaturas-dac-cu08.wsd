@@ -1,0 +1,74 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-08 · Modificar asignatura — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Coordinador académico|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Coordinador académico|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar "Panel de Asignaturas/Materias";
+|Coordinador académico|
+:Seleccionar "Modificar asignatura";
+:Seleccionar la asignatura\na modificar;
+|Sistema (Asignaturas/Materias)|
+:Consultar los datos actuales;
+if (¿La asignatura existe?) then (sí)
+  :Mostrar información editable;
+  |Coordinador académico|
+  :Modificar la información general;
+  :Solicitar guardar cambios;
+  |Sistema (Asignaturas/Materias)|
+  :Validar los datos modificados;
+  if (¿Los cambios son válidos?) then (sí)
+    :Actualizar la asignatura\nsin eliminar su historial;
+    :Conservar relaciones académicas\nno modificadas;
+    :Mostrar confirmación;
+  else (no)
+    :Mostrar errores de validación;
+  endif
+else (no)
+  :Mostrar «Asignatura no encontrada»;
+endif
+stop
+
+@enduml

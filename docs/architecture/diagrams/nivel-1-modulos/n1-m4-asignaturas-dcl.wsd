@@ -1,0 +1,82 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+title M4 · Modelo de clases de Asignaturas
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam FontColor #243B53
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+hide circle
+class ProgramaEducativo {
+ +idPrograma : INT
+ +clave : VARCHAR(20)
+ +nombre : VARCHAR(160)
+}
+class PlanEstudios {
+ +idPlan : INT
+ +clave : VARCHAR(30)
+ +numeroSemestres : INT
+ +creditosRequeridos : INT
+ +estado : EstadoPlan
+ +obtenerMapaCurricular() : MapaCurricular
+}
+class Asignatura {
+ +idAsignatura : INT
+ +clave : VARCHAR(30)
+ +nombre : VARCHAR(160)
+ +estado : EstadoAsignatura
+ +activar() : Resultado
+ +desactivar() : Resultado
+}
+class AsignaturaPlan {
+ +idAsignaturaPlan : INT
+ +semestre : INT [0..1]
+ +horasTeoricas : INT
+ +horasPracticas : INT
+ +/totalHoras : INT
+ +creditos : INT
+ +caracter : CaracterAsignatura
+ +obtenerPrerrequisitos() : Lista
+}
+class Seriacion {
+ +idSeriacion : INT
+ +validarAciclica() : Booleano
+}
+class Temario {
+ +idTemario : INT
+ +tipoRecurso : TipoRecursoTemario
+ +referencia : VARCHAR(2048)
+ +vigente : BOOLEAN
+}
+class AsignaturaEspacio {
+ +idAsignatura : INT
+ +idEspacio : INT
+}
+class EspacioAcademico {
+ +idEspacio : INT
+ +nombre : VARCHAR(160)
+}
+ProgramaEducativo "1" -- "0..*" PlanEstudios
+PlanEstudios "1" *-- "0..*" AsignaturaPlan
+Asignatura "1" -- "0..*" AsignaturaPlan
+AsignaturaPlan "1" -- "0..*" Seriacion : consecuente
+Seriacion "0..*" --> "1" AsignaturaPlan : antecedente
+Asignatura "1" -- "0..*" Temario
+Asignatura "1" -- "0..*" AsignaturaEspacio
+EspacioAcademico "1" -- "0..*" AsignaturaEspacio
+note bottom of Seriacion
+Ambos extremos pertenecen al mismo plan;
+sin autorreferencia, duplicados ni ciclos.
+end note
+note bottom of AsignaturaPlan
+Semestre: 1..numeroSemestres del plan.
+Puede faltar cuando el plan permite ubicación flexible.
+totalHoras es calculado, no persistente.
+end note
+@enduml

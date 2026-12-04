@@ -1,0 +1,27 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title CU-05 · Buscar y filtrar asignaturas
+actor "Alumno / Profesor / Coordinador académico" as A
+boundary "Interfaz de asignaturas" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as BD
+A -> UI: Indicar texto y filtros
+UI -> C: Buscar asignaturas(criterios)
+C -> C: Validar ámbito autorizado
+alt Consulta autorizada
+  C -> S: Aplicar criterios
+  S -> BD: Buscar clave, nombre, semestre, área, núcleo o carácter
+  BD --> S: Coincidencias
+  S --> C: Lista filtrada
+  C --> UI: Mostrar lista o aviso sin resultados
+else Consulta no autorizada
+  C --> UI: Informar restricción de acceso
+end
+UI --> A: Visualizar resultado
+@enduml

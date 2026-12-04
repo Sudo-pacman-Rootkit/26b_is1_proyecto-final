@@ -1,0 +1,21 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title M4 · Estados persistentes de una asignatura
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam roundcorner 8
+[*] --> Activa : registrar [clave única y datos válidos]
+Activa --> Inactiva : desactivar [sin baja física] / conservar historial
+Inactiva --> Activa : reactivar [plan y permisos válidos]
+note right of Inactiva
+Las referencias históricas permanecen.
+Consultar y editar no cambian el estado.
+end note
+@enduml

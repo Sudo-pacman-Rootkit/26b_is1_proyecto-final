@@ -1,0 +1,74 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+title M4 · Dominios y catálogos curriculares
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam FontColor #243B53
+skinparam roundcorner 8
+class PlanEstudios
+class AsignaturaPlan
+class Asignatura
+class Temario
+class AreaCurricular {
+ +idArea : INT
+ +nombre : VARCHAR(160)
+}
+class TipoUnidadAprendizaje {
+ +idTipo : INT
+ +nombre : VARCHAR(80)
+}
+class NucleoFormacion {
+ +idNucleo : INT
+ +nombre : VARCHAR(80)
+}
+class EspacioAcademico {
+ +idEspacio : INT
+ +nombre : VARCHAR(160)
+}
+class AsignaturaEspacio {
+ +idAsignatura : INT
+ +idEspacio : INT
+}
+enum CaracterAsignatura {
+ Obligatoria
+ Optativa
+}
+enum EstadoPlan {
+ Borrador
+ Vigente
+ Cerrado
+}
+enum EstadoAsignatura {
+ Activa
+ Inactiva
+}
+enum TipoRecursoTemario {
+ Archivo
+ Enlace
+}
+PlanEstudios "1" -- "0..*" AreaCurricular
+PlanEstudios "1" -- "0..*" AsignaturaPlan
+Asignatura "1" -- "0..*" AsignaturaPlan
+AsignaturaPlan "0..*" --> "1" AreaCurricular
+AsignaturaPlan "0..*" --> "1" TipoUnidadAprendizaje
+AsignaturaPlan "0..*" --> "1" NucleoFormacion
+AsignaturaPlan ..> CaracterAsignatura
+PlanEstudios ..> EstadoPlan
+Asignatura ..> EstadoAsignatura
+Temario ..> TipoRecursoTemario
+Asignatura "1" -- "0..*" AsignaturaEspacio
+EspacioAcademico "1" -- "0..*" AsignaturaEspacio
+note right of AreaCurricular
+Valores curriculares por plan;
+cotejar cada unidad con su programa.
+end note
+note bottom of AsignaturaPlan
+semestre es INT del plan, no catálogo.
+end note
+@enduml
