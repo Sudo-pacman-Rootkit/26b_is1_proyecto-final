@@ -3,14 +3,14 @@
 | Elemento | Definición del modelo propuesto |
 |---|---|
 | Actor | Profesor. |
-| Requisitos de origen | RF-07, RF-02, RF-08 y RNF-02 del módulo oficial. |
-| Antes de comenzar | Sesión identificada. El vínculo cuenta-perfil y los campos editables deben acordarse con E1 y E3. |
-| Resultado | Se actualizan únicamente los datos propios autorizados; el rechazo no confirma cambios. |
-| Alternativas representadas | Acceso no autorizado; cuenta sin vínculo; registro vinculado inexistente; fallo de lectura del perfil o de la consulta de duplicados; datos inválidos; campos no autorizados; duplicado; fallo de guardado. |
+| Requisitos de origen | RF-07, RF-08 y RNF-02 del módulo oficial. |
+| Antes de comenzar | Sesión válida, vínculo docente único y registro activo. |
+| Resultado | Se actualizan únicamente el teléfono de contacto propio tras confirmar el guardado. |
+| Alternativas representadas | Acceso no autorizado; cuenta sin vínculo; registro vinculado inexistente; registro dado de baja; fallo de lectura del perfil; teléfono inválido; campos no autorizados; fallo de guardado. |
 
 ## Secuencia
 
-El actor envía los cambios desde la vista del módulo. El control comprueba identidad y permiso, resuelve el vínculo docente desde la sesión y lee el registro antes de validarlo. Si hay vínculo ausente, registro inexistente, fallo al leer el perfil, fallo al consultar duplicados, datos inválidos, campos no autorizados, duplicados o error al guardar, la secuencia no presenta la actualización como confirmada. Las líneas de vida representan responsabilidades lógicas propuestas, no tecnologías o servicios ya implementados.
+El profesor envía su teléfono de contacto. El módulo verifica la sesión, el vínculo y que el registro esté activo, valida el formato y guarda exclusivamente el teléfono. Si se envía un campo adicional o falla una validación, se rechaza la solicitud completa. La operación solo se confirma después de guardar.
 
 [Fuente UML](../../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dse-cu06.wsd)
 
@@ -24,10 +24,10 @@ El flujo separa la solicitud del actor y las acciones del módulo. Cada rombo fo
 
 ![CU-06: actividades para actualizar datos personales](../../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dac-cu06.png)
 
-## Acuerdos que afectan este caso
+## Reglas del perfil docente
 
-Los campos de autoedición y sus validaciones deben acordarse entre E1 y E3. La regla para detectar duplicados debe ajustarse a RF-02 y excluir el registro docente actual. El diagrama distingue una cuenta sin vínculo del caso inconsistente en que existe vínculo, pero no el registro. Esta propuesta no fija formatos, identificadores, longitudes, tiempos de respuesta ni tecnología de almacenamiento.
+Inicio de sesión entrega la identidad autenticada. Profesores resuelve un vínculo único entre el identificador interno de la cuenta y el del profesor. Se exige un registro docente activo. La aplicación no recibe del usuario el identificador del profesor. El teléfono de contacto es el único campo de autoedición. Los nombres, apellidos y especialidad se actualizan por el administrador en CU-03. El correo institucional, los identificadores, el vínculo y el estado quedan fuera de CU-06. Teléfonos compartidos son válidos. La validación de unicidad de correo e identificador corresponde a los flujos administrativos que los modifican.
 
-En CU-05/UC6 el identificador del perfil procede de la identidad de la sesión. No se acepta un identificador libre para consultar o modificar a otro profesor. La relación exacta entre cuenta y perfil se valida con E1.
+El Equipo 1 debe confirmar el identificador autenticado disponible y el procedimiento de alta del vínculo.
 
 [Consultar el módulo oficial de referencia](../m3-profesores.md).
