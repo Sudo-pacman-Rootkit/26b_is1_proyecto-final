@@ -197,9 +197,10 @@ Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de o
 | [Registro de calificaciones](docs/modulos/m6-calificaciones.md) | Profesor, Personal de Control Escolar, Alumno | El profesor captura calificaciones y asistencia y cierra actas de sus grupos. Control Escolar oficializa. El alumno consulta sus resultados y solicita revisión. |
 | [Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) | Coordinador académico, Profesor, Alumno | Coordinación Académica administra los tipos de examen y sus requisitos. Profesor y alumno consultan los tipos activos y los requisitos vigentes. |
 
+El perfil docente se vincula a la cuenta por su identificador interno. El profesor puede actualizar su teléfono de contacto si su registro está activo. [Integración con Inicio de sesión](docs/modulos/m1-inicio-sesion.md#integración-con-el-perfil-docente).
+
 **Acuerdos pendientes**
 
-- Precisar con Inicio de sesión cómo se vincula la cuenta al perfil de Profesor y qué campos admite la autoedición.
 - Conciliar el nombre institucional del «Administrador» de Periodos escolares y de «Administrador / Coordinador» en Inscripciones, Calendario y Aulas. Las fichas distinguen la ventana de inscripción de la ventana de captura de calificaciones.
 
 ## Abreviaturas
