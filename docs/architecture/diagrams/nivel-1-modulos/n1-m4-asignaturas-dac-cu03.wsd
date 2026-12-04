@@ -40,35 +40,22 @@ skinparam noteBorderColor #B58A1C
 
 |Alumno|
 start
-:Acceder al menú principal;
-|Sistema (Menú)|
-:Mostrar módulos disponibles;
-|Alumno|
-:Seleccionar "Asignaturas/Materias";
+:Abrir asignaturas sugeridas;
 |Sistema (Asignaturas/Materias)|
-:Mostrar "Panel de Asignaturas/Materias";
-|Alumno|
-:Seleccionar "Asignaturas sugeridas";
-|Sistema (Asignaturas/Materias)|
-:Identificar el plan de estudios\nasociado al alumno;
-if (¿Existe un plan de estudios asociado?) then (sí)
-  :Consultar asignaturas\ndel plan de estudios;
-  :Consultar asignaturas\nacreditadas por el alumno;
-  :Consultar asignaturas\ninscritas actualmente;
-  :Identificar asignaturas\npendientes;
-  :Consultar relaciones\nde seriación;
-  :Evaluar el cumplimiento de seriación\nde las asignaturas pendientes;
-  :Descartar asignaturas cuyos\nantecedentes no se cumplen;
-  :Excluir asignaturas ya\nacreditadas o inscritas;
-  :Generar lista de\nasignaturas sugeridas;
-  if (¿Existen sugerencias?) then (sí)
-    :Mostrar asignaturas\nsugeridas al alumno;
+:Obtener plan y siguiente periodo escolar;
+if (¿Hay plan y datos oficiales suficientes?) then (sí)
+  :Consultar incorporaciones activas y seriación del plan;
+  :Consultar acreditaciones e inscripciones vigentes;
+  :Excluir asignaturas acreditadas o inscritas;
+  :Evaluar antecedentes acreditados y estado\nde cada asignatura pendiente;
+  :Preparar sugerencias sin duplicados;
+  if (¿Hay opciones elegibles?) then (sí)
+    :Mostrar sugerencias para planear\nel siguiente periodo;
   else (no)
-    :Mostrar «No hay asignaturas\nsugeridas disponibles»;
+    :Informar que no hay sugerencias disponibles;
   endif
 else (no)
-  :Mostrar «No se encontró un\nplan de estudios asociado»;
+  :Informar que faltan datos para sugerir;
 endif
 stop
-
 @enduml

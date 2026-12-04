@@ -40,30 +40,24 @@ skinparam noteBorderColor #B58A1C
 
 |Alumno|
 start
-:Acceder al menú principal;
-|Sistema (Menú)|
-:Mostrar módulos disponibles;
-|Alumno|
-:Seleccionar "Asignaturas/Materias";
+:Abrir avance curricular;
 |Sistema (Asignaturas/Materias)|
-:Mostrar "Panel de Asignaturas/Materias";
-|Alumno|
-:Seleccionar "Avance curricular";
-|Sistema (Asignaturas/Materias)|
-:Identificar el plan de estudios\nasociado al alumno;
-if (¿Existe un plan de estudios asociado?) then (sí)
-  :Consultar las asignaturas\nque integran el plan;
-  :Consultar resultados oficiales\ndel alumno en Calificaciones;
-  :Consultar asignaturas inscritas\nen Inscripciones;
-  :Comparar la trayectoria del alumno\ncon las asignaturas del plan;
-  :Clasificar asignaturas como\nacreditadas, inscritas o pendientes;
-  :Sumar créditos de asignaturas\nacreditadas;
-  :Obtener el total de créditos\nrequerido por el plan;
-  :Calcular porcentaje de\navance curricular;
-  :Mostrar avance, créditos y\nestado de las asignaturas;
+:Obtener el plan asociado al alumno;
+if (¿Hay plan y resultados oficiales?) then (sí)
+  :Consultar incorporaciones y créditos del plan;
+  :Consultar inscripciones y acreditaciones oficiales;
+  :Conciliar cada asignatura del plan una sola vez;
+  :Clasificar: acreditada, inscrita,\nno acreditada o pendiente;
+  note right
+    Una reinscripción vigente prevalece sobre un
+    resultado anterior no acreditado; una
+    acreditación oficial prevalece sobre ambos.
+  end note
+  :Sumar créditos de incorporaciones acreditadas\nsin repetir asignaturas;
+  :Calcular avance = créditos acreditados\n/ créditos requeridos del plan × 100;
+  :Mostrar avance, créditos y estados;
 else (no)
-  :Mostrar «No se encontró un\nplan de estudios asociado»;
+  :Informar que faltan datos para calcular el avance;
 endif
 stop
-
 @enduml
