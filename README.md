@@ -27,13 +27,14 @@ El diagrama de contexto muestra el límite del sistema y sus intercambios con el
 
 ![Diagrama de contexto del Sistema de Control Escolar](./docs/architecture/diagrams/nivel-0-contexto/n0-sistema-contexto.png)
 
-### 2.1. Problemas que se pretenden resolver
+### 2.1. ¿Qué problemas busca resolver el proyecto?
+
 El presente sistema de control escolar es una herramienta fundamental para la administración de las actividades académicas de una institución educativa.
 En el desarrollo de este proyecto buscamos optimizar la organización de la información, la accesibilidad de sus funciones y la interacción con los usuarios para facilitar los trámites y las consultas académicas.
 
 A partir del análisis de desarrollo de un sistema de control escolar, identificamos la oportunidad de desarrollar una alternativa que integre los principales procesos académicos y administrativos de la institución.
 
-Entre los principales problemas que se pretenden atender se encuentran:
+Los problemas identificados abarcan seis áreas.
 
 **Gestión dispersa de la información**
 La administración de datos de alumnos, profesores, asignaturas y periodos académicos requiere una organización centralizada que facilite su consulta y actualización.
@@ -55,12 +56,14 @@ La ausencia de una conexión adecuada entre los diferentes procesos escolares pu
 
 Por lo anterior, se propone desarrollar un sistema de control escolar que integre los módulos de Periodos, Alumnos, Profesores, Asignaturas, Calendario, Aulas, Calificaciones, Catálogo de Exámenes e Inscripciones. La finalidad es proporcionar una solución centralizada, organizada y fácil de utilizar, que permita optimizar la gestión académica y administrativa, así como mejorar la experiencia de los usuarios involucrados.
 
-### 2.2. Oportunidades que buscan aprovechar
+### 2.2. ¿Qué oportunidades busca aprovechar el proyecto?
+
 El desarrollo de este sistema representa una oportunidad para optimizar y modernizar los procesos de gestión escolar mediante la implementación de una plataforma digital centralizada. Buscamos aprovechar las posibilidades que ofrecen las tecnologías de la información para reducir las actividades manuales, evitar la duplicidad de información y facilitar el acceso a los datos académicos y administrativos.
 
 Asimismo, pretendemos mejorar la comunicación y organización entre los distintos actores de la institución, como alumnos, profesores y personal administrativo, mediante herramientas que permitan gestionar de manera más eficiente los periodos escolares, asignaturas, inscripciones, aulas, calendarios y calificaciones.
 
 Finalmente, buscamos establecer una solución modular, organizada y escalable que pueda adaptarse a futuras necesidades, facilitando la incorporación de nuevas funcionalidades y contribuyendo a una administración escolar más eficiente, accesible y confiable.
+
 El análisis exploratorio de la encuesta del proyecto recogió experiencias relacionadas con la navegación desde el celular, la consulta de cupos y horarios, la continuidad de la reinscripción y la localización de información sobre exámenes. Estos testimonios orientan la definición de necesidades. Consulta los [alcances de la evidencia](#referencias-bibliográficas).
 
 ## III. Alcance del proyecto
@@ -162,16 +165,18 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 
 ## Índice de módulos
 
-- [Alumnos](docs/modulos/m1-alumnos.md)
-- [Inicio de sesión](docs/modulos/m1-inicio-sesion.md)
-- [Inscripciones](docs/modulos/m2-inscripciones.md)
-- [Periodos escolares](docs/modulos/m10-periodos-escolares.md)
-- [Profesores](docs/modulos/m3-profesores.md)
-- [Asignaturas y materias](docs/modulos/m4-asignaturas.md)
-- [Calendario de exámenes](docs/modulos/m5-calendario-examenes.md)
-- [Aulas y grupos](docs/modulos/m8-aulas-grupos.md)
-- [Registro de calificaciones](docs/modulos/m6-calificaciones.md)
-- [Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md)
+- [Módulo 1: Alumnos](docs/modulos/m1-alumnos.md)
+- [Módulo 1: Inicio de sesión](docs/modulos/m1-inicio-sesion.md)
+- [Módulo 2: Inscripciones](docs/modulos/m2-inscripciones.md)
+- [Módulo 3: Profesores](docs/modulos/m3-profesores.md)
+- [Módulo 4: Asignaturas y materias](docs/modulos/m4-asignaturas.md)
+- [Módulo 5: Calendario de exámenes](docs/modulos/m5-calendario-examenes.md)
+- [Módulo 6: Registro de calificaciones](docs/modulos/m6-calificaciones.md)
+- [Módulo 8: Aulas y grupos](docs/modulos/m8-aulas-grupos.md)
+- [Módulo 9: Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md)
+- [Módulo 10: Periodos escolares](docs/modulos/m10-periodos-escolares.md)
+
+Alumnos e Inicio de sesión comparten el número 1 en sus fichas vigentes. Sus claves `alumnos` e `inicio-sesion` los distinguen en las rutas y referencias. Consulta la [asignación de equipos](teams-info.md).
 
 ## Autenticación y autorización
 
@@ -212,17 +217,18 @@ Inicio de sesión identifica al usuario y gestiona su sesión. Los permisos de o
 
 ## Nomenclaturas
 
-Estas convenciones aplican a todos los módulos del Sistema de Control Escolar. El [Formato universal](./docs/architecture/diagrams/FORMATO_UNIVERSAL.md#5-nomenclatura-y-cantidad-de-diagramas) define los patrones, el [registro de módulos](./docs/architecture/diagrams/FORMATO_UNIVERSAL.md#3-identificadores-y-rutas-vigentes) y cómo migrar los nombres existentes.
+El [formato universal del proyecto](docs/architecture/diagrams/FORMATO_UNIVERSAL.md) reúne las convenciones de documentación del Sistema de Control Escolar. El [registro de módulos](docs/architecture/diagrams/FORMATO_UNIVERSAL.md#3-identificadores-y-rutas-vigentes) establece sus identificadores, claves y rutas de referencia.
 
-| Elemento | Convención común |
+| Elemento | Convención del proyecto |
 | --- | --- |
-| Identificadores en documentos | `RF-01` para un requisito funcional, `RNF-01` para uno no funcional y `CU-01` para un caso de uso. Cada serie se numera por módulo. |
-| Referencias entre módulos | Incluye la clave de texto del módulo y el identificador, como `alumnos/CU-01` o `inicio-sesion/CU-01`. |
-| Diagramas | Usa `n0` para el sistema, `n1` para un módulo y `n2` para vistas de detalle. El nombre incluye el ámbito, el tipo y, cuando corresponda, el caso (`cu01`) o el concepto. |
-| Archivos | Usa minúsculas, guiones y caracteres sin acentos en los nombres nuevos. Un diagrama comparte nombre base en su fuente `.wsd` y su imagen `.png`. Los documentos usan `.md`. |
-| Nombres visibles | Redacta los casos de uso con verbo en infinitivo y usa los términos del [modelo general de actores](#actores-del-sistema) en fichas y diagramas. |
+| Requerimientos y casos de uso | Usa `RF-01`, `RNF-01` y `CU-01`. Cada serie empieza en 01 dentro de su ámbito. Los requerimientos generales pertenecen al sistema y los de cada ficha, a su módulo. |
+| Referencias cruzadas | Escribe `sistema/RF-01` para un requerimiento general o `<clave-del-módulo>/<ID>` para un elemento de módulo, como `inscripciones/CU-01`. |
+| Niveles de diagramación | `n0` representa el sistema completo, `n1` un módulo y `n2` un modelo de detalle, que puede abarcar varios módulos. |
+| Nombres de archivos | Usa minúsculas, guiones y nombres sin acentos. Una ficha de módulo sigue `m<N>-<clave>.md`. El nombre del diagrama indica el nivel, el ámbito y el tipo. Añade el caso, como `cu01`, o el concepto cuando corresponda. |
+| Extensiones de entrega | Usa `.md` para documentación, `.wsd` para la fuente PlantUML y `.png` para la imagen del diagrama. La fuente y la imagen comparten el nombre base. [Lineamientos del docente](https://github.com/wichis/26b_is1_proyecto-final/issues/83). |
+| Actores y casos de uso | Mantén los nombres del [modelo general de actores](#actores-del-sistema) en fichas y diagramas. Nombra cada caso de uso con un verbo en infinitivo y su objeto. |
 
-Las fichas y archivos existentes se migran por módulo. Durante la transición, `UC1`, `UC01`, `UC-01` y `CU01` equivalen a `CU-01` únicamente si identifican el mismo caso del mismo módulo.
+Los identificadores heredados, como `UC1`, `UC01`, `UC-01` y `CU01`, pueden mapearse a `CU-01` cuando identifican el mismo caso del mismo módulo. Consulta los [patrones por nivel y las reglas de migración](docs/architecture/diagrams/FORMATO_UNIVERSAL.md#5-nomenclatura-y-cantidad-de-diagramas).
 
 ## Referencias bibliográficas
 
