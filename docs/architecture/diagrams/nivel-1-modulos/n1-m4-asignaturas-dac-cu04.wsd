@@ -1,0 +1,68 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-04 · Consultar información de asignatura — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Actor autorizado|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Actor autorizado|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel del módulo;
+|Actor autorizado|
+:Seleccionar "Información de asignatura";
+:Seleccionar un plan y una asignatura autorizados;
+|Sistema (Asignaturas/Materias)|
+:Validar acceso al plan;
+if (¿Acceso autorizado?) then (sí)
+  :Buscar la asignatura y sus datos del plan;
+  if (¿Existe la asignatura?) then (sí)
+    :Mostrar clave, nombre, semestre, horas,
+créditos, clasificación y seriación;
+  else (no)
+    :Informar que no se encontró la asignatura;
+  endif
+else (no)
+  :Informar que el plan no está autorizado;
+endif
+stop
+
+@enduml

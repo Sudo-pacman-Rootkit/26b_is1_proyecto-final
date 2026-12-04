@@ -1,0 +1,30 @@
+@startuml n1_m8_aulas_dac_cu02
+title UC02 — Consultar horarios y asignaciones de espacios
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Usuario (Alumno / Profesor / Administrador) — Abrir consulta de horarios;
+:Usuario — Seleccionar espacio, fecha y rango horario;
+:Sistema — Validar filtros y rango de fechas;
+if (¿Filtros válidos?) then (Sí)
+  :Sistema — Consultar asignaciones programadas del espacio;
+  if (¿Existen asignaciones en el rango?) then (Sí)
+    :Sistema — Identificar bloques ocupados y disponibles;
+    :Sistema — Mostrar cuadrícula de ocupación y asignaciones;
+  else (No)
+    :Sistema — Mostrar horarios disponibles sin asignaciones;
+  endif
+else (No)
+  :Sistema — Informar filtros o fechas inválidas;
+endif
+stop
+@enduml

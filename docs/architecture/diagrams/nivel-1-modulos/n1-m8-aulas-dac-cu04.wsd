@@ -1,0 +1,35 @@
+@startuml n1_m8_aulas_dac_cu04
+title UC04 — Registrar infraestructura (aulas y auditorios)
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #326DAB
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #326DAB
+skinparam ActivityFontColor #183B5D
+skinparam ActivityDiamondBackgroundColor #FFF3CD
+skinparam ActivityDiamondBorderColor #D0A83D
+skinparam NoteBackgroundColor #FFF3CD
+skinparam NoteBorderColor #D0A83D
+start
+:Administrador / Coordinador — Abrir registro de infraestructura;
+:Administrador / Coordinador — Capturar identificador, edificio,\ntipo de espacio, capacidad máxima y estado;
+:Sistema — Validar datos obligatorios y capacidad;
+if (¿Datos válidos?) then (Sí)
+  :Sistema — Consultar si ya existe el identificador;
+  if (¿Identificador disponible?) then (Sí)
+    :Sistema — Registrar aula o auditorio en infraestructura;
+    if (¿Registro guardado correctamente?) then (Sí)
+      :Sistema — Actualizar catálogo de espacios;
+      :Sistema — Confirmar registro al Administrador;
+    else (No)
+      :Sistema — Informar error al guardar;
+    endif
+  else (No)
+    :Sistema — Informar que el espacio ya existe;
+  endif
+else (No)
+  :Sistema — Mostrar campos o capacidad inválidos;
+endif
+stop
+@enduml

@@ -1,0 +1,70 @@
+@startuml UC01_Componentes_Consultar_Aulas_Recursos
+title Diagrama de Componentes - UC01: Consultar aulas y recursos disponibles
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores / Clientes" {
+    [Navegador Web / App Móvil\n(Alumno, Profesor, Admin)] as FrontEnd
+    [Módulo de Alumnos] as ModAlumnos
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Consulta de Espacios\n(consultaSvc1)] as ConsultaSvc
+    [Servicio de Infraestructura\n(infraSvc1)] as InfraSvc
+    
+    interface "IInfraestructura" as IInf
+    InfraSvc -right- IInf
+    ConsultaSvc ..> IInf : <<use>>
+
+    database "Caché de Horarios" as Cache
+    database "Base de Datos de\nInfraestructura" as DB
+}
+
+interface "API REST Consultas\n(GET /aulas)" as API_Cons
+ConsultaSvc -up- API_Cons
+
+FrontEnd ..> API_Cons : HTTP/S (Filtrar catálogo y equipos)
+ModAlumnos ..> API_Cons : HTTP/REST (Detalle de aula)
+
+ConsultaSvc --> Cache : Consulta catálogo en caché
+ConsultaSvc --> DB : Lee aulas activas y equipamiento
+InfraSvc --> DB : Lee inventario de instalaciones
+
+note right of Cache
+  Prioriza lectura en caché
+  para respuesta rápida.
+end note
+
+@enduml

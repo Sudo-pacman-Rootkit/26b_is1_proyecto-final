@@ -1,0 +1,73 @@
+@startuml UC03_Componentes_Solicitar_Espacio
+title Diagrama de Componentes - UC03: Solicitar espacio para clases, exámenes o eventos
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam queue {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores / Solicitantes" {
+    [Navegador Web / App Móvil\n(Profesor / Coordinador)] as FrontEnd
+    [Módulo de Inscripciones] as ModInscripciones
+    [Módulo Calendario de Exámenes] as ModExamenes
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Asignación y Reservas\n(reserSvc1)] as ReserSvc
+    
+    database "Base de Datos de\nInfraestructura" as DB
+    queue "Cola de Eventos" as Queue
+    [Servicio de Notificaciones] as NotifSvc
+}
+
+interface "API REST Solicitudes\n(POST /solicitudes)" as API_Sol
+ReserSvc -up- API_Sol
+
+FrontEnd ..> API_Sol : HTTP/S (Fecha, horario, aforo, actividad)
+ModInscripciones ..> API_Sol : HTTP/REST (Solicitud clase regular)
+ModExamenes ..> API_Sol : HTTP/REST (Solicitud evaluación)
+
+ReserSvc --> DB : Registra solicitud en estado Solicitada
+ReserSvc --> Queue : Publica evento de nueva solicitud
+Queue --> NotifSvc : Notifica al Coordinador Académico
+
+note right of Queue
+  Desacopla el envío de avisos
+  al registrar la petición.
+end note
+
+@enduml

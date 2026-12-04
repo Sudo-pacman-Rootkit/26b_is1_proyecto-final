@@ -104,22 +104,45 @@ El siguiente diagrama representa las funciones y los actores del Módulo Periodo
 **Código fuente:** [Diagrama de estado 02](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_des_02.wsd)
 
 ![Diagrama de estados](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_des_02.png)
+
 ## Diagrama de clases
+**Código fuente:** [Diagrama de clases](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_dc.wsd)
 
-{codigo fuente uml, coloca un link que haga referencia al archvio que contiene el codigo fuente}
+![Diagrama de clases](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_dc.png)
 
-{imagen visible}
+## Diagrama entidad relación
+**Código fuente:** [Diagrama de entidad relacion](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_der.wsd)
+
+![Diagrama de er](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_der.png)
+
+## Tabla de permisos
+
+| Actor | Permisos y Acciones Autorizadas |
+| :--- | :--- |
+| **Control Escolar** | • Registrar nuevos `PeriodoEscolar` (inician en estado `PLANIFICADO`).<br>• Activar un `PeriodoEscolar` (garantizando que solo exista uno `ACTIVO` a la vez).<br>• Consultar el `PeriodoEscolar` activo y el historial de periodos finalizados.<br>• Finalizar un `PeriodoEscolar` (pasarlo a `FINALIZADO` cuando no existan ventanas abiertas ni procesos pendientes).<br>• Crear, modificar y cerrar `VentanaCaptura` (por `TipoExamen`) y `VentanaInscripcion` (por `ModalidadInscripcion`). |
+| **Profesor** | • Consultar el `PeriodoEscolar` activo y los periodos históricos.<br>• Consultar las fechas y el estado (`PROGRAMADA`, `HABILITADA`, `CERRADA`) de `VentanaCaptura` para registrar calificaciones en el módulo correspondiente. |
+| **Alumno** | • Consultar el `PeriodoEscolar` activo y los periodos históricos.<br>• Consultar las fechas y el estado (`PROGRAMADA`, `HABILITADA`, `CERRADA`) de `VentanaInscripcion` para conocer sus plazos de inscripción. |
 ## Glosario y Abreviaturas
 
 | Término | Definición |
-|---|---|
-| Periodo escolar | Intervalo en el que se desarrollan las actividades académicas. |
-| Periodo activo | Periodo escolar habilitado como vigente dentro del sistema. |
-| Periodo histórico | Periodo escolar anterior que se conserva para consulta. |
-| Ventana de captura de notas | Intervalo durante el cual se permite registrar o capturar calificaciones. |
-| UML | Lenguaje Unificado de Modelado (*Unified Modeling Language*). |
-| RF | Requerimiento funcional. |
-| RNF | Requerimiento no funcional. |
+| :--- | :--- |
+| **PeriodoEscolar** | Intervalo académico definido por fechas de inicio y fin (`DATE`) en el que se desarrollan las actividades escolares de un ciclo lectivo (no debe confundirse con el semestre sugerido de una asignatura). |
+| **TipoPeriodo** | Clasificación del `PeriodoEscolar` (`REGULAR` o `INTERSEMESTRAL`) que permite aplicar reglas de no traslape entre periodos ordinarios y distinguir cursos intersemestrales. |
+| **EstadoPeriodo** | Estado del ciclo de vida de un `PeriodoEscolar`: `PLANIFICADO` (registrado sin iniciar operación), `ACTIVO` (vigente; solo uno a la vez) o `FINALIZADO` (cerrado y de consulta histórica). |
+| **PeriodoEscolar activo** | `PeriodoEscolar` en estado `ACTIVO` y vigente en el sistema; consultado por módulos como Inscripciones, Calendario de Exámenes y Registro de Calificaciones. |
+| **PeriodoEscolar planificado** | `PeriodoEscolar` en estado `PLANIFICADO` que ya cuenta con fechas y configuración inicial, pero aún no ha sido activado. |
+| **PeriodoEscolar histórico (finalizado)** | `PeriodoEscolar` en estado `FINALIZADO` cuyos procesos cerraron y que se conserva en modo consulta para historial académico. |
+| **VentanaCaptura** | Intervalo de tiempo (`DATETIME`) configurado dentro de un `PeriodoEscolar` durante el cual los `Profesor`es autorizados pueden registrar calificaciones de un `TipoExamen`. |
+| **VentanaInscripcion** | Intervalo de tiempo (`DATETIME`) independiente configurado dentro de un `PeriodoEscolar` durante el cual los `Alumno`s pueden realizar inscripciones según su `ModalidadInscripcion`. |
+| **EstadoVentana** | Estado de vigencia temporal de una `VentanaCaptura` o `VentanaInscripcion`: `PROGRAMADA` (aún no inicia), `HABILITADA` (dentro de su plazo) o `CERRADA` (concluyó su plazo programado). |
+| **TipoExamen** | Entidad de catálogo externo que clasifica el tipo de evaluación para el cual se habilita una `VentanaCaptura`, identificada por su clave y nombre (`EX-PAR`: Examen parcial, `EX-ORD`: Examen ordinario, `EX-EXT`: Examen extraordinario, `EX-TS`: Examen a título de suficiencia). |
+| **ModalidadInscripcion** | Tipo de proceso de inscripción habilitado dentro de una `VentanaInscripcion`, alineado con el tipo de evaluación académica: `ORDINARIA` (inscripción regular al curso), `EXTRAORDINARIA` (inscripción a examen extraordinario) o `TITULO_SUFICIENCIA` (inscripción a examen a título de suficiencia). |
+| **Bloqueo de cierre** | Restricción del sistema que impide pasar un `PeriodoEscolar` a `FINALIZADO` mientras existan ventanas abiertas o procesos/actas pendientes en otros módulos. |
+| **Control Escolar** | Rol administrativo responsable de registrar, activar y finalizar cada `PeriodoEscolar`, así como de gestionar `VentanaCaptura` y `VentanaInscripcion`. |
+| **Profesor** | Actor académico con permisos para consultar el `PeriodoEscolar` y registrar calificaciones dentro de una `VentanaCaptura` habilitada. |
+| **Alumno** | Actor académico con permisos para consultar el `PeriodoEscolar` y realizar inscripciones dentro de una `VentanaInscripcion` habilitada. |
+| **RF** | Requerimiento funcional; operación o comportamiento esperado del sistema o módulo. |
+| **RNF** | Requerimiento no funcional; restricción, regla de negocio o criterio de calidad (como unicidad de clave, no traslape o control de estados). |
 
 ## Requerimientos no funcionales
 

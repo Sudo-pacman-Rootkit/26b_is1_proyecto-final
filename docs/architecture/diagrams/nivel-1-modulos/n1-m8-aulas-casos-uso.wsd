@@ -1,0 +1,77 @@
+
+@startuml n1_m8_aulas_casos_uso
+title Módulo 8: Asignación de Aulas - Casos de uso
+
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam ArrowColor #356BA0
+skinparam ActorBorderColor #356BA0
+skinparam ActorFontColor #183B5D
+
+skinparam usecase {
+  BackgroundColor #E8F2FF
+  BorderColor #356BA0
+  FontColor #183B5D
+}
+
+skinparam rectangle {
+  BackgroundColor #F7FBFF
+  BorderColor #356BA0
+  FontColor #183B5D
+}
+
+skinparam note {
+  BackgroundColor #FFF3CD
+  BorderColor #D0A83D
+  FontColor #333333
+}
+
+actor "Alumno" as Alumno
+actor "Profesor" as Profesor
+actor "Administrador / Coordinador" as Admin
+
+rectangle "MÓDULO 8: ASIGNACIÓN DE AULAS" {
+  usecase "UC01\nConsultar aulas y\nrecursos disponibles" as UC01
+  usecase "UC02\nConsultar horarios y\nasignaciones de espacios" as UC02
+  usecase "UC03\nSolicitar espacio para\nclases, exámenes o eventos" as UC03
+  usecase "UC04\nRegistrar infraestructura\n(aulas y auditorios)" as UC04
+  usecase "UC05\nGestionar capacidad y\nrecursos disponibles" as UC05
+  usecase "UC06\nAsignar y coordinar\nespacios" as UC06
+  usecase "UC07\nValidar disponibilidad\n(sin sobrecupos ni empalmes)" as UC07
+  usecase "UC08\nModificar o cancelar\nasignación de espacio" as UC08
+}
+
+Alumno --> UC01
+Alumno --> UC02
+
+Profesor --> UC01
+Profesor --> UC02
+Profesor --> UC03
+
+Admin --> UC01
+Admin --> UC02
+Admin --> UC03
+Admin --> UC04
+Admin --> UC05
+Admin --> UC06
+Admin --> UC08
+
+UC06 ..> UC07 : <<include>>
+
+note right of UC07
+  RF-03: evitar empalmes de horarios.
+  RF-04: no superar el aforo máximo.
+  UC07 es una validación interna,
+  sin actor humano propio.
+end note
+
+note bottom of UC08
+  Al modificar espacio, horario o asistentes,
+  se vuelve a validar disponibilidad y aforo.
+  La cancelación libera el espacio.
+end note
+
+@enduml

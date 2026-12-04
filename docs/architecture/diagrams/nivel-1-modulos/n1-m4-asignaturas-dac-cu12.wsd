@@ -1,0 +1,82 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-12 · Gestionar plan de estudios y mapa curricular — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Coordinador académico|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Coordinador académico|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+|Coordinador académico|
+
+:Abrir gestión del plan y seleccionar plan;
+|Sistema (Asignaturas/Materias)|
+:Verificar autorización y consultar\nlas asignaturas del plan;
+if (¿Acceso autorizado?) then (sí)
+  :Mostrar estructura y estado del plan;
+  |Coordinador académico|
+  :Agregar, retirar o reorganizar asignaturas\npor semestre;
+  :Solicitar guardar cambios;
+  |Sistema (Asignaturas/Materias)|
+  :Validar semestre, seriación, duplicados\ny referencias académicas;
+  if (¿Cambios válidos?) then (sí)
+    if (¿Plan en borrador?) then (sí)
+      :Actualizar la versión en preparación;
+    else (no)
+      :Preparar nueva versión del plan\nsin alterar la vigente ni el historial;
+    endif
+    :Conservar asignaturas con referencias\nde inscripción o acreditación;
+    :Guardar estructura y actualizar el mapa;
+    if (¿Guardado correcto?) then (sí)
+      :Mostrar mapa actualizado;
+    else (no)
+      :Informar error de actualización;
+    endif
+  else (no)
+    :Mostrar inconsistencias del plan;
+  endif
+else (no)
+  :Informar acceso no autorizado;
+endif
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+title CU-06 · Consultar temario de asignatura
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam ArrowColor #355C7D
+skinparam roundcorner 8
+actor "Alumno / Profesor / Coordinador académico" as Actor
+component "Interfaz web" as UI
+component "API REST M4" as API
+component "Servicio de temarios" as S
+component "Repositorio académico" as Repo
+database "Datos académicos" as DB
+Actor --> UI
+UI --> API
+API --> S
+S --> Repo
+Repo --> DB
+@enduml

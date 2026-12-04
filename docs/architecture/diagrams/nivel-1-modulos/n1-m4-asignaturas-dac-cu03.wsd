@@ -1,0 +1,70 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-03 · Consultar asignaturas sugeridas — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Alumno|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Alumno|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+
+|Alumno|
+:Abrir asignaturas sugeridas;
+|Sistema (Asignaturas/Materias)|
+:Obtener plan y siguiente periodo escolar;
+if (¿Hay plan y datos oficiales suficientes?) then (sí)
+  :Consultar asignaturas activas y seriación del plan;
+  :Consultar acreditaciones e inscripciones vigentes;
+  :Excluir asignaturas acreditadas o inscritas;
+  :Evaluar antecedentes acreditados y estado\nde cada asignatura pendiente;
+  :Preparar sugerencias sin duplicados;
+  if (¿Hay opciones elegibles?) then (sí)
+    :Mostrar sugerencias para planear\nel siguiente periodo;
+  else (no)
+    :Informar que no hay sugerencias disponibles;
+  endif
+else (no)
+  :Informar que faltan datos para sugerir;
+endif
+stop
+@enduml

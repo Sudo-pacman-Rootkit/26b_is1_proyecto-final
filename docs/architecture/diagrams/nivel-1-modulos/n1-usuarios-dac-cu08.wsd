@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam FontColor #243B53
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBackgroundColor #FFF2CC
+skinparam actorBorderColor #B58A1C
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam rectangleBackgroundColor #DCEEFF
+skinparam rectangleBorderColor #355C7D
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+title CU-08 · Actividades · Asignar o modificar permisos
+|Administrador escolar|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Administrador escolar|
+:Seleccionar "Usuarios";
+|Sistema (Usuarios)|
+:Mostrar panel del módulo;
+|Administrador escolar|
+:Seleccionar rol, módulo y permiso;
+|Sistema (Usuarios)|
+:Verificar rol, módulo y tipo R, W o X;
+if (¿Solicitud autorizada y válida?) then (sí)
+  :Actualizar permiso del rol;
+  if (¿Operación completada?) then (sí)
+    :Mostrar permisos del rol;
+  else (no)
+    :Conservar información previa e informar error;
+  endif
+else (no)
+  :Conservar permisos previos e informar causa;
+endif
+stop
+@enduml

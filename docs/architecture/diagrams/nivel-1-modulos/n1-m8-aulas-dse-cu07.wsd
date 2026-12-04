@@ -1,0 +1,55 @@
+@startuml n1_m8_aulas_dse_cu07
+title Modulo 8: Diagrama de secuencia - UC07
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam sequence {
+  ArrowColor #303030
+  LifeLineBorderColor #AAAAAA
+  ParticipantBorderColor #8A8A98
+  ParticipantBackgroundColor #E9E9F2
+  ParticipantFontColor #222222
+  GroupBorderColor #555555
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderBackgroundColor #F1F1F1
+}
+autonumber
+participant "Servicio de Asignación\ny Reservas (UC06 / UC08)" as Reservas
+participant "Sistema / Módulo\nAsignación de Aulas" as Sistema
+database "Base de Datos" as BD
+
+Reservas -> Sistema : Solicitar validación de espacio, fecha, horario y asistentes
+activate Sistema
+Sistema -> Sistema : Validar datos y horario (inicio < fin)
+alt Datos inválidos
+  Sistema --> Reservas : Rechazar solicitud de validación
+else Datos válidos
+  Sistema -> BD : Consultar estado y capacidad máxima del espacio
+  activate BD
+  BD --> Sistema : Datos del espacio
+  deactivate BD
+  alt Espacio inexistente o inactivo
+    Sistema --> Reservas : Rechazar: espacio no disponible
+  else Espacio habilitado
+    Sistema -> BD : Consultar reservas vigentes que se traslapen
+(excluir reserva actual al modificar)
+    activate BD
+    BD --> Sistema : Reservas coincidentes
+    deactivate BD
+    alt Existe empalme
+      Sistema --> Reservas : Rechazar: conflicto de horario (RF-03)
+    else Sin empalmes
+      Sistema -> Sistema : Comparar asistentes con capacidad máxima
+      alt Se excede el aforo
+        Sistema --> Reservas : Rechazar: sobrecupo (RF-04)
+      else Aforo suficiente
+        Sistema --> Reservas : Validación aprobada
+      end
+    end
+  end
+end
+deactivate Sistema
+note over Reservas,Sistema
+UC07 solo valida; UC06 y UC08 guardan o actualizan las reservas.
+end note
+@enduml

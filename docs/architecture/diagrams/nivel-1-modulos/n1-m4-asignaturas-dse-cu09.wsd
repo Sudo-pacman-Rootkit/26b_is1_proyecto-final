@@ -1,0 +1,52 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-09 · Activar o desactivar asignatura
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de asignaturas" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar asignatura
+UI -> C: Solicitar estado actual
+C -> S: Verificar autorización y consultar
+S -> Repo: Buscar asignatura
+Repo --> S: Estado o ausencia
+alt autorizado y asignatura existente
+  S --> C: Estado actual
+  C --> UI: Mostrar estado y pedir confirmación
+  Coord -> UI: Confirmar activación o desactivación
+  UI -> C: Enviar estado solicitado
+  C -> S: Validar cambio de estado
+  alt cambio de estado válido
+    S -> Repo: Actualizar estado; conservar historial
+    alt guardado correcto
+      Repo --> S: Nuevo estado
+      S --> C: Estado actualizado
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Error; estado anterior conservado
+      S --> C: Cambio no aplicado
+      C --> UI: Informar error
+    end
+  else estado inválido o sin cambio
+    S --> C: Solicitud no aplicable
+    C --> UI: Mostrar motivo
+  end
+else sin autorización o asignatura inexistente
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
+@enduml

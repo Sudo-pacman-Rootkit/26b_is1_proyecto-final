@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam FontColor #243B53
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBackgroundColor #FFF2CC
+skinparam actorBorderColor #B58A1C
+skinparam usecaseBackgroundColor #DCEEFF
+skinparam usecaseBorderColor #355C7D
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam rectangleBackgroundColor #DCEEFF
+skinparam rectangleBorderColor #355C7D
+skinparam packageBackgroundColor #F7FBFF
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+title CU-01 · Componentes · Consultar menú principal
+left to right direction
+actor "Usuario autenticado" as Actor
+component "MenuNavegacion" as UI
+component "Controlador de menú" as C
+component "Servicio de menú" as S
+component "Inicio de Sesión" as Auth
+component "Usuarios / autorizaciones" as Perm
+Actor --> UI
+UI --> C
+C --> S
+S ..> Auth : valida sesión
+S ..> Perm : verifica permiso
+S --> UI : Mostrar menú con módulos autorizados
+@enduml

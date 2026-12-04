@@ -1,0 +1,84 @@
+@startuml
+title Diagrama de Clases - Módulo PeriodoEscolar
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+enum TipoPeriodo {
+  REGULAR
+  INTERSEMESTRAL
+}
+
+enum EstadoPeriodo {
+  PLANIFICADO
+  ACTIVO
+  FINALIZADO
+}
+
+enum EstadoVentana {
+  PROGRAMADA
+  HABILITADA
+  CERRADA
+}
+
+enum ModalidadInscripcion {
+  ORDINARIA
+  EXTRAORDINARIA
+  TITULO_SUFICIENCIA
+}
+
+class PeriodoEscolar {
+  - idPeriodo: int
+  - clave: String
+  - nombre: String
+  - tipoPeriodo: TipoPeriodo
+  - fechaInicio: Date
+  - fechaFin: Date
+  - estado: EstadoPeriodo
+  + validarRangoFechas(): boolean
+  + verificarTraslape(otro: PeriodoEscolar): boolean
+  + activar(): void
+  + puedeFinalizar(tienePendientes: boolean): boolean
+  + finalizar(): void
+}
+
+class VentanaCaptura {
+  - idVentanaCaptura: int
+  - idPeriodo: int
+  - claveTipoExamen: String
+  - fechaInicio: DateTime
+  - fechaFin: DateTime
+  - estadoVentana: EstadoVentana
+  + estaDentroDePeriodo(periodo: PeriodoEscolar): boolean
+  + tieneTraslape(otra: VentanaCaptura): boolean
+  + actualizarEstado(ahora: DateTime): void
+}
+
+class VentanaInscripcion {
+  - idVentanaInscripcion: int
+  - idPeriodo: int
+  - modalidad: ModalidadInscripcion
+  - fechaInicio: DateTime
+  - fechaFin: DateTime
+  - estadoVentana: EstadoVentana
+  + estaDentroDePeriodo(periodo: PeriodoEscolar): boolean
+  + tieneTraslape(otra: VentanaInscripcion): boolean
+  + actualizarEstado(ahora: DateTime): void
+}
+
+class TipoExamen <<Catálogo Externo>> {
+  - clave: String
+  - nombre: String
+}
+
+PeriodoEscolar "1" *-- "0..*" VentanaCaptura : define
+PeriodoEscolar "1" *-- "0..*" VentanaInscripcion : define
+VentanaCaptura "0..*" --> "1" TipoExamen : aplica a
+
+note right of TipoExamen
+  Catálogo oficial:
+  - EX-PAR: Examen parcial
+  - EX-ORD: Examen ordinario
+  - EX-EXT: Examen extraordinario
+  - EX-TS: Examen a título de suficiencia
+end note
+@enduml

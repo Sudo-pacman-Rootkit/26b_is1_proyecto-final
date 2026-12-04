@@ -1,0 +1,49 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-13 · Registrar temario de asignatura
+actor "Coordinador académico" as Coord
+boundary "Interfaz de gestión académica" as UI
+control "Controlador de asignaturas" as C
+entity "Servicio de temarios" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar asignatura y archivo o enlace
+UI -> C: Enviar temario e idAsignatura
+C -> S: Verificar autorización y registrar versión
+S -> Repo: Consultar asignatura y temario vigente
+Repo --> S: Datos o ausencia
+alt autorizado y asignatura existente
+  S -> S: Validar archivo o enlace institucional
+  alt referencia válida
+    S -> Repo: Transacción: desmarcar versión vigente,
+    S -> Repo: registrar nueva versión vigente
+    alt guardado correcto
+      Repo --> S: Confirmación; versión anterior conservada
+      S --> C: Nuevo temario vigente
+      C --> UI: Mostrar confirmación
+    else error de actualización
+      Repo --> S: Revertir; conservar vigencia anterior
+      S --> C: Registro no aplicado
+      C --> UI: Informar error
+    end
+  else referencia inválida
+    S --> C: Errores de validación
+    C --> UI: Solicitar corrección
+  end
+else no autorizado o asignatura inexistente
+  S --> C: Operación rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
+@enduml

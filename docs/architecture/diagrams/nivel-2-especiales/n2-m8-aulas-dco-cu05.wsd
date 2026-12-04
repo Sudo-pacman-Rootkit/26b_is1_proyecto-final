@@ -1,0 +1,62 @@
+@startuml UC05_Componentes_Gestionar_Capacidad_Recursos
+title Diagrama de Componentes - UC05: Gestionar capacidad y recursos disponibles
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Actores" {
+    [Navegador Web / App Móvil\n(Administrador / Gestor Infraestructura)] as FrontEnd
+}
+
+component "Módulo 8: Asignación de Aulas" {
+    [Servicio de Infraestructura\n(infraSvc1)] as InfraSvc
+    
+    database "Base de Datos de\nInfraestructura" as DB
+    database "Caché de Horarios" as Cache
+}
+
+interface "API REST Recursos y Aforo\n(PATCH /recintos/{id}/recursos)" as API_Rec
+InfraSvc -up- API_Rec
+
+FrontEnd ..> API_Rec : HTTP/S (Actualizar aforo y equipamiento)
+
+InfraSvc --> DB : Actualiza CAP-AUL, proyectores, PCs, conectores
+InfraSvc --> Cache : Actualiza metadatos del espacio en caché
+
+note right of DB
+  Almacena límite CAP-AUL
+  e inventario técnico (RF-02).
+end note
+
+@enduml

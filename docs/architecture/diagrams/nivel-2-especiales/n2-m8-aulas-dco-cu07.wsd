@@ -1,0 +1,70 @@
+@startuml UC07_Componentes_Validar_Disponibilidad
+title Diagrama de Componentes - UC07: Validar disponibilidad (sin sobrecupos ni empalmes)
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam titleFontColor #1A2530
+skinparam ArrowColor #336699
+skinparam ArrowFontColor #1A2530
+
+skinparam component {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam database {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam interface {
+    BackgroundColor #DAE8FC
+    BorderColor #6C8EBF
+    FontColor #1A2530
+}
+skinparam note {
+    BackgroundColor #FFF2CC
+    BorderColor #D6B656
+    FontColor #1A2530
+}
+
+package "Invocador Interno / Externo" {
+    [Servicio de Asignación y Reservas\n(reserSvc1)] as ReserSvc
+    [Módulo de Alumnos] as ModAlumnos
+}
+
+component "Módulo 8: Validación en Tiempo Real (< 5s)" {
+    [Validador de Disponibilidad y Aforo\n(validSvc1)] as ValidSvc
+    [Servicio de Infraestructura\n(infraSvc1)] as InfraSvc
+
+    interface "IInfraestructura" as IInf
+    InfraSvc -right- IInf
+    ValidSvc ..> IInf : <<use>>
+
+    database "Base de Datos de\nInfraestructura" as DB
+    database "Caché de Horarios" as Cache
+}
+
+interface "IValidacion\n(RF-03, RF-04, RNF-01)" as IVal
+ValidSvc -up- IVal
+
+ReserSvc ..> IVal : Valida antes de asignar/modificar
+ModAlumnos ..> IVal : Valida aforo para cambio de grupo
+
+ValidSvc --> Cache : Consulta rápida de bloques ocupados
+ValidSvc --> DB : Verifica traslapes de horario (RF-03)
+InfraSvc --> DB : Obtiene capacidad máxima CAP-AUL (RF-04)
+
+note right of ValidSvc
+  Tiempo de respuesta garantizado
+  en menos de 5 segundos (RNF-01).
+end note
+
+@enduml

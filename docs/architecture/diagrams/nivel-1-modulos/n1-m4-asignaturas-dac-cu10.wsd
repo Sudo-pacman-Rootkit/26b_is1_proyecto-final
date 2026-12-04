@@ -1,0 +1,82 @@
+@startuml
+skinparam FontColor #243B53
+
+title M4 · CU-10 · Definir datos académicos — Actividades
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam actorBorderColor #355C7D
+skinparam actorBackgroundColor #FFFFFF
+skinparam participantBackgroundColor #DCEEFF
+skinparam participantBorderColor #355C7D
+skinparam boundaryBackgroundColor #DCEEFF
+skinparam boundaryBorderColor #355C7D
+skinparam controlBackgroundColor #DCEEFF
+skinparam controlBorderColor #355C7D
+skinparam databaseBackgroundColor #FFF2CC
+skinparam databaseBorderColor #B58A1C
+skinparam componentBackgroundColor #DCEEFF
+skinparam componentBorderColor #355C7D
+skinparam interfaceBackgroundColor #FFFFFF
+skinparam interfaceBorderColor #355C7D
+skinparam packageBorderColor #355C7D
+skinparam activityBackgroundColor #DCEEFF
+skinparam activityBorderColor #355C7D
+skinparam activityDiamondBackgroundColor #FFF2CC
+skinparam activityDiamondBorderColor #B58A1C
+skinparam swimlaneTitleFontStyle bold
+skinparam sequenceGroupBackgroundColor #FFF2CC
+skinparam sequenceGroupBorderColor #B58A1C
+skinparam stateBackgroundColor #DCEEFF
+skinparam stateBorderColor #355C7D
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #DCEEFF
+skinparam classBorderColor #355C7D
+skinparam noteBackgroundColor #FFF7E6
+skinparam noteBorderColor #B58A1C
+
+|Coordinador académico|
+start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Coordinador académico|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+|Coordinador académico|
+
+:Abrir datos académicos;
+:Seleccionar plan de estudios;
+:Seleccionar asignatura incorporada al plan;
+|Sistema (Asignaturas/Materias)|
+:Verificar autorización sobre el plan\ny pertenencia de la asignatura;
+if (¿Acceso y pertenencia válidos?) then (sí)
+  :Mostrar datos de AsignaturaPlan;
+  |Coordinador académico|
+  :Capturar horas teóricas y prácticas,\ncréditos, carácter, tipo, área,\nnúcleo y semestre;
+  :Solicitar guardar cambios;
+  |Sistema (Asignaturas/Materias)|
+  :Validar campos, catálogos, semestre\ny total de horas derivado;
+  if (¿Datos válidos?) then (sí)
+    if (¿Plan en borrador?) then (sí)
+      :Actualizar AsignaturaPlan;
+    else (no)
+      :Preparar nueva versión del plan\ncon los datos modificados;
+    endif
+    if (¿Se guardaron los cambios?) then (sí)
+      :Mostrar confirmación;
+    else (no)
+      :Informar error de actualización;
+    endif
+  else (no)
+    :Mostrar errores de validación;
+  endif
+else (no)
+  :Informar falta de autorización\no asignatura ajena al plan;
+endif
+stop
+@enduml

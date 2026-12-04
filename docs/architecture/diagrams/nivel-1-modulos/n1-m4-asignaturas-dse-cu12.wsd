@@ -1,0 +1,57 @@
+@startuml
+skinparam sequenceGroupBackgroundColor #FFF7D6
+skinparam actorBorderColor #B58A1C
+skinparam actorBackgroundColor #FFF2CC
+skinparam FontColor #243B53
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #DCEEFF
+skinparam sequenceParticipantBorderColor #355C7D
+skinparam sequenceLifeLineBorderColor #355C7D
+skinparam sequenceArrowColor #355C7D
+skinparam roundcorner 8
+title CU-12 · Gestionar plan de estudios y mapa curricular
+actor "Coordinador académico" as Coord
+boundary "Interfaz de planes de estudio" as UI
+control "Controlador curricular" as C
+entity "Servicio curricular" as S
+database "Repositorio académico" as Repo
+Coord -> UI: Seleccionar plan de estudios
+UI -> C: Solicitar estructura(idPlan)
+C -> S: Verificar autorización y consultar plan
+S -> Repo: Leer estado, semestres e incorporaciones
+Repo --> S: Estructura o ausencia
+alt plan existente y coordinador autorizado
+  S --> C: Estructura del plan
+  C --> UI: Mostrar mapa curricular
+  Coord -> UI: Agregar, retirar o reorganizar por semestre
+  UI -> C: Enviar cambios curriculares
+  C -> S: Validar y actualizar plan
+  S -> S: Revisar seriación, duplicados y referencias históricas
+  alt cambios válidos y sin retiro con referencias
+    alt plan en borrador
+      S -> Repo: Actualizar versión en preparación
+    else plan vigente o cerrado
+      S -> Repo: Crear versión propuesta; conservar versión histórica
+    end
+    alt guardado correcto
+      Repo --> S: Confirmación y mapa
+      S --> C: Nueva estructura
+      C --> UI: Mostrar mapa actualizado
+    else error de actualización
+      Repo --> S: Error
+      S --> C: Cambio no aplicado
+      C --> UI: Informar error
+    end
+  else estructura inválida o referencias vigentes
+    S --> C: Inconsistencias; conservar incorporaciones referenciadas
+    C --> UI: Mostrar errores
+  end
+else plan ausente o acceso no autorizado
+  S --> C: Consulta rechazada
+  C --> UI: Informar causa
+end
+UI --> Coord: Mostrar resultado
+@enduml
