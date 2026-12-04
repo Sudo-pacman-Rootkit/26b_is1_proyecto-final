@@ -14,6 +14,18 @@ El **Módulo de Inicio de Sesión** constituye el punto central de control de ac
 
 ---
 
+### Integración con el perfil docente
+
+Inicio de sesión valida `idSesion` y entrega a Profesores la identidad autenticada mediante `idUsuario`, el identificador interno y estable de la cuenta, junto con los roles vigentes. Si la sesión es inválida o expiró, se rechaza la solicitud. El correo institucional se usa para autenticar y verificar la cuenta durante el alta, pero el vínculo se resuelve por `idUsuario` en cada operación.
+
+**Alta del vínculo.** El Administrador escolar selecciona una cuenta institucional activa con rol Profesor y un registro docente activo. Verifica que correspondan a la misma persona antes de confirmar. Profesores guarda el vínculo entre `idUsuario` y el identificador interno del registro docente, con unicidad en ambos extremos. Si uno ya está asociado a otro registro o cuenta, se rechaza el alta completa. No se crea un vínculo automático por coincidencia de correo ni al iniciar sesión.
+
+**Uso del vínculo.** Profesores comprueba el rol y el estado del registro en cada solicitud. CU-05 consulta solo el perfil de la cuenta autenticada. CU-06 permite modificar solo el teléfono de contacto. Si la cuenta carece de vínculo, el registro no existe o está dado de baja, ambas operaciones se rechazan. La baja conserva el vínculo y el historial y no modifica otros roles de la cuenta.
+
+**Comprobación.** Verificar que un cambio de correo no rompa el vínculo, que un segundo vínculo con la misma cuenta o registro se rechace y que una sesión todavía válida no permita consultar ni actualizar un perfil dado de baja.
+
+[Consultar las reglas del módulo de Profesores](m3-profesores.md#vínculo-y-permisos-del-perfil-docente).
+
 ## 2. Actores Involucrados
 
 De acuerdo con el **Diagrama de Herencia de Actores** del proyecto, este módulo interactúa de forma polimórfica con el actor generalizado:

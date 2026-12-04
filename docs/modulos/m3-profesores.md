@@ -36,7 +36,7 @@ Centralizar y mantener actualizado el registro de profesores de la institución,
 | RF-04 | El sistema debe permitir modificar los datos de un profesor registrado. | Administrador escolar |
 | RF-05 | El sistema debe permitir dar de baja a un profesor, conservando su historial en el sistema. | Administrador escolar |
 | RF-06 | El sistema debe permitir al profesor consultar su perfil propio. | Profesor |
-| RF-07 | El sistema debe permitir al profesor actualizar sus datos personales y de contacto. | Profesor |
+| RF-07 | El sistema debe permitir al profesor actualizar los datos personales autorizados. En la primera versión, se habilita el teléfono de contacto. | Profesor |
 | RF-08 | El sistema debe mostrar un mensaje de confirmación o error tras cada operación de registro, modificación o baja. | Ambos |
 
 ## 4. Actores
@@ -65,7 +65,7 @@ Centralizar y mantener actualizado el registro de profesores de la institución,
 | CU-03 | Modificar datos del profesor | Administrador escolar | Edita la información de un profesor ya registrado. |
 | CU-04 | Dar de baja profesor | Administrador escolar | Desactiva a un profesor sin borrar su historial. |
 | CU-05 | Consultar perfil propio | Profesor | Permite al profesor ver su información registrada. |
-| CU-06 | Actualizar datos personales | Profesor | Permite al profesor modificar sus datos personales y de contacto. |
+| CU-06 | Actualizar datos personales | Profesor | Permite al profesor actualizar su teléfono de contacto. |
 
 ## 6. Glosario y Abreviaturas
 
@@ -139,9 +139,9 @@ El perfil consultado se obtiene de la identidad de la sesión; no se acepta un i
 
 ### CU-06. Actualizar datos personales
 
-**Actor:** Profesor. **Requisitos de origen:** RF-07, RF-02, RF-08 y RNF-02.
+**Actor:** Profesor. **Requisitos de origen:** RF-07, RF-08 y RNF-02.
 
-La actualización se aplica únicamente al perfil vinculado a la sesión y a sus campos autorizados. Los diagramas contemplan datos inválidos, campos no permitidos, duplicados y fallos de lectura o guardado; una operación no confirmada no se presenta como exitosa.
+La actualización se aplica únicamente al perfil vinculado a la sesión y a sus campos autorizados. Los diagramas contemplan teléfonos inválidos, campos restringidos, perfiles inactivos y fallos de lectura o guardado; una operación no confirmada no se presenta como exitosa.
 
 #### Diagrama de secuencia
 
@@ -155,9 +155,11 @@ La actualización se aplica únicamente al perfil vinculado a la sesión y a sus
 
 ![CU-06: actividades para actualizar los datos personales](../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-dac-cu06.png)
 
-### Acuerdos pendientes del bloque C
+### Vínculo y permisos del perfil docente
 
-El vínculo cuenta/perfil se valida con E1. Los campos y permisos de autoedición se acuerdan con E1 y E3, y el ciclo común de actualización se coordina con el bloque B. La inclusión de los diagramas no declara resueltos esos acuerdos.
+Inicio de sesión entrega la identidad autenticada. Profesores resuelve un vínculo único entre el identificador interno de la cuenta y el del profesor. Se exige un registro docente activo. La aplicación no recibe del usuario el identificador del profesor. CU-05 consulta el registro propio y CU-06 permite actualizar su teléfono. CU-03 mantiene la edición administrativa. La baja bloquea las dos operaciones del perfil y conserva el historial.
+
+Inicio de sesión entrega `idUsuario` desde la sesión validada. El Administrador escolar confirma el alta del vínculo después de verificar la cuenta y el registro docente. El bloque B aplica las mismas reglas compartidas de actualización. [Consultar la integración en Inicio de sesión](m1-inicio-sesion.md#integración-con-el-perfil-docente).
 
 ## 9. Diagramas de componentes y clases de M3
 
@@ -185,7 +187,7 @@ El dato principal es el registro de Profesor. Esta tabla describe los datos del 
 |---|---|---|
 | Identificador del registro | Distinguir al profesor en consultas y referencias | Acordar la clave y su relación con el vínculo de cuenta. |
 | Nombre y apellidos | Identificación y consulta de profesores | Acordar formato y obligatoriedad. |
-| Correo y teléfono | Datos de contacto del registro | Acordar formato, duplicidad y campos que el profesor puede editar. |
+| Correo y teléfono | Datos de contacto del registro | El docente edita su teléfono de contacto. El correo institucional se gestiona desde la cuenta. La unicidad de correo e identificador se comprueba en las operaciones que modifican esos datos. |
 | Especialidad | Dato descriptivo del docente | Acordar catálogo u origen del dato, si aplica. |
 | Estado del registro | Distinguir registro activo y baja lógica | La baja conserva el historial. Acordar los efectos sobre referencias externas y las operaciones posteriores permitidas. |
 | Vínculo de cuenta con el registro | Resolver el perfil propio desde la sesión | Validar la relación con el equipo de acceso compartido. |
