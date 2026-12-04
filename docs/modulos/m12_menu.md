@@ -93,7 +93,9 @@ La herencia de perfiles se muestra en el [diagrama general de actores](../archit
 | R | Permite consultar información dentro del módulo, junto con X. |
 | W | Permite registrar o modificar dentro del módulo, junto con X. |
 
-**Ejemplo: Asignaturas/Materias**. Las opciones corresponden a la [matriz de permisos documentada en la PR #124](https://github.com/wichis/26b_is1_proyecto-final/pull/124):
+**Ejemplo: Asignaturas/Materias**
+
+Las opciones disponibles dependen del rol y los permisos asignados a cada usuario.
 
 | Actor | Opciones que muestra el Menú |
 |---|---|
@@ -102,6 +104,12 @@ La herencia de perfiles se muestra en el [diagrama general de actores](../archit
 | Coordinador académico | Consultar mapa curricular, información de asignaturas, buscar y filtrar asignaturas y consultar temarios; registrar, modificar, activar o desactivar asignaturas; definir datos académicos y seriación; gestionar plan y mapa curricular; registrar temarios. |
 
 Este ejemplo ilustra opciones diferentes según el usuario. Ocultar una opción no sustituye la verificación de acceso del módulo.
+
+## Ejemplo de navegación
+
+El alumno inicia sesión y abre Asignaturas/Materias. El Menú consulta sus permisos y muestra el mapa curricular, el avance y los temarios; las funciones administrativas no aparecen. Si intenta abrir directamente Registrar asignatura, el módulo verifica la autorización y deniega la operación. Un coordinador académico abre el mismo módulo y ve, además de sus consultas, Registrar asignatura, Definir seriación y Gestionar plan de estudios. Cada operación vuelve a validarse en el módulo.
+
+Si el Administrador escolar retira un rol, el Menú actualiza las opciones disponibles. Una opción desaparece cuando ningún otro rol activo conserva el permiso correspondiente.
 
 # Diagrama de contexto
 
@@ -131,7 +139,7 @@ Cada vista muestra los componentes necesarios para el caso de uso.
 
 ## CU-01: Consultar menú principal
 
-El menú muestra solo los módulos autorizados para la cuenta autenticada.
+Muestra la interfaz, el servicio y las dependencias que participan en la consulta del menú principal.
 
 **Código fuente:** [Diagrama de componentes CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu01.wsd)
 
@@ -139,7 +147,7 @@ El menú muestra solo los módulos autorizados para la cuenta autenticada.
 
 ## CU-02: Acceder a un módulo
 
-El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
+Muestra la interfaz, el servicio y las dependencias que participan en la apertura de un módulo.
 
 **Código fuente:** [Diagrama de componentes CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu02.wsd)
 
@@ -147,7 +155,7 @@ El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
 
 ## CU-03: Acceder a una funcionalidad
 
-Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño también valida la operación.
+Muestra la interfaz, el servicio y las dependencias que participan en el acceso a una funcionalidad.
 
 **Código fuente:** [Diagrama de componentes CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu03.wsd)
 
@@ -155,7 +163,7 @@ Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño 
 
 ## CU-04: Regresar al menú principal
 
-El usuario vuelve al menú principal y obtiene las opciones permitidas en ese momento.
+Muestra la interfaz, el servicio y las dependencias que participan en el regreso al menú principal.
 
 **Código fuente:** [Diagrama de componentes CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu04.wsd)
 
@@ -167,7 +175,7 @@ Cada flujo comprueba la sesión y los permisos al presentar o abrir opciones.
 
 ## CU-01: Consultar menú principal
 
-El menú muestra solo los módulos autorizados para la cuenta autenticada.
+Ordena los pasos de la consulta del menú principal y la validación de la vigencia de la sesión y los permisos X.
 
 **Código fuente:** [Diagrama de actividades CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu01.wsd)
 
@@ -175,7 +183,7 @@ El menú muestra solo los módulos autorizados para la cuenta autenticada.
 
 ## CU-02: Acceder a un módulo
 
-El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
+Ordena los pasos de la apertura de un módulo y la validación de la sesión y el permiso X del módulo.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu02.wsd)
 
@@ -183,7 +191,7 @@ El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
 
 ## CU-03: Acceder a una funcionalidad
 
-Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño también valida la operación.
+Ordena los pasos de el acceso a una funcionalidad y la validación de el permiso y la validación del módulo dueño.
 
 **Código fuente:** [Diagrama de actividades CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu03.wsd)
 
@@ -191,7 +199,7 @@ Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño 
 
 ## CU-04: Regresar al menú principal
 
-El usuario vuelve al menú principal y obtiene las opciones permitidas en ese momento.
+Ordena los pasos de el regreso al menú principal y la validación de la sesión y los permisos vigentes.
 
 **Código fuente:** [Diagrama de actividades CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu04.wsd)
 
@@ -203,7 +211,7 @@ Las secuencias muestran las consultas y las respuestas, incluidos los resultados
 
 ## CU-01: Consultar menú principal
 
-El menú muestra solo los módulos autorizados para la cuenta autenticada.
+Sigue las solicitudes y respuestas entre componentes durante la consulta del menú principal.
 
 **Código fuente:** [Diagrama de secuencia CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu01.wsd)
 
@@ -211,7 +219,7 @@ El menú muestra solo los módulos autorizados para la cuenta autenticada.
 
 ## CU-02: Acceder a un módulo
 
-El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
+Sigue las solicitudes y respuestas entre componentes durante la apertura de un módulo.
 
 **Código fuente:** [Diagrama de secuencia CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu02.wsd)
 
@@ -219,7 +227,7 @@ El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas.
 
 ## CU-03: Acceder a una funcionalidad
 
-Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño también valida la operación.
+Sigue las solicitudes y respuestas entre componentes durante el acceso a una funcionalidad.
 
 **Código fuente:** [Diagrama de secuencia CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu03.wsd)
 
@@ -227,7 +235,7 @@ Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño 
 
 ## CU-04: Regresar al menú principal
 
-El usuario vuelve al menú principal y obtiene las opciones permitidas en ese momento.
+Sigue las solicitudes y respuestas entre componentes durante el regreso al menú principal.
 
 **Código fuente:** [Diagrama de secuencia CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu04.wsd)
 
@@ -273,6 +281,36 @@ El modelo usa `Menu`, `OpcionMenu` y `Modulo` como configuración de navegación
 | `verificarAcceso()` | Comprueba sesión y permiso antes de abrir una ruta. |
 | `accederModulo()` | Abre el panel del módulo si está autorizado. |
 | `regresarMenuPrincipal()` | Actualiza y muestra la vista principal. |
+
+## Ejemplo de configuración
+
+Los valores son ilustrativos. `M4` y `CU-01` son identificadores documentales de Asignaturas/Materias y Consultar mapa curricular; las claves técnicas definitivas del catálogo siguen por acordarse.
+
+**Menu**
+
+| Atributo | Valor |
+|---|---|
+| nombre | Menú principal |
+
+**Modulo**
+
+| Atributo | Valor |
+|---|---|
+| claveModulo | M4 |
+| nombre | Asignaturas/Materias |
+
+**OpcionMenu**
+
+| Atributo | Valor |
+|---|---|
+| claveFuncion | CU-01 |
+| titulo | Consultar mapa curricular |
+| orden | 1 |
+| ruta | Por definir; no se presenta una ruta implementada |
+| activo | Verdadero |
+| tipo | Funcionalidad |
+
+La opción se relaciona con M4 mediante la configuración del Menú. Solo aparece si está activa y Usuarios informa que la cuenta tiene permiso para consultarla; el módulo confirma la autorización al abrirla.
 
 # Diccionario de datos
 
