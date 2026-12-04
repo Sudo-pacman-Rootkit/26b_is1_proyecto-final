@@ -1,0 +1,26 @@
+@startuml
+title CU: Descargar comprobante
+actor Alumno
+boundary "Pantalla\nComprobante" as UI
+control "ControlComprobante" as C
+entity Inscripcion
+entity DetalleInscripcion
+
+Alumno -> UI : descargarComprobante()
+UI -> C : generarComprobante(matricula, folio)
+C -> Inscripcion : obtenerPorFolio(folio)
+alt inscripción no existe o no es del alumno
+  Inscripcion --> C : null
+  C --> UI : error "No hay inscripción confirmada"
+  UI --> Alumno : muestra error
+else inscripción válida
+  Inscripcion --> C : datos de inscripción
+  C -> DetalleInscripcion : obtenerDetalle(folio)
+  DetalleInscripcion --> C : materias y grupos
+  C -> C : generarPDF()
+  C --> UI : archivo PDF
+  UI --> Alumno : descarga comprobante
+end
+@enduml
+
+1.2026.9beta4

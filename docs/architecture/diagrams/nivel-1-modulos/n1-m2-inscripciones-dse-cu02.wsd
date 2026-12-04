@@ -1,0 +1,24 @@
+@startuml
+title CU: Seleccionar materias
+actor Alumno
+boundary "Pantalla\nSelección" as UI
+control "ControlSeleccion" as C
+entity Grupo
+
+Alumno -> UI : seleccionarGrupo(idGrupo)
+UI -> C : agregarASeleccion(idGrupo)
+C -> Grupo : consultarDatos(idGrupo)
+Grupo --> C : asignatura, cupo, horarios
+alt grupo ya seleccionado
+  C --> UI : error "Materia ya seleccionada"
+else selección válida
+  C -> C : agregar a selección temporal
+  C --> UI : selección actualizada
+end
+UI --> Alumno : muestra materias seleccionadas
+Alumno -> UI : quitarGrupo(idGrupo)
+UI -> C : quitarDeSeleccion(idGrupo)
+C --> UI : selección actualizada
+@enduml
+
+1.2026.9beta4

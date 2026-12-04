@@ -1,0 +1,27 @@
+@startuml
+title CU: Validar traslape de horario
+control "ControlInscripcion" as C
+entity Grupo
+entity HorarioClase
+
+C -> C : validarTraslape(selección)
+loop por cada grupo seleccionado
+  C -> Grupo : obtenerHorarios(idGrupo)
+  Grupo -> HorarioClase : consultar()
+  HorarioClase --> Grupo : diaSemana, horaInicio, horaFin
+  Grupo --> C : horarios del grupo
+end
+C -> C : ordenarPorDiaYHora(horarios)
+loop por cada par de horarios del mismo día
+  opt horaInicio < horaFin del otro y horaFin > horaInicio del otro
+    C -> C : registrarTraslape(grupoA, grupoB)
+  end
+end
+alt hay traslapes
+  C --> C : resultado "No válido" (grupos en conflicto)
+else sin traslapes
+  C --> C : resultado "Válido"
+end
+@enduml
+
+1.2026.9beta4

@@ -1,0 +1,27 @@
+@startuml
+title CU: Consultar estado de inscripción o reinscripción
+actor Alumno
+boundary "Pantalla\nEstado de trámite" as UI
+control "ControlInscripcion" as C
+entity PeriodoEscolar
+entity Inscripcion
+entity DetalleInscripcion
+
+Alumno -> UI : consultarEstadoInscripcion()
+UI -> C : obtenerEstado(matricula)
+C -> PeriodoEscolar : obtenerPeriodoActivo()
+PeriodoEscolar --> C : periodo
+C -> Inscripcion : buscarPorAlumnoYPeriodo(matricula, periodo)
+alt no existe inscripción
+  Inscripcion --> C : null
+  C --> UI : "Sin inscripción registrada"
+else existe
+  Inscripcion --> C : folio, fecha, estado
+  C -> DetalleInscripcion : obtenerDetalle(folio)
+  DetalleInscripcion --> C : asignaturas, grupos y estado de cada una
+  C --> UI : estado del trámite
+end
+UI --> Alumno : muestra estado, folio y detalle
+@enduml
+
+1.2026.9beta4

@@ -1,0 +1,114 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam component {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Componentes - UC-04: Recuperar Contraseña
+
+package "Capa de Presentación (Frontend)" {
+    [VistaRecuperacionContraseña] as VRecup
+    [VistaLogin] as VLogin
+}
+
+package "Capa de Lógica de Negocio (Backend)" {
+    [ControladorAutenticacion] as CtrlAuth
+    [ServicioCorreoSMTP] as MailSvc
+    [ServicioCifrado] as HashSvc
+    [GestorBitacora] as LogSvc
+}
+
+package "Capa de Persistencia" {
+    database "BD_Escolar" as BD {
+        [Tabla Usuarios]
+        [Tabla TokensRecuperacion]
+        [Tabla BitacoraAcceso]
+    }
+}
+
+VRecup ..> CtrlAuth : solicita token / envía nueva contraseña
+CtrlAuth ..> MailSvc : envía código al Correo institucional
+CtrlAuth ..> HashSvc : cifra nueva contraseña
+CtrlAuth ..> LogSvc : registra recuperación
+CtrlAuth ..> VLogin : redirige al finalizar
+
+CtrlAuth --> [Tabla Usuarios] : verifica correo y actualiza clave
+CtrlAuth --> [Tabla TokensRecuperacion] : guarda y valida token temporal
+LogSvc --> [Tabla BitacoraAcceso] : inserta evento
+@enduml
+
+@startuml
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #1E3A8A
+    FontColor #1E3A8A
+}
+skinparam component {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Componentes - UC-04: Recuperar Contraseña
+
+package "Capa de Presentación (Frontend)" {
+    [VistaRecuperacionContraseña] as VRecup
+    [VistaLogin] as VLogin
+}
+
+package "Capa de Lógica de Negocio (Backend)" {
+    [ControladorAutenticacion] as CtrlAuth
+    [ServicioCorreoSMTP] as MailSvc
+    [ServicioCifrado] as HashSvc
+    [GestorBitacora] as LogSvc
+}
+
+package "Capa de Persistencia" {
+    database "BD_Escolar" as BD {
+        [Tabla Usuarios]
+        [Tabla TokensRecuperacion]
+        [Tabla BitacoraAcceso]
+    }
+}
+
+VRecup ..> CtrlAuth : solicita token / envía nueva contraseña
+CtrlAuth ..> MailSvc : envía código al Correo institucional
+CtrlAuth ..> HashSvc : cifra nueva contraseña
+CtrlAuth ..> LogSvc : registra recuperación
+CtrlAuth ..> VLogin : redirige al finalizar
+
+CtrlAuth --> [Tabla Usuarios] : verifica correo y actualiza clave
+CtrlAuth --> [Tabla TokensRecuperacion] : guarda y valida token temporal
+LogSvc --> [Tabla BitacoraAcceso] : inserta evento
+@enduml
+
+1.2026.9beta4

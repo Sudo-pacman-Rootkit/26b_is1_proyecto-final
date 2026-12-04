@@ -1,0 +1,96 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam activity {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+title Actividad - UC-03: Cambiar Contraseña
+
+|Usuario|
+start
+:Abrir VistaPerfilUsuario;
+:Ingresar contraseña actual y nueva contraseña;
+:Presionar botón "Actualizar contraseña";
+
+|Sistema|
+:Validar contraseña actual (<<include>>);
+if (¿Contraseña actual es correcta?) then (Sí)
+    if (¿Nueva contraseña cumple política de seguridad?) then (Sí)
+        :Generar nuevo hash criptográfico;
+        :Actualizar Contraseña en BD_Escolar;
+        :Registrar cambio en BitacoraAcceso;
+        |Usuario|
+        :Visualizar confirmación en VistaPerfilUsuario;
+        stop
+    else (No)
+        |Usuario|
+        :Visualizar error de formato de contraseña;
+        stop
+    endif
+else (No)
+    |Sistema|
+    :Registrar intento fallido en BitacoraAcceso;
+    |Usuario|
+    :Visualizar alerta de contraseña actual incorrecta;
+    stop
+endif
+@enduml
+
+@startuml
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam activity {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+title Actividad - UC-03: Cambiar Contraseña
+
+|Usuario|
+start
+:Abrir VistaPerfilUsuario;
+:Ingresar contraseña actual y nueva contraseña;
+:Presionar botón "Actualizar contraseña";
+
+|Sistema|
+:Validar contraseña actual (<<include>>);
+if (¿Contraseña actual es correcta?) then (Sí)
+    if (¿Nueva contraseña cumple política de seguridad?) then (Sí)
+        :Generar nuevo hash criptográfico;
+        :Actualizar Contraseña en BD_Escolar;
+        :Registrar cambio en BitacoraAcceso;
+        |Usuario|
+        :Visualizar confirmación en VistaPerfilUsuario;
+        stop
+    else (No)
+        |Usuario|
+        :Visualizar error de formato de contraseña;
+        stop
+    endif
+else (No)
+    |Sistema|
+    :Registrar intento fallido en BitacoraAcceso;
+    |Usuario|
+    :Visualizar alerta de contraseña actual incorrecta;
+    stop
+endif
+@enduml
+
+1.2026.9beta4

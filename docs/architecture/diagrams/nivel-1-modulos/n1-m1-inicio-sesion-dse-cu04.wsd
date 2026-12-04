@@ -1,0 +1,172 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-04: Recuperar Contraseña
+
+actor "Usuario" as U
+boundary "VistaRecuperacionContrasena" as UI
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> UI : Ingresa Correo en formulario de recuperación
+activate UI
+U -> UI : Clic en botón "Enviar código"
+UI -> Ctrl : enviarTokenRecuperacion(Correo)
+activate Ctrl
+
+Ctrl -> BD : verificarExistenciaCorreo(Correo)
+activate BD
+BD --> Ctrl : usuarioEncontrado
+deactivate BD
+
+alt Correo registrado y cuenta habilitada
+    Ctrl -> BD : guardarTokenTemporal(Correo, token, expiracion)
+    activate BD
+    BD --> Ctrl : tokenGuardado
+    deactivate BD
+
+    Ctrl --> UI : enviarCorreoConToken(Correo, token)
+    UI --> U : Habilita campos de código y nueva contraseña
+
+    U -> UI : Ingresa código recibido y nueva contraseña
+    U -> UI : Clic en botón "Restablecer contraseña"
+    UI -> Ctrl : restablecerContrasena(Correo, token, nuevaContrasena)
+
+    Ctrl -> BD : validarTokenTemporal(Correo, token)
+    activate BD
+    BD --> Ctrl : tokenValido
+    deactivate BD
+
+    Ctrl -> BD : actualizarContrasena(Correo, nuevoHash)
+    activate BD
+    BD --> Ctrl : contrasenaRestablecida
+    deactivate BD
+
+    Ctrl -> BD : registrarBitacora(Correo, "Recuperación de contraseña", true)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : recuperacionExitosa()
+    UI --> U : Redirige a VistaLogin
+else Correo no registrado
+    Ctrl --> UI : mensajeGenerico("Si el correo existe, se enviarán instrucciones")
+    UI --> U : Muestra mensaje informativo en VistaRecuperacionContrasena
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml
+
+@startuml
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-04: Recuperar Contraseña
+
+actor "Usuario" as U
+boundary "VistaRecuperacionContrasena" as UI
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> UI : Ingresa Correo en formulario de recuperación
+activate UI
+U -> UI : Clic en botón "Enviar código"
+UI -> Ctrl : enviarTokenRecuperacion(Correo)
+activate Ctrl
+
+Ctrl -> BD : verificarExistenciaCorreo(Correo)
+activate BD
+BD --> Ctrl : usuarioEncontrado
+deactivate BD
+
+alt Correo registrado y cuenta habilitada
+    Ctrl -> BD : guardarTokenTemporal(Correo, token, expiracion)
+    activate BD
+    BD --> Ctrl : tokenGuardado
+    deactivate BD
+
+    Ctrl --> UI : enviarCorreoConToken(Correo, token)
+    UI --> U : Habilita campos de código y nueva contraseña
+
+    U -> UI : Ingresa código recibido y nueva contraseña
+    U -> UI : Clic en botón "Restablecer contraseña"
+    UI -> Ctrl : restablecerContrasena(Correo, token, nuevaContrasena)
+
+    Ctrl -> BD : validarTokenTemporal(Correo, token)
+    activate BD
+    BD --> Ctrl : tokenValido
+    deactivate BD
+
+    Ctrl -> BD : actualizarContrasena(Correo, nuevoHash)
+    activate BD
+    BD --> Ctrl : contrasenaRestablecida
+    deactivate BD
+
+    Ctrl -> BD : registrarBitacora(Correo, "Recuperación de contraseña", true)
+    activate BD
+    BD --> Ctrl : ok
+    deactivate BD
+
+    Ctrl --> UI : recuperacionExitosa()
+    UI --> U : Redirige a VistaLogin
+else Correo no registrado
+    Ctrl --> UI : mensajeGenerico("Si el correo existe, se enviarán instrucciones")
+    UI --> U : Muestra mensaje informativo en VistaRecuperacionContrasena
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml
+
+1.2026.9beta4

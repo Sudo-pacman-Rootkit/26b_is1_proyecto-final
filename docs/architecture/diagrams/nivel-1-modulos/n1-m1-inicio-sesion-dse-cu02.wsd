@@ -1,0 +1,118 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-02: Cerrar Sesión
+
+actor "Usuario" as U
+boundary "MenuNavegacion" as Menu
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> Menu : Despliega menú de usuario
+activate Menu
+U -> Menu : Clic en botón "Cerrar sesión"
+Menu -> Ctrl : cerrarSesionActual(idSesion)
+activate Ctrl
+
+Ctrl -> BD : invalidarSesion(idSesion)
+activate BD
+BD --> Ctrl : sesionCerrada
+deactivate BD
+
+Ctrl -> BD : registrarBitacora(Correo, "Cierre de sesión", true)
+activate BD
+BD --> Ctrl : ok
+deactivate BD
+
+Ctrl --> Menu : confirmarCierre()
+deactivate Ctrl
+
+Menu --> U : Destruye token local y redirige a VistaLogin
+deactivate Menu
+@enduml
+
+@startuml
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+    FontColor #0D47A1
+}
+skinparam sequence {
+    ParticipantBackgroundColor #DBEAFE
+    ParticipantBorderColor #1D4ED8
+    ParticipantFontColor #1E3A8A
+    BoundaryBackgroundColor #E0F2FE
+    BoundaryBorderColor #0284C7
+    ControlBackgroundColor #DCFCE7
+    ControlBorderColor #15803D
+    LifeLineBorderColor #64748B
+}
+skinparam database {
+    BackgroundColor #FEF3C7
+    BorderColor #D97706
+    FontColor #78350F
+}
+
+title Diagrama de Secuencia - UC-02: Cerrar Sesión
+
+actor "Usuario" as U
+boundary "MenuNavegacion" as Menu
+control "ControladorAutenticacion" as Ctrl
+database "BD_Escolar" as BD
+
+U -> Menu : Despliega menú de usuario
+activate Menu
+U -> Menu : Clic en botón "Cerrar sesión"
+Menu -> Ctrl : cerrarSesionActual(idSesion)
+activate Ctrl
+
+Ctrl -> BD : invalidarSesion(idSesion)
+activate BD
+BD --> Ctrl : sesionCerrada
+deactivate BD
+
+Ctrl -> BD : registrarBitacora(Correo, "Cierre de sesión", true)
+activate BD
+BD --> Ctrl : ok
+deactivate BD
+
+Ctrl --> Menu : confirmarCierre()
+deactivate Ctrl
+
+Menu --> U : Destruye token local y redirige a VistaLogin
+deactivate Menu
+@enduml
+
+1.2026.9beta4

@@ -1,0 +1,47 @@
+@startuml
+title CU: Confirmar inscripción
+actor Alumno
+boundary "Pantalla\nInscripción" as UI
+control "ControlInscripcion" as C
+entity Grupo
+entity Inscripcion
+entity DetalleInscripcion
+
+Alumno -> UI : confirmarInscripcion()
+UI -> C : confirmar(matricula, selección)
+
+group <<include>> Verificar ventana y turno de inscripción
+  C -> C : verificarVentana(matricula)
+end
+alt no autorizado
+  C --> UI : error (periodo / ventana / turno)
+  UI --> Alumno : muestra error
+else autorizado
+  group <<include>> Validar requisitos académicos
+    C -> C : validarRequisitos(matricula, selección)
+  end
+  group <<include>> Validar cupo disponible
+    C -> Grupo : verificarCupo(idGrupo)
+    Grupo --> C : cupoDisponible
+  end
+  group <<include>> Validar traslape de horario
+    C -> C : detectarTraslapes(horarios)
+  end
+
+  alt alguna validación falla
+    C --> UI : error con detalle del conflicto
+    UI --> Alumno : muestra detalle
+  else todas correctas
+    C -> Inscripcion : crear(matricula, fecha, estado)
+    Inscripcion --> C : folio
+    loop por cada grupo
+      C -> DetalleInscripcion : crear(inscripcion, grupo)
+      C -> Grupo : descontarCupo()
+    end
+    C --> UI : inscripción confirmada (folio)
+    UI --> Alumno : muestra confirmación
+  end
+end
+@enduml
+
+1.2026.9beta4

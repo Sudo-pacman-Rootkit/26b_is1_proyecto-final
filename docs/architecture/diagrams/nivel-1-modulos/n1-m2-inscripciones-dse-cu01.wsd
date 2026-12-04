@@ -1,0 +1,27 @@
+@startuml
+title CU: Consultar oferta académica
+actor Alumno
+boundary "Pantalla\nOferta" as UI
+control "ControlOferta" as C
+entity PeriodoEscolar
+entity Grupo
+entity Asignatura
+entity HorarioClase
+
+Alumno -> UI : abrirOfertaAcademica()
+UI -> C : obtenerOferta(matricula)
+C -> PeriodoEscolar : obtenerPeriodoActivo()
+PeriodoEscolar --> C : periodo
+C -> Grupo : buscarPorPeriodo(periodo)
+loop por cada grupo
+  Grupo -> Asignatura : obtenerDatos()
+  Asignatura --> Grupo : clave, nombre, créditos
+  Grupo -> HorarioClase : obtenerHorarios()
+  HorarioClase --> Grupo : día, horaInicio, horaFin
+end
+Grupo --> C : lista de grupos con cupo
+C --> UI : oferta disponible
+UI --> Alumno : muestra oferta académica
+@enduml
+
+1.2026.9beta4

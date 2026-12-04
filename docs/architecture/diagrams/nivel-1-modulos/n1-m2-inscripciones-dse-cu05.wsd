@@ -1,0 +1,35 @@
+@startuml
+title CU: Validar requisitos académicos
+actor Alumno
+boundary "Pantalla\nInscripción" as UI
+control "ControlInscripcion" as C
+entity Grupo
+entity AsignaturaPlan
+entity Asignatura
+entity "HistorialAcademico\n<<vista derivada>>" as HA
+
+Alumno -> UI : confirmarInscripcion()
+UI -> C : validarRequisitos(matricula, selección)
+C -> HA : consultarResultadosOficiales(matricula)
+HA --> C : asignaturas aprobadas
+loop por cada grupo seleccionado
+  C -> Grupo : obtenerAsignatura()
+  Grupo --> C : asignatura
+  C -> AsignaturaPlan : obtenerPrerrequisitos(asignatura)
+  AsignaturaPlan --> C : lista de prerrequisitos
+  C -> C : comparar prerrequisitos vs. aprobadas
+  opt hay prerrequisitos sin aprobar
+    C -> Asignatura : obtenerNombre()
+    Asignatura --> C : nombre
+    C -> C : registrarIncumplimiento(asignatura, faltantes)
+  end
+end
+alt hay incumplimientos
+  C --> UI : error "Requisitos no cumplidos" (detalle)
+  UI --> Alumno : muestra asignaturas y prerrequisitos faltantes
+else todos cumplidos
+  C --> UI : requisitos válidos
+end
+@enduml
+
+1.2026.9beta4

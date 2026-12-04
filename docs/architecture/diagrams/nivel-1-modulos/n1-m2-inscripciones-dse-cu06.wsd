@@ -1,0 +1,26 @@
+@startuml
+title CU: Validar cupo disponible
+control "ControlInscripcion" as C
+entity Grupo
+entity DetalleInscripcion
+
+C -> C : validarCupo(selección)
+loop por cada grupo seleccionado
+  C -> Grupo : obtenerCupo(idGrupo)
+  Grupo --> C : cupo
+  C -> DetalleInscripcion : contarInscritosVigentes(idGrupo)
+  DetalleInscripcion --> C : inscritos
+  alt inscritos < cupo
+    C -> C : marcarDisponible(idGrupo)
+  else inscritos >= cupo
+    C -> C : marcarSinCupo(idGrupo)
+  end
+end
+alt algún grupo sin cupo
+  C --> C : resultado "No válido" (lista de grupos sin cupo)
+else todos con cupo
+  C --> C : resultado "Válido"
+end
+@enduml
+
+1.2026.9beta4

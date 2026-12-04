@@ -1,0 +1,68 @@
+@startuml
+' ESTILO HOMOLOGADO EQUIPO 1
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam activity {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+title Actividad - UC-02: Cerrar Sesión
+
+|Usuario|
+start
+:Desplegar MenuNavegacion;
+:Presionar botón "Cerrar sesión";
+
+|Sistema|
+:Recibir solicitud con idSesion activa;
+:Cambiar estado de Sesion a "Cerrada";
+:Invalidar token de sesión en servidor;
+:Registrar cierre en BitacoraAcceso;
+
+|Usuario|
+:Destruir token local y redirigir a VistaLogin;
+stop
+@enduml
+
+@startuml
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #1B365D
+skinparam ArrowFontColor #1B365D
+skinparam activity {
+    BackgroundColor #DBEAFE
+    BorderColor #1D4ED8
+    FontColor #1E3A8A
+    DiamondBackgroundColor #FEF3C7
+    DiamondBorderColor #D97706
+}
+
+title Actividad - UC-02: Cerrar Sesión
+
+|Usuario|
+start
+:Desplegar MenuNavegacion;
+:Presionar botón "Cerrar sesión";
+
+|Sistema|
+:Recibir solicitud con idSesion activa;
+:Cambiar estado de Sesion a "Cerrada";
+:Invalidar token de sesión en servidor;
+:Registrar cierre en BitacoraAcceso;
+
+|Usuario|
+:Destruir token local y redirigir a VistaLogin;
+stop
+@enduml
+
+1.2026.9beta4

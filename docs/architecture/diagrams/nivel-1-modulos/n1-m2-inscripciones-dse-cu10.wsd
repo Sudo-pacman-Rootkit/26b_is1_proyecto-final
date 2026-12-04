@@ -1,0 +1,33 @@
+@startuml
+title CU: Consultar reporte de inscritos
+actor "Administrador / Coordinador" as Admin
+boundary "Pantalla\nReporte" as UI
+control "ControlReportes" as C
+entity Usuario
+entity Rol
+entity Grupo
+entity Inscripcion
+entity DetalleInscripcion
+
+Admin -> UI : solicitarReporte(periodo, filtros)
+UI -> C : generarReporte(idUsuario, periodo, filtros)
+C -> Usuario : obtenerRol()
+Usuario -> Rol : tienePermiso("consultar_reporte")
+Rol --> Usuario : true/false
+Usuario --> C : autorizado
+alt sin permiso
+  C --> UI : error "Acceso denegado"
+else con permiso
+  C -> Grupo : buscarPorPeriodo(periodo)
+  Grupo --> C : grupos
+  loop por cada grupo
+    C -> DetalleInscripcion : contarInscritos(grupo)
+    DetalleInscripcion -> Inscripcion : validarEstado()
+    DetalleInscripcion --> C : inscritos
+  end
+  C --> UI : reporte consolidado
+  UI --> Admin : muestra reporte (opción de exportar)
+end
+@enduml
+
+1.2026.9beta4

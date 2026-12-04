@@ -1,0 +1,35 @@
+@startuml
+title CU: Verificar ventana y turno de inscripción
+actor Alumno
+boundary "Pantalla\nInscripción" as UI
+control "ControlInscripcion" as C
+entity Alumno as AlumnoE
+entity PeriodoEscolar
+entity VentanaCaptura
+
+Alumno -> UI : confirmarInscripcion()
+UI -> C : verificarVentana(matricula)
+C -> PeriodoEscolar : obtenerPeriodoActivo()
+PeriodoEscolar --> C : periodo (clave, estado)
+alt periodo no abierto
+  C --> UI : error "Periodo no abierto"
+else periodo abierto
+  C -> VentanaCaptura : permite(fechaActual)
+  VentanaCaptura --> C : true/false
+  alt fuera de ventana
+    C --> UI : error "Fuera de la ventana de inscripción"
+  else dentro de ventana
+    C -> AlumnoE : obtenerEstatusAcademico()
+    AlumnoE --> C : estatus
+    C -> C : validarTurno(matricula, ventana)
+    alt sin turno asignado para este momento
+      C --> UI : error "Aún no es tu turno de inscripción"
+    else turno válido
+      C --> UI : autorizado
+    end
+  end
+end
+UI --> Alumno : muestra resultado
+@enduml
+
+1.2026.9beta4

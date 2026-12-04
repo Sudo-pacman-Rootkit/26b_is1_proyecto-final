@@ -1,0 +1,25 @@
+@startuml
+title Diagrama de Estados - Cuenta de Usuario
+
+[*] --> NoRegistrada : Usuario visita el sistema
+NoRegistrada --> PendienteVerificacion : Registrar usuario
+PendienteVerificacion --> Habilitada : Validar correo / Aprobar alta
+
+state Habilitada {
+  [*] --> SinSesionActiva
+  SinSesionActiva --> ConSesionActiva : Iniciar sesión exitosa
+  ConSesionActiva --> SinSesionActiva : Cerrar sesión / Expirar
+}
+
+Habilitada --> Bloqueada : Superar 3 intentos fallidos
+Bloqueada --> Habilitada : Desbloquear cuenta
+
+Habilitada --> EnRecuperacion : Solicitar recuperación
+EnRecuperacion --> Habilitada : Cambiar contraseña
+
+Habilitada --> Deshabilitada : Desactivar cuenta (Baja)
+Deshabilitada --> Habilitada : Reactivar cuenta
+Deshabilitada --> [*]
+@enduml
+
+1.2026.9beta4
