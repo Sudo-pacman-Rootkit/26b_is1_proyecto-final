@@ -4,9 +4,33 @@ La encuesta de experiencia estudiantil reunió testimonios sobre el uso del Sist
 
 **Corte analizado:** 19 de noviembre de 2026. Se revisaron **194 envíos** y **10 preguntas abiertas** sobre la experiencia con el SCE.
 
+## Formulario original
+
+[**Abrir la encuesta en Google Forms**](https://docs.google.com/forms/d/e/1FAIpQLScHRO0kN5Rwjoqp4UB2QVAq1dqZfjXNN22QLbHt7kqhIlXi8A/viewform?usp=header). El formulario cerró la recepción de respuestas. El cuestionario puede consultarse abajo.
+
 ## Cuestionario
 
-Las preguntas se reproducen en el orden del instrumento original. Se omiten los campos de identificación y contexto demográfico.
+### 1. Tu experiencia con el Sistema de Control Escolar | UAEMéx
+
+> Son 10 preguntas abiertas; puedes responder brevemente y desde lo que has vivido. No hay respuestas correctas o incorrectas. Si algo no te ha ocurrido, escribe “No me ha ocurrido”.
+>
+> La información proporcionada se usará únicamente para este proyecto académico. La encuesta no es oficial de la UAEMéx ni de Control Escolar.
+
+### 2. Un poco sobre ti
+
+> Te pedimos estos datos para registrar y contextualizar las respuestas. La carrera y el plantel ayudan a considerar experiencias de distintos programas.
+
+| Campo del formulario | Tipo u opciones |
+| --- | --- |
+| ¿Qué integrante invitó a responder? | Selección de la persona que compartió el QR o el enlace. Se omiten los nombres de la lista en esta copia. |
+| ¿Qué semestre cursas? | Del 1.º al 10.º semestre, u «Otro». |
+| ¿Qué carrera estudias y en que plantel la cursas? | Respuesta abierta. |
+| Nombre | Respuesta abierta. |
+| Edad (número) | Respuesta numérica. |
+
+### 3. Tu experiencia con el Sistema de Control Escolar (S.C.E.).
+
+> Son 10 preguntas abiertas. Responde con tus propias palabras y según tu experiencia. Si alguna situación no te ha ocurrido, puedes escribir “No me ha ocurrido”.
 
 | ID | Pregunta |
 | --- | --- |
@@ -20,6 +44,10 @@ Las preguntas se reproducen en el orden del instrumento original. Se omiten los 
 | P8 | Cuando tienes un problema con el SCE, ¿a quién recurres y qué ayuda recibes? |
 | P9 | ¿Qué trámite te gustaría poder realizar completamente en línea y por qué? |
 | P10 | Si pudieras mejorar una cosa del SCE, ¿qué cambiarías primero y cómo ayudaría a estudiantes? |
+
+### 4. ¡Gracias!
+
+> Gracias por compartir tu experiencia. Tus respuestas aportan mucho a nuestro proyecto académico.
 
 ## Hallazgos del corte analizado
 
