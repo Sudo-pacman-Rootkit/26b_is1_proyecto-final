@@ -40,24 +40,41 @@ skinparam noteBorderColor #B58A1C
 
 |Alumno|
 start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Alumno|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+
+|Alumno|
 :Abrir avance curricular;
 |Sistema (Asignaturas/Materias)|
 :Obtener el plan asociado al alumno;
-if (¿Hay plan y resultados oficiales?) then (sí)
-  :Consultar incorporaciones y créditos del plan;
-  :Consultar inscripciones y acreditaciones oficiales;
-  :Conciliar cada asignatura del plan una sola vez;
-  :Clasificar: acreditada, inscrita,\nno acreditada o pendiente;
-  note right
-    Una reinscripción vigente prevalece sobre un
-    resultado anterior no acreditado; una
-    acreditación oficial prevalece sobre ambos.
-  end note
-  :Sumar créditos de incorporaciones acreditadas\nsin repetir asignaturas;
-  :Calcular avance = créditos acreditados\n/ créditos requeridos del plan × 100;
-  :Mostrar avance, créditos y estados;
+if (¿Existe el plan del alumno?) then (sí)
+  :Consultar asignaturas y créditos del plan;
+  :Consultar Inscripciones y Calificaciones;
+  if (¿Se pudo consultar la información?) then (sí)
+    if (¿Hay resultados oficiales?) then (sí)
+      :Considerar cada asignatura del plan una sola vez;
+      :Clasificar: acreditada, inscrita,\nno acreditada o pendiente;
+      note right
+        Una reinscripción vigente prevalece sobre un
+        resultado anterior no acreditado; una
+        acreditación oficial prevalece sobre ambos.
+      end note
+      :Sumar créditos de asignaturas acreditadas\nsin repetirlas;
+    else (no)
+      :Registrar 0 créditos acreditados;\nmostrar inscritas o pendientes;
+    endif
+    :Calcular avance = créditos acreditados\n/ créditos requeridos del plan × 100;
+    :Mostrar avance, créditos y estados;
+  else (no)
+    :Informar que no se pudo consultar\nla información académica;
+  endif
 else (no)
-  :Informar que faltan datos para calcular el avance;
+  :Informar que no hay un plan asociado;
 endif
 stop
 @enduml

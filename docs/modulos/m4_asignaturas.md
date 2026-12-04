@@ -90,7 +90,7 @@ Cada requerimiento corresponde al caso de uso con el mismo número. La sesión y
 | ID | Caso de uso | Requerimiento |
 |---|---|---|
 | RF-01 | CU-01 Consultar mapa curricular | Consultar el mapa curricular del plan asociado al alumno o de un plan autorizado para Profesor y Coordinador académico. |
-| RF-02 | CU-02 Consultar avance curricular | Calcular una sola vez los créditos de cada asignatura acreditada del plan; conciliar resultados no acreditados y reinscripciones e informar cuando falten datos. |
+| RF-02 | CU-02 Consultar avance curricular | Contar una sola vez los créditos de cada asignatura acreditada; considerar reprobaciones y reinscripciones y mostrar 0 % si el alumno aún no tiene calificaciones. |
 | RF-03 | CU-03 Consultar asignaturas sugeridas | Mostrar opciones del plan para el siguiente periodo escolar, excluyendo las acreditadas o inscritas y respetando estado y seriación, sin realizar una inscripción. |
 | RF-04 | CU-04 Consultar información de asignatura | Consultar la identificación y los datos académicos de una asignatura de un plan autorizado. |
 | RF-05 | CU-05 Buscar y filtrar asignaturas | Buscar y filtrar asignaturas por clave, nombre, semestre, área, núcleo o carácter. |
@@ -316,7 +316,7 @@ El alumno, Profesor o Coordinador académico consulta el archivo o enlace instit
 
 ### CU-02: Consultar avance curricular
 
-El alumno consulta su avance con el plan que le corresponde. El sistema concilia acreditaciones, inscripciones y resultados no acreditados; suma los créditos acreditados sin duplicar asignaturas.
+El alumno consulta su avance con el plan que le corresponde. El sistema considera acreditaciones, inscripciones y resultados no acreditados; suma los créditos acreditados sin duplicar asignaturas. Si todavía no tiene calificaciones, muestra 0 %.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu02.wsd)
 
@@ -588,7 +588,15 @@ La clave y el nombre identifican la asignatura; el semestre, las horas, los cré
 
 # Diccionario de datos
 
-El diccionario describe los campos persistentes del **modelo lógico propuesto**; no afirma que ya exista una base de datos implementada. **PK**: clave primaria; **FK**: clave foránea; **NOT NULL**: dato obligatorio; **UNIQUE**: valor o combinación sin duplicados; **CHECK**: regla de validación. **N/A** en valor por defecto significa que no se define uno; `NULL` indica que el campo puede quedar sin valor.
+El diccionario de datos describe los campos de las entidades del módulo, sus tipos de datos, restricciones y reglas de negocio.
+
+- **PK (Primary Key):** clave primaria.
+- **FK (Foreign Key):** clave foránea.
+- **NOT NULL:** campo obligatorio.
+- **UNIQUE:** valor o combinación de valores que no puede repetirse.
+- **CHECK:** condición que debe cumplir un dato.
+- **NULL:** ausencia de un valor.
+- **N/A:** no aplica o no se ha definido un valor por defecto.
 
 ## ProgramaEducativo
 
@@ -670,12 +678,12 @@ El diccionario describe los campos persistentes del **modelo lógico propuesto**
 | idAsignatura | INT | N/A | FK Asignatura, NOT NULL | N/A | Asignatura documentada. |
 | tipoRecurso | ENUM | N/A | NOT NULL, CHECK (Archivo, Enlace) | N/A | Forma de acceso al programa de estudios. |
 | referencia | VARCHAR | 2048 | NOT NULL | N/A | Ruta o URL institucional; debe ser accesible y permitida. |
-| vigente | BOOLEAN | N/A | NOT NULL | FALSE | Solo una versión por asignatura puede estar vigente; el cambio de versión es atómico. |
+| vigente | BOOLEAN | N/A | NOT NULL | FALSE | Solo una versión por asignatura puede estar vigente. Si falla el registro de una nueva versión, se conserva la anterior. |
 
 ## EspacioAcademico
 
 - **Entidad:** EspacioAcademico.
-- **Descripción:** Identifica una dependencia institucional donde puede impartirse una asignatura.
+- **Descripción:** Identifica el espacio académico donde puede impartirse una asignatura.
 
 | Nombre del campo | Tipo de dato | Longitud | Restricciones | Valor por defecto | Descripción y regla de negocio |
 |---|---|---|---|---|---|
@@ -740,7 +748,7 @@ El carácter indica si una asignatura debe acreditarse obligatoriamente o puede 
 
 ## Tipo de unidad de aprendizaje
 
-El tipo indica la forma académica en que se desarrolla una asignatura. `AsignaturaPlan.idTipo` referencia `TipoUnidadAprendizaje`; sus valores se toman del programa oficial correspondiente. Ejemplos verificados:
+El tipo describe cómo se desarrolla una asignatura. Se registra dentro de su plan y se toma del programa oficial correspondiente. Ejemplos verificados:
 
 | Tipo de unidad de aprendizaje | Asignatura |
 |---|---|
@@ -752,7 +760,7 @@ Son ejemplos de programas y planes distintos, no una lista exhaustiva de tipos. 
 
 ## Núcleo de formación
 
-El núcleo agrupa las unidades según su función en el plan. `AsignaturaPlan.idNucleo` referencia `NucleoFormacion` y permite consultar el avance por núcleo. En ICO-F19 se utilizan los tres valores siguientes:
+El núcleo agrupa las asignaturas según su función en el plan y permite consultar el avance por núcleo. En el plan usado como ejemplo se utilizan los tres valores siguientes:
 
 | Valor | Descripción |
 |---|---|
@@ -762,7 +770,7 @@ El núcleo agrupa las unidades según su función en el plan. `AsignaturaPlan.id
 
 ## Área curricular
 
-El área curricular permite clasificar las asignaturas según su campo de conocimiento. Se define en `AsignaturaPlan`, ya que puede variar según el programa educativo. Ejemplos verificados en ICO-F19:
+El área curricular permite clasificar las asignaturas según su campo de conocimiento. Se define en `AsignaturaPlan`, ya que puede variar según el programa educativo. Ejemplos verificados para el plan citado al inicio:
 
 | Área curricular | Asignatura |
 |---|---|
@@ -777,7 +785,7 @@ Los ejemplos no representan todas las áreas de los demás programas educativos.
 
 ## Estado de la asignatura
 
-`Asignatura.estado` indica la disponibilidad administrativa de la unidad. Este dominio cerrado es **propuesto por el sistema**:
+`Asignatura.estado` indica si la unidad está disponible. Los siguientes valores son **propuestos por el sistema**:
 
 | Valor | Descripción |
 |---|---|
@@ -786,7 +794,7 @@ Los ejemplos no representan todas las áreas de los demás programas educativos.
 
 ## Estado del plan de estudios
 
-`PlanEstudios.estado` distingue versiones en preparación, aplicables e históricas. Este dominio cerrado es **propuesto por el sistema** y requiere acuerdo institucional:
+`PlanEstudios.estado` distingue versiones en preparación, vigentes e históricas. Los siguientes valores son **propuestos por el sistema** y requieren acuerdo institucional:
 
 | Valor | Descripción |
 |---|---|
@@ -796,7 +804,7 @@ Los ejemplos no representan todas las áreas de los demás programas educativos.
 
 ## Tipo de recurso del temario
 
-`Temario.tipoRecurso` indica cómo se consulta el programa de estudios. Este dominio cerrado es **propuesto por el sistema**:
+`Temario.tipoRecurso` indica cómo se consulta el programa de estudios. Los siguientes valores son **propuestos por el sistema**:
 
 | Valor | Descripción |
 |---|---|
@@ -805,15 +813,15 @@ Los ejemplos no representan todas las áreas de los demás programas educativos.
 
 ## Espacio académico
 
-`EspacioAcademico` identifica la dependencia donde una asignatura puede impartirse, y `AsignaturaEspacio` vincula la asignatura con ella. La [UAEMéx registró en su Programa anual 2026](https://sdfi.uaemex.mx/docs/InfBasCon/Evaluaciones/MIR/2026/PA_NS_2026_Doc_Redefinicion.pdf) **41 espacios en los que se imparten estudios profesionales**: una escuela, 21 facultades, 12 centros universitarios y siete unidades académicas profesionales. No se trata de aulas ni grupos. Ejemplos:
+El espacio académico identifica las facultades, escuelas, centros universitarios y unidades académicas profesionales en las que puede impartirse una asignatura. Una asignatura puede estar asociada con uno o varios espacios académicos. Según el [Programa anual 2026 de la UAEMéx](https://sdfi.uaemex.mx/docs/InfBasCon/Evaluaciones/MIR/2026/PA_NS_2026_Doc_Redefinicion.pdf), hay **41 espacios en los que se imparten estudios profesionales**: una escuela, 21 facultades, 12 centros universitarios y siete unidades académicas profesionales.
+
+Ejemplos:
 
 | Espacio académico | Tipo |
 |---|---|
 | Facultad de Ingeniería | Facultad |
 | Centro Universitario UAEM Atlacomulco | Centro universitario |
 | Unidad Académica Profesional Tianguistenco | Unidad académica profesional |
-
-La tabla muestra ejemplos y no el padrón completo. El [mapa ICO-F19](https://fi.uaemex.mx/portal/docs/coordinaciones/ICO/planF3/Mapa_Curricular_ICO_F19.pdf) y el [programa de Sistemas digitales](https://fi.uaemex.mx/portal/docs/coordinaciones/ICO/planF19/Periodo_7/PESistemas_digitales.pdf) respaldan esas denominaciones; cada asignatura se asocia solo con los espacios que correspondan.
 
 ## Estado de la asignatura para el alumno
 
@@ -843,7 +851,7 @@ Si existe una acreditación oficial, la asignatura se muestra acreditada. Si no 
 | **Asignatura / Materia / U.A.** | Unidad de aprendizaje que forma parte del plan de estudios de un programa educativo. |
 | **Programa educativo** | Carrera o programa académico al que pertenece un plan de estudios. |
 | **Plan de estudios** | Estructura académica que define y organiza las unidades de aprendizaje de un programa educativo. |
-| **Mapa curricular** | Representación de las asignaturas de un plan de estudios y su organización por semestres curriculares. |
+| **Mapa curricular** | Representación de las asignaturas de un plan de estudios y su organización por semestres. |
 | **Seriación** | Relación académica que establece una secuencia entre determinadas unidades de aprendizaje. |
 | **Carga académica** | Conjunto de horas y créditos asociados a una unidad de aprendizaje. |
 | **Carácter** | Clasificación de una asignatura, por ejemplo obligatoria u optativa. |

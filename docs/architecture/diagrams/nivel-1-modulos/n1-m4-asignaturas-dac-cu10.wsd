@@ -40,6 +40,15 @@ skinparam noteBorderColor #B58A1C
 
 |Coordinador académico|
 start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Coordinador académico|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+|Coordinador académico|
+
 :Abrir datos académicos;
 :Seleccionar plan de estudios;
 :Seleccionar asignatura incorporada al plan;

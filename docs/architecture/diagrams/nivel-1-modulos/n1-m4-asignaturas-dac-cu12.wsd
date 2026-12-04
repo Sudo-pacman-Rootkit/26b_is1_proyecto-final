@@ -40,13 +40,22 @@ skinparam noteBorderColor #B58A1C
 
 |Coordinador académico|
 start
+:Acceder al menú principal;
+|Sistema (Menú)|
+:Mostrar módulos disponibles;
+|Coordinador académico|
+:Seleccionar "Asignaturas/Materias";
+|Sistema (Asignaturas/Materias)|
+:Mostrar panel de Asignaturas/Materias;
+|Coordinador académico|
+
 :Abrir gestión del plan y seleccionar plan;
 |Sistema (Asignaturas/Materias)|
-:Verificar autorización y consultar\nplan e incorporaciones curriculares;
+:Verificar autorización y consultar\nlas asignaturas del plan;
 if (¿Acceso autorizado?) then (sí)
   :Mostrar estructura y estado del plan;
   |Coordinador académico|
-  :Agregar, retirar o reorganizar asignaturas\npor semestre curricular;
+  :Agregar, retirar o reorganizar asignaturas\npor semestre;
   :Solicitar guardar cambios;
   |Sistema (Asignaturas/Materias)|
   :Validar semestre, seriación, duplicados\ny referencias académicas;
@@ -54,9 +63,9 @@ if (¿Acceso autorizado?) then (sí)
     if (¿Plan en borrador?) then (sí)
       :Actualizar la versión en preparación;
     else (no)
-      :Preparar nueva versión curricular\nsin alterar la vigente ni el historial;
+      :Preparar nueva versión del plan\nsin alterar la vigente ni el historial;
     endif
-    :Retener incorporaciones con referencias\nde inscripción o acreditación;
+    :Conservar asignaturas con referencias\nde inscripción o acreditación;
     :Guardar estructura y actualizar el mapa;
     if (¿Guardado correcto?) then (sí)
       :Mostrar mapa actualizado;
@@ -64,7 +73,7 @@ if (¿Acceso autorizado?) then (sí)
       :Informar error de actualización;
     endif
   else (no)
-    :Mostrar inconsistencias curriculares;
+    :Mostrar inconsistencias del plan;
   endif
 else (no)
   :Informar acceso no autorizado;
