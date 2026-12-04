@@ -11,4 +11,4 @@ Proyecto final de Ingeniería de Software I, UAEMex, semestre 2026B. Los seis eq
 
 El [fork de Sudo](https://github.com/Sudo-pacman-Rootkit/26b_is1_proyecto-final/tree/develop) es la base de trabajo del grupo. La rama `develop` del docente es la referencia de evaluación establecida. El repositorio del grupo se usa para continuar el trabajo y preparar cambios. Una entrega por otra liga requiere confirmación del docente.
 
-El esquema de agentes adapta la transcripción «Crea tu Primer Agente de IA» al proyecto. El manual de entrada, el contexto común, los procedimientos, la memoria y el índice de trabajo viven en el repositorio. Los ejemplos del video sirven para explicar el método.
+El esquema de agentes se apoya en «Crea tu Primer Agente de IA». El manual de entrada, el contexto común, los procedimientos, la memoria y el índice de trabajo viven en el repositorio.
