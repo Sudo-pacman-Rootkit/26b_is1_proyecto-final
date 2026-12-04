@@ -25,12 +25,12 @@ El borrador y la validación forman el estado compuesto En proceso. Antes de gua
 
 ![Estados del registro docente](../../architecture/diagrams/nivel-1-modulos/n1-m3-profesores-des-registro.png)
 
-## Acuerdos pendientes
+## Reglas vigentes
 
-Validar obligatoriedad y formato de los datos, criterio de duplicados y consulta o edición de registros dados de baja. La baja del perfil no equivale automáticamente a revocar una cuenta.
+CU-01 valida los datos obligatorios y la unicidad del padrón. CU-02 permite al administrador consultar registros dados de baja mediante un filtro explícito. La baja conserva el vínculo de cuenta. Consulta las [reglas vigentes](acuerdos.md#duplicados-y-baja-lógica).
 
 ## Fuentes
 
 - [PR #85. Correcciones de registro y consulta](https://github.com/wichis/26b_is1_proyecto-final/pull/85)
 - [Profesores en la base oficial](https://github.com/wichis/26b_is1_proyecto-final/blob/553104011ece92aeeeecfe54298173bfb88e102f/modulos/m3_profesores.md), con los seis casos CU-01–CU-06.
-- Modelos propios expresados en [PlantUML](https://plantuml.com/), con fuente e imagen. La aceptación académica y los acuerdos de E1/E3 siguen sujetos a revisión.
+- Modelos propios expresados en [PlantUML](https://plantuml.com/), con fuente e imagen. La validación académica corresponde a la revisión del proyecto.
