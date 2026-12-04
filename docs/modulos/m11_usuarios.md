@@ -1,6 +1,6 @@
-# Módulo de Usuarios
+# Módulo 11: Usuarios
 
-> Documentación de nivel 1
+> Equipo 4 · Documentación de nivel 1
 
 # Tabla de contenido
 
