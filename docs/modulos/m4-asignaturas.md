@@ -281,78 +281,93 @@ El coordinador registra el archivo o enlace institucional del temario y lo asoci
 # Diagrama de secuencia
 
 
-> Las secuencias conservan los identificadores de su serie histórica. Algunos números corresponden a otros casos en la lista principal. La equivalencia queda pendiente de validar con el módulo de Asignaturas.
+Cada secuencia usa el identificador del caso de uso en la ficha.
 
-Representa el orden de interacción entre los actores y componentes del sistema. Se muestra un diagrama por cada caso de uso.
+### CU-01: Consultar mapa curricular
 
-### UC01: Consultar avance curricular
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc01_diagrama_secuencia.uml)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu01.wsd)
 
-![Diagrama de secuencia UC01](../architecture/diagrams/e4_m4_uc01_diagrama_secuencia.png)
+![Secuencia CU-01: Consultar mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu01.png)
 
-### UC02: Consultar mapa curricular
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc02_diagrama_secuencia.uml)
+### CU-02: Consultar avance curricular
 
-![Diagrama de secuencia UC02](../architecture/diagrams/e4_m4_uc02_diagrama_secuencia.png)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu02.wsd)
 
-### UC03: Consultar asignaturas sugeridas
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc03_diagrama_secuencia.uml)
+![Secuencia CU-02: Consultar avance curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu02.png)
 
-![Diagrama de secuencia UC03](../architecture/diagrams/e4_m4_uc03_diagrama_secuencia.png)
+### CU-03: Consultar asignaturas sugeridas
 
-### UC04: Buscar y filtrar asignaturas
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc04_diagrama_secuencia.uml)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu03.wsd)
 
-![Diagrama de secuencia UC04](../architecture/diagrams/e4_m4_uc04_diagrama_secuencia.png)
+![Secuencia CU-03: Consultar asignaturas sugeridas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu03.png)
 
-### UC05: Consultar temario de asignatura
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc05_diagrama_secuencia.uml)
+### CU-04: Consultar información de asignatura
 
-![Diagrama de secuencia UC05](../architecture/diagrams/e4_m4_uc05_diagrama_secuencia.png)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu04.wsd)
 
-### UC06: Consultar información de asignatura
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc06_diagrama_secuencia.uml)
+![Secuencia CU-04: Consultar información de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu04.png)
 
-![Diagrama de secuencia UC06](../architecture/diagrams/e4_m4_uc06_diagrama_secuencia.png)
+### CU-05: Buscar y filtrar asignaturas
 
-### UC07: Definir seriación
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc07_diagrama_secuencia.uml)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu05.wsd)
 
-![Diagrama de secuencia UC07](../architecture/diagrams/e4_m4_uc07_diagrama_secuencia.png)
+![Secuencia CU-05: Buscar y filtrar asignaturas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu05.png)
 
-### UC08: Definir datos académicos
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc08_diagrama_secuencia.uml)
+### CU-06: Consultar temario de asignatura
 
-![Diagrama de secuencia UC08](../architecture/diagrams/e4_m4_uc08_diagrama_secuencia.png)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu06.wsd)
 
-### UC09: Activar/desactivar asignatura
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc09_diagrama_secuencia.uml)
+![Secuencia CU-06: Consultar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu06.png)
 
-![Diagrama de secuencia UC09](../architecture/diagrams/e4_m4_uc09_diagrama_secuencia.png)
+### CU-07: Registrar asignatura
 
-### UC10: Modificar asignaturas
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc10_diagrama_secuencia.uml)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu07.wsd)
 
-![Diagrama de secuencia UC10](../architecture/diagrams/e4_m4_uc10_diagrama_secuencia.png)
+![Secuencia CU-07: Registrar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu07.png)
 
-### UC11: Registrar asignatura
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc11_diagrama_secuencia.uml)
+### CU-08: Modificar asignaturas
 
-![Diagrama de secuencia UC11](../architecture/diagrams/e4_m4_uc11_diagrama_secuencia.png)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu08.wsd)
 
-### UC12: Registrar temario asignatura
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc12_diagrama_secuencia.uml)
+![Secuencia CU-08: Modificar asignaturas](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu08.png)
 
-![Diagrama de secuencia UC12](../architecture/diagrams/e4_m4_uc12_diagrama_secuencia.png)
+### CU-09: Activar/desactivar asignatura
 
-### UC13: Gestionar plan de estudios y mapa curricular
-[Ver código fuente UML](../architecture/diagrams/e4_m4_uc13_diagrama_secuencia.uml)
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu09.wsd)
 
-![Diagrama de secuencia UC13](../architecture/diagrams/e4_m4_uc13_diagrama_secuencia.png)
+![Secuencia CU-09: Activar/desactivar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu09.png)
+
+### CU-10: Definir datos académicos
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu10.wsd)
+
+![Secuencia CU-10: Definir datos académicos](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu10.png)
+
+### CU-11: Definir seriación
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu11.wsd)
+
+![Secuencia CU-11: Definir seriación](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu11.png)
+
+### CU-12: Gestionar plan de estudios y mapa curricular
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu12.wsd)
+
+![Secuencia CU-12: Gestionar plan de estudios y mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu12.png)
+
+### CU-13: Registrar temario asignatura
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.wsd)
+
+![Secuencia CU-13: Registrar temario asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dse-cu13.png)
+
 # Diagrama de estados
 
-Representa los cambios de estado de los objetos principales del módulo. Se muestran los diagramas correspondientes a los objetos que poseen un ciclo de vida relevante.
-TODO-Falta informacion para complementar el resto de la informacion.
+CU-09 permite activar o desactivar una asignatura conservando su información histórica.
+
+[Fuente PlantUML](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-des-asignatura.wsd)
+
+![Estados de la asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-des-asignatura.png)
 
 # Diagrama de clases
 
