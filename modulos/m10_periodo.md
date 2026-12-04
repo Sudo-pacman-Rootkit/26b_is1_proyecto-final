@@ -105,10 +105,9 @@ El siguiente diagrama representa las funciones y los actores del Módulo Periodo
 
 ![Diagrama de estados](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_des_02.png)
 ## Diagrama de clases
+**Código fuente:** [Diagrama de clases](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_dc.wsd)
 
-{codigo fuente uml, coloca un link que haga referencia al archvio que contiene el codigo fuente}
-
-{imagen visible}
+![Diagrama de clases](../docs/architecture/diagrams/nivel-1-modulos/n1_m10_periodo_dc.png)
 ## Glosario y Abreviaturas
 
 | Término | Definición |
