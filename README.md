@@ -226,6 +226,6 @@ Las fichas y archivos existentes se migran por módulo. Durante la transición, 
 
 ## Referencias bibliográficas
 
-- **Análisis exploratorio de la encuesta SCE.** Documento de trabajo sobre 194 envíos, basado en respuestas abiertas anonimizadas. Los testimonios describen experiencias y sirven para identificar necesidades de diseño. Su alcance es exploratorio.
+- **[Análisis exploratorio de la encuesta SCE](docs/encuesta-sce.md).** Documento de trabajo sobre 194 envíos, basado en respuestas abiertas anonimizadas. Los testimonios describen experiencias y sirven para identificar necesidades de diseño. Su alcance es exploratorio.
 - **Documentación de los módulos.** Fuentes del alcance funcional, actores y reglas empleadas en los requerimientos generales. [Índice de módulos](#índice-de-módulos).
 - **Lineamientos del proyecto final de Ingeniería de Software I.** Criterios del docente sobre el [README de nivel 0](https://github.com/wichis/26b_is1_proyecto-final/issues/81), la [estructura documental](https://github.com/wichis/26b_is1_proyecto-final/issues/82), la [integración y entrega](https://github.com/wichis/26b_is1_proyecto-final/issues/83) y el [formato de diagramas](https://github.com/wichis/26b_is1_proyecto-final/issues/84).
