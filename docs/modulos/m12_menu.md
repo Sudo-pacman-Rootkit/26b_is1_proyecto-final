@@ -5,7 +5,7 @@
 # Tabla de contenido
 
 - [Resumen](#resumen)
-- [Definición del concepto principal](#definición-del-concepto-principal)
+- [Definición del menú](#definición-del-menú)
 - [Datos y metadatos](#datos-y-metadatos)
 - [Objetivo y alcance](#objetivo-y-alcance)
 - [Requerimientos funcionales](#requerimientos-funcionales)
@@ -27,7 +27,7 @@
 
 El módulo de Menú organiza las opciones de navegación después de iniciar sesión. Muestra los módulos y funciones autorizados para cada usuario y comprueba el acceso antes de abrirlos.
 
-# Definición del concepto principal
+# Definición del menú
 
 El **menú** es la vista que reúne las opciones disponibles para una cuenta autenticada. Una **opción** conduce a un módulo o a una funcionalidad. Su presencia depende de la configuración de navegación y de los permisos efectivos del usuario.
 
@@ -53,7 +53,7 @@ La identidad y los permisos no se copian al Menú: se consultan en Inicio de Ses
 
 El objetivo es facilitar la navegación del usuario autenticado. El menú recibe su identidad y sesión de Inicio de Sesión, consulta a Usuarios los permisos efectivos y presenta las opciones permitidas.
 
-Al seleccionar un módulo se exige X. Para consultar información se exige además R; para registrar o modificar se exige W y la validación del módulo dueño. El permiso se comprueba otra vez al abrir la ruta o ejecutar la operación, incluso si se intenta acceder sin utilizar el menú. Si la sesión expiró, se vuelve a Inicio de Sesión.
+Al seleccionar un módulo se exige X. Para consultar información se exige además R; para registrar o modificar se exige W y la validación del módulo correspondiente. El permiso se comprueba otra vez al abrir la ruta o ejecutar la operación, incluso si se intenta acceder sin utilizar el menú. Si la sesión expiró, se vuelve a Inicio de Sesión.
 
 Menú no autentica, no concede permisos y no implementa las funciones académicas de los módulos.
 
@@ -65,7 +65,7 @@ Cada requerimiento corresponde al caso de uso con el mismo número. Visualizar m
 |---|---|---|
 | RF-01 | CU-01 Consultar menú principal | El menú muestra solo los módulos autorizados para la cuenta autenticada. |
 | RF-02 | CU-02 Acceder a un módulo | El usuario abre un módulo autorizado y ve únicamente sus opciones permitidas. |
-| RF-03 | CU-03 Acceder a una funcionalidad | Antes de abrir una función se vuelve a comprobar su permiso; el módulo dueño también valida la operación. |
+| RF-03 | CU-03 Acceder a una funcionalidad | Antes de abrir una función se vuelve a comprobar su permiso; el módulo correspondiente también valida la operación. |
 | RF-04 | CU-04 Regresar al menú principal | El usuario vuelve al menú principal y obtiene las opciones permitidas en ese momento. |
 
 # Actores
@@ -84,7 +84,7 @@ La herencia de perfiles se muestra en el [diagrama general de actores](../archit
 |---|---|---|
 | CU-01 Consultar menú principal | Permitido | Sesión vigente; solo opciones permitidas. |
 | CU-02 Acceder a un módulo | Permitido | Permiso X para el módulo. |
-| CU-03 Acceder a una funcionalidad | Permitido | Permiso para la función y validación del módulo dueño. |
+| CU-03 Acceder a una funcionalidad | Permitido | Permiso para la función y validación del módulo correspondiente. |
 | CU-04 Regresar al menú principal | Permitido | Sesión vigente; si expiró, regresar a Inicio de Sesión. |
 
 | Permiso | Uso en la navegación |
@@ -135,11 +135,11 @@ La vista general distingue la interfaz, la configuración de opciones y la consu
 
 ![Componentes del Menú](../architecture/diagrams/nivel-1-modulos/n1-menu-dco.png)
 
-Cada vista muestra los componentes necesarios para el caso de uso.
+Cada diagrama identifica la interfaz y los módulos que comprueban la sesión y los permisos en el caso de uso.
 
 ## CU-01: Consultar menú principal
 
-Muestra la interfaz, el servicio y las dependencias que participan en la consulta del menú principal.
+La interfaz consulta a Inicio de Sesión y a Usuarios para preparar las opciones visibles.
 
 **Código fuente:** [Diagrama de componentes CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu01.wsd)
 
@@ -147,7 +147,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la consult
 
 ## CU-02: Acceder a un módulo
 
-Muestra la interfaz, el servicio y las dependencias que participan en la apertura de un módulo.
+El Menú consulta la sesión y el permiso X antes de solicitar la apertura del módulo.
 
 **Código fuente:** [Diagrama de componentes CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu02.wsd)
 
@@ -155,7 +155,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en la apertur
 
 ## CU-03: Acceder a una funcionalidad
 
-Muestra la interfaz, el servicio y las dependencias que participan en el acceso a una funcionalidad.
+El Menú consulta permisos y envía la solicitud al módulo que contiene la función.
 
 **Código fuente:** [Diagrama de componentes CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu03.wsd)
 
@@ -163,7 +163,7 @@ Muestra la interfaz, el servicio y las dependencias que participan en el acceso 
 
 ## CU-04: Regresar al menú principal
 
-Muestra la interfaz, el servicio y las dependencias que participan en el regreso al menú principal.
+La interfaz vuelve a consultar la sesión y los permisos al regresar a la vista principal.
 
 **Código fuente:** [Diagrama de componentes CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dco-cu04.wsd)
 
@@ -171,11 +171,11 @@ Muestra la interfaz, el servicio y las dependencias que participan en el regreso
 
 # Diagramas de actividades
 
-Cada flujo comprueba la sesión y los permisos al presentar o abrir opciones.
+Cada diagrama de actividades sigue los pasos del usuario y las validaciones necesarias para mostrar o abrir opciones.
 
 ## CU-01: Consultar menú principal
 
-Ordena los pasos de la consulta del menú principal y la validación de la vigencia de la sesión y los permisos X.
+El usuario abre el Menú; el sistema valida la sesión y muestra los módulos permitidos.
 
 **Código fuente:** [Diagrama de actividades CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu01.wsd)
 
@@ -183,7 +183,7 @@ Ordena los pasos de la consulta del menú principal y la validación de la vigen
 
 ## CU-02: Acceder a un módulo
 
-Ordena los pasos de la apertura de un módulo y la validación de la sesión y el permiso X del módulo.
+El usuario selecciona un módulo; el sistema comprueba X y el módulo valida la apertura.
 
 **Código fuente:** [Diagrama de actividades CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu02.wsd)
 
@@ -191,7 +191,7 @@ Ordena los pasos de la apertura de un módulo y la validación de la sesión y e
 
 ## CU-03: Acceder a una funcionalidad
 
-Ordena los pasos de el acceso a una funcionalidad y la validación de el permiso y la validación del módulo dueño.
+El usuario elige una función; el Menú y el módulo correspondiente comprueban el acceso.
 
 **Código fuente:** [Diagrama de actividades CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu03.wsd)
 
@@ -199,7 +199,7 @@ Ordena los pasos de el acceso a una funcionalidad y la validación de el permiso
 
 ## CU-04: Regresar al menú principal
 
-Ordena los pasos de el regreso al menú principal y la validación de la sesión y los permisos vigentes.
+El usuario regresa al Menú; el sistema actualiza las opciones según sus permisos vigentes.
 
 **Código fuente:** [Diagrama de actividades CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dac-cu04.wsd)
 
@@ -207,11 +207,11 @@ Ordena los pasos de el regreso al menú principal y la validación de la sesión
 
 # Diagramas de secuencia
 
-Las secuencias muestran las consultas y las respuestas, incluidos los resultados alternativos.
+Cada diagrama de secuencia muestra las solicitudes y respuestas entre el Menú, Inicio de Sesión y Usuarios; al abrir una opción participa también el módulo seleccionado.
 
 ## CU-01: Consultar menú principal
 
-Sigue las solicitudes y respuestas entre componentes durante la consulta del menú principal.
+El Menú consulta la sesión y los permisos antes de responder con las opciones visibles.
 
 **Código fuente:** [Diagrama de secuencia CU-01](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu01.wsd)
 
@@ -219,7 +219,7 @@ Sigue las solicitudes y respuestas entre componentes durante la consulta del men
 
 ## CU-02: Acceder a un módulo
 
-Sigue las solicitudes y respuestas entre componentes durante la apertura de un módulo.
+El Menú consulta el permiso X, solicita abrir el módulo y recibe su respuesta.
 
 **Código fuente:** [Diagrama de secuencia CU-02](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu02.wsd)
 
@@ -227,7 +227,7 @@ Sigue las solicitudes y respuestas entre componentes durante la apertura de un m
 
 ## CU-03: Acceder a una funcionalidad
 
-Sigue las solicitudes y respuestas entre componentes durante el acceso a una funcionalidad.
+El Menú verifica el permiso, solicita la función y recibe la decisión del módulo.
 
 **Código fuente:** [Diagrama de secuencia CU-03](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu03.wsd)
 
@@ -235,7 +235,7 @@ Sigue las solicitudes y respuestas entre componentes durante el acceso a una fun
 
 ## CU-04: Regresar al menú principal
 
-Sigue las solicitudes y respuestas entre componentes durante el regreso al menú principal.
+El Menú comprueba la sesión, consulta los permisos actuales y devuelve la vista principal.
 
 **Código fuente:** [Diagrama de secuencia CU-04](../architecture/diagrams/nivel-1-modulos/n1-menu-dse-cu04.wsd)
 
