@@ -171,7 +171,7 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 - [Módulo Periodo](docs/modulos/m10-periodos-escolares.md) · Equipo 2. Administra el ciclo escolar y las ventanas de captura de calificaciones.
 - [Módulo 3: Profesores](docs/modulos/m3-profesores.md) · Equipo 3. Administra el padrón docente y la consulta y actualización del perfil propio.
 - [Módulo 4: Asignaturas/Materias](docs/modulos/m4-asignaturas.md) · Equipo 4. Gestiona las asignaturas, los planes de estudio y las seriaciones.
-- [MÓDULO CALENDARIO DE EXÁMENES](docs/modulos/m5-calendario-examenes.md) · Equipo 5. Programa y publica fechas, horarios y espacios de evaluación.
+- [Módulo 5: Calendario de exámenes](docs/modulos/m5-calendario-examenes.md) · Equipo 5. Programa y publica fechas, horarios y espacios de evaluación.
 - [Módulo 8: Asignación de Aulas](docs/modulos/m8-aulas-grupos.md) · Equipo 5. Gestiona espacios, recursos y disponibilidad para asignarlos sin traslapes ni sobrecupo.
 - [Módulo 6 · Registro de calificaciones](docs/modulos/m6-calificaciones.md) · Equipo 6. Gestiona la asistencia, la captura de resultados y el flujo de actas y revisiones.
 - [Módulo 9 · Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) · Equipo 6. Define los tipos de examen y sus requisitos para el calendario y el registro de resultados.
