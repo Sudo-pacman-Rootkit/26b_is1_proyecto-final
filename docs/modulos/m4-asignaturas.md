@@ -182,15 +182,15 @@ El alumno o docente consulta el archivo o enlace institucional del temario asoci
 
 ### CU-07: Registrar asignatura
 
-**Código fuente:** [Diagrama de actividades CU-07](../architecture/diagrams/e4_m4_uc07_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-07](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.wsd)
 
-![Diagrama de actividades - CU-07: Registrar asignatura](../architecture/diagrams/e4_m4_uc07_diagrama_actividad.png)
+![Diagrama de actividades - CU-07: Registrar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu07.png)
 
 ### CU-08: Modificar asignatura
 
-**Código fuente:** [Diagrama de actividades CU-08](../architecture/diagrams/e4_m4_uc08_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-08](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.wsd)
 
-![Diagrama de actividades - CU-08: Modificar asignatura](../architecture/diagrams/e4_m4_uc08_diagrama_actividad.png)
+![Diagrama de actividades - CU-08: Modificar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu08.png)
 
 ### CU-09: Activar o desactivar asignatura
 
@@ -200,27 +200,27 @@ El alumno o docente consulta el archivo o enlace institucional del temario asoci
 
 ### CU-10: Definir datos académicos
 
-**Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/e4_m4_uc10_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-10](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.wsd)
 
-![Diagrama de actividades - CU-10: Definir datos académicos](../architecture/diagrams/e4_m4_uc10_diagrama_actividad.png)
+![Diagrama de actividades - CU-10: Definir datos académicos](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu10.png)
 
 ### CU-11: Definir seriación
 
-**Código fuente:** [Diagrama de actividades CU-11](../architecture/diagrams/e4_m4_uc11_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-11](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.wsd)
 
-![Diagrama de actividades - CU-11: Definir seriación](../architecture/diagrams/e4_m4_uc11_diagrama_actividad.png)
+![Diagrama de actividades - CU-11: Definir seriación](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu11.png)
 
 ### CU-12: Gestionar plan de estudios y mapa curricular
 
-**Código fuente:** [Diagrama de actividades CU-12](../architecture/diagrams/e4_m4_uc12_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-12](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.wsd)
 
-![Diagrama de actividades - CU-12: Gestionar plan de estudios y mapa curricular](../architecture/diagrams/e4_m4_uc12_diagrama_actividad.png)
+![Diagrama de actividades - CU-12: Gestionar plan de estudios y mapa curricular](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu12.png)
 
 ### CU-13: Registrar temario de asignatura
 
-**Código fuente:** [Diagrama de actividades CU-13](../architecture/diagrams/e4_m4_uc13_diagrama_actividad.uml)
+**Código fuente:** [Diagrama de actividades CU-13](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.wsd)
 
-![Diagrama de actividades - CU-13: Registrar temario de asignatura](../architecture/diagrams/e4_m4_uc13_diagrama_actividad.png)
+![Diagrama de actividades - CU-13: Registrar temario de asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu13.png)
 
 
 ### CU-07: Registrar asignatura
@@ -243,9 +243,9 @@ El coordinador modifica la información general de una asignatura existente cons
 
 El coordinador cambia el estado de una asignatura sin eliminar su información histórica.
 
-**Código fuente:** [Diagrama de actividades CU-09](../architecture/diagrams/e4_m4_uc09_actividad.wsd)
+**Código fuente:** [Diagrama de actividades CU-09](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.wsd)
 
-![Diagrama de actividades - CU-09: Activar o desactivar asignatura](../architecture/diagrams/e4_m4_uc09_actividad.png)
+![Diagrama de actividades - CU-09: Activar o desactivar asignatura](../architecture/diagrams/nivel-1-modulos/n1-m4-asignaturas-dac-cu09.png)
 
 ### CU-10: Definir datos académicos
 
