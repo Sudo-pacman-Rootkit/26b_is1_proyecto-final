@@ -176,9 +176,7 @@ El [wireframe general](docs/architecture/diagrams/nivel-0-contexto/n0-sistema-wi
 - [Módulo 9: Catálogo de exámenes](docs/modulos/m9-catalogo-examenes.md) · Equipo 6. Define los tipos de examen y sus requisitos para el calendario y el registro de resultados.
 - [Módulo 10: Inicio de sesión](docs/modulos/m1-inicio-sesion.md) · Número inferido · Equipo 1. Proporciona autenticación, autorización y gestión de sesiones para todo el SCE.
 
-El índice conserva los números explícitos en clase. Si un módulo carece de número explícito, su posición se infiere del orden en que se incorporó al proyecto.
-
-Las clases 13 y 15 establecieron los seis módulos iniciales. En la clase 15 se incorporaron Periodos escolares, Aulas y grupos y Catálogo de exámenes. La clase 20 incorporó Inicio de sesión como módulo transversal. Aulas se identifica como Módulo 8 en la clase 22 y Catálogo como Módulo 9 en la presentación del Equipo 6 de la clase 26.
+El índice conserva los números asignados explícitamente. Cuando un módulo carece de número explícito, se indica el número inferido a partir del orden de incorporación al proyecto.
 
 Consulta la [asignación de equipos](teams-info.md) y el [registro de claves y rutas](docs/architecture/diagrams/FORMATO_UNIVERSAL.md#3-identificadores-y-rutas-vigentes).
 
