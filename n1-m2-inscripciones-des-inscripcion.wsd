@@ -1,0 +1,51 @@
+@startuml n1-m2-inscripciones-des-inscripcion
+title Estados de la Inscripción
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 130
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam state {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+}
+skinparam note {
+  BackgroundColor #FFF7D6
+  BorderColor #B58A1C
+}
+hide empty description
+
+state "En selección" as Seleccion
+state "En validación" as Validacion
+state "Confirmada" as Confirmada
+
+Seleccion : Lista temporal de grupos
+Validacion : Ventana y turno (CU-04)
+Validacion : Requisitos académicos (CU-05)
+Validacion : Cupo disponible (CU-06)
+Validacion : Traslape de horario (CU-07)
+Confirmada : Folio generado
+Confirmada : Inscripción y detalles guardados
+Confirmada : Cupo descontado
+
+[*] --> Seleccion : el alumno consulta la oferta\ny elige grupos (CU-01, CU-02)
+Seleccion --> Seleccion : agregar o quitar grupo
+Seleccion --> Validacion : confirmar inscripción (CU-03)
+Validacion --> Seleccion : alguna validación falla\no el cupo se agota al revalidar
+Validacion --> Confirmada : todas las validaciones pasan
+Confirmada --> [*]
+
+note bottom of Validacion
+  La inscripción no debe guardarse parcialmente.
+end note
+
+note bottom of Confirmada
+  Diagrama del proceso de inscripción: solo
+  este estado se guarda en la base de datos
+  (se crea Inscripcion al confirmar, CU-03).
+end note
+@enduml

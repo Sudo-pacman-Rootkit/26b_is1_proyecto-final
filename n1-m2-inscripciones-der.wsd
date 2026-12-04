@@ -1,0 +1,90 @@
+@startuml n1-m2-inscripciones-der
+title Diagrama Entidad-Relación - Módulo Inscripciones
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 150
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam note {
+  BackgroundColor #FFF7D6
+  BorderColor #B58A1C
+}
+hide circle
+left to right direction
+
+entity "Inscripcion" as inscripcion {
+  * **id_inscripcion** : INT <<PK>>
+  --
+  * folio : VARCHAR(20) <<UK>>
+  * **matricula** : VARCHAR(15) <<FK>>
+  * **id_periodo** : INT <<FK>>
+  * fecha : DATE
+  * estado : VARCHAR(15)
+}
+
+entity "DetalleInscripcion" as detalle {
+  * **id_detalle** : INT <<PK>>
+  --
+  * **id_inscripcion** : INT <<FK>>
+  * **id_grupo** : INT <<FK>>
+  * estado : VARCHAR(15)
+}
+
+entity "Grupo" as grupo {
+  * **id_grupo** : INT <<PK>>
+  --
+  * **id_asignatura** : INT <<FK>>
+  * **id_periodo** : INT <<FK>>
+  * **id_profesor** : INT <<FK>>
+  * cupo : INT
+}
+
+entity "HorarioClase" as horario {
+  * **id_horario** : INT <<PK>>
+  --
+  * **id_grupo** : INT <<FK>>
+  * dia_semana : VARCHAR(10)
+  * hora_inicio : TIME
+  * hora_fin : TIME
+}
+
+entity "Alumno" as alumno #F4F6F8 {
+  * **matricula** : VARCHAR(15) <<PK>>
+}
+
+entity "PeriodoEscolar" as periodo #F4F6F8 {
+  * **id_periodo** : INT <<PK>>
+  --
+  * clave : VARCHAR(20) <<UK>>
+}
+
+entity "Asignatura" as asignatura #F4F6F8 {
+  * **id_asignatura** : INT <<PK>>
+  --
+  * clave : VARCHAR(20) <<UK>>
+  * nombre : VARCHAR(100)
+}
+
+entity "Profesor" as profesor #F4F6F8 {
+  * **id_profesor** : INT <<PK>>
+}
+
+alumno ||--o{ inscripcion : "1:N (realiza)"
+periodo ||--o{ inscripcion : "1:N (agrupa)"
+inscripcion ||--|{ detalle : "1:N (contiene)"
+grupo ||--o{ detalle : "1:N (se cursa en)"
+asignatura ||--o{ grupo : "1:N (se imparte en)"
+periodo ||--o{ grupo : "1:N (ofrece)"
+profesor ||--o{ grupo : "1:N (imparte)"
+grupo ||--|{ horario : "1:N (tiene)"
+
+note bottom of alumno
+  Gris = tabla de otro módulo.
+  HistorialAcademico es una vista derivada,
+  no una tabla de este módulo.
+end note
+@enduml
