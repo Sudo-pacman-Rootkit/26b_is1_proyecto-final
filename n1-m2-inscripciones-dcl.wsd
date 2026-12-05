@@ -1,0 +1,146 @@
+@startuml n1-m2-inscripciones-dcl
+title Diagrama de Clases - Módulo Inscripciones
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam dpi 110
+skinparam roundcorner 8
+skinparam ArrowColor #355C7D
+skinparam BorderColor #355C7D
+skinparam FontColor #243B53
+skinparam class {
+  BackgroundColor #DCEEFF
+  BorderColor #355C7D
+  FontColor #243B53
+}
+skinparam package {
+  BackgroundColor #F7FBFF
+  BorderColor #8BA7C2
+  FontColor #243B53
+}
+hide empty members
+left to right direction
+
+package "Controles" {
+  class ControlInscripcion <<control>> {
+    + confirmar(matricula, selección)
+    + verificarVentana(matricula)
+    + validarTurno(matricula, ventana)
+    + validarRequisitos(matricula, selección)
+    + validarCupo(selección)
+    + validarTraslape(selección)
+    + obtenerEstado(matricula)
+  }
+  class ControlOferta <<control>> {
+    + obtenerOferta(matricula)
+  }
+  class ControlSeleccion <<control>> {
+    + agregarASeleccion(idGrupo)
+    + quitarDeSeleccion(idGrupo)
+  }
+  class ControlComprobante <<control>> {
+    + generarComprobante(matricula, folio)
+  }
+  class ControlReportes <<control>> {
+    + generarReporte(idUsuario, periodo, filtros)
+  }
+}
+
+package "Entidades del módulo" {
+  class Inscripcion {
+    - folio : String
+    - fecha : Date
+    - estado : String
+    + crear(matricula, fecha, estado)
+    + obtenerPorFolio(folio)
+    + buscarPorAlumnoYPeriodo(matricula, periodo)
+    + validarEstado()
+  }
+  class DetalleInscripcion {
+    - estado : String
+    + crear(inscripcion, grupo)
+    + obtenerDetalle(folio)
+    + contarInscritosVigentes(idGrupo)
+    + contarInscritos(grupo)
+  }
+  class Grupo {
+    - idGrupo : int
+    - cupo : int
+    + buscarPorPeriodo(periodo)
+    + consultarDatos(idGrupo)
+    + obtenerCupo(idGrupo)
+    + verificarCupo(idGrupo)
+    + descontarCupo()
+    + obtenerHorarios()
+    + obtenerAsignatura()
+  }
+  class HorarioClase {
+    - diaSemana : String
+    - horaInicio : Time
+    - horaFin : Time
+    + consultar()
+  }
+}
+
+package "Clases de otros módulos" {
+  class Alumno <<externo - Alumnos>> #F4F6F8 {
+    + matricula : String
+    + obtenerEstatusAcademico()
+  }
+  class PeriodoEscolar <<externo - Periodo>> #F4F6F8 {
+    + obtenerPeriodoActivo()
+  }
+  class VentanaInscripcion <<externo - Periodo>> #F4F6F8 {
+    + permite(fechaActual)
+  }
+  class Asignatura <<externo - Asignaturas>> #F4F6F8 {
+    + obtenerDatos()
+    + obtenerNombre()
+  }
+  class AsignaturaPlan <<externo - Asignaturas>> #F4F6F8 {
+    + obtenerPrerrequisitos(asignatura)
+  }
+  class HistorialAcademico <<vista derivada>> #F4F6F8 {
+    + consultarResultadosOficiales(matricula)
+  }
+  class Usuario <<externo - Inicio de sesión>> #F4F6F8 {
+    + obtenerRol()
+  }
+  class Rol <<externo - Inicio de sesión>> #F4F6F8 {
+    + tienePermiso(permiso)
+  }
+}
+
+Alumno "1" --> "0..*" Inscripcion : realiza
+Inscripcion "1" *-- "1..*" DetalleInscripcion : contiene
+DetalleInscripcion "0..*" --> "1" Grupo : se cursa en
+Grupo "1" *-- "1..*" HorarioClase : tiene
+PeriodoEscolar "1" --> "0..*" Grupo : ofrece
+PeriodoEscolar "1" --> "0..*" Inscripcion : agrupa
+PeriodoEscolar "1" *-- "0..*" VentanaInscripcion : define
+Asignatura "1" --> "0..*" Grupo : se imparte en
+Usuario --> Rol
+
+ControlInscripcion ..> Inscripcion
+ControlInscripcion ..> DetalleInscripcion
+ControlInscripcion ..> Grupo
+ControlInscripcion ..> PeriodoEscolar
+ControlInscripcion ..> VentanaInscripcion
+ControlInscripcion ..> Alumno
+ControlInscripcion ..> HistorialAcademico
+ControlInscripcion ..> AsignaturaPlan
+ControlInscripcion ..> Asignatura
+ControlOferta ..> Grupo
+ControlSeleccion ..> Grupo
+ControlComprobante ..> Inscripcion
+ControlReportes ..> Usuario
+ControlReportes ..> Grupo
+
+note right of VentanaInscripcion
+  El CU-04 (secuencia y actividad) aún dice
+  "VentanaCaptura", pero esa clase es de
+  captura de calificaciones. La correcta para
+  inscripciones es VentanaInscripcion (M10).
+end note
+@enduml
